@@ -183,7 +183,7 @@ export function getCardFontStack(
     case "poster":
       return 'var(--font-poster), var(--font-space-grotesk), sans-serif';
     case "mono":
-      return 'var(--font-jetbrains-mono), Consolas, monospace';
+      return 'var(--font-google-sans), var(--font-space-grotesk), sans-serif';
     default:
       return 'var(--font-plus-jakarta), sans-serif';
   }
@@ -205,7 +205,7 @@ export function getCanvasFontStack(
     case "poster":
       return '"Boldonse", "Space Grotesk", "Arial Black", sans-serif';
     case "mono":
-      return '"JetBrains Mono", Consolas, monospace';
+      return '"Google Sans", "Space Grotesk", "Segoe UI", sans-serif';
     default:
       return '"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
   }

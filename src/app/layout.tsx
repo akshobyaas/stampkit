@@ -4,7 +4,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import {
   Boldonse,
-  JetBrains_Mono,
+  Google_Sans,
   Playfair_Display,
   Plus_Jakarta_Sans,
   Space_Grotesk,
@@ -36,10 +36,10 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const googleSans = Google_Sans({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "600"],
+  variable: "--font-google-sans",
+  weight: ["400", "500", "600", "700"],
 });
 
 const APP_URL =
@@ -100,7 +100,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${boldonse.variable} ${playfairDisplay.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${boldonse.variable} ${playfairDisplay.variable} ${spaceGrotesk.variable} ${googleSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <AstryxProvider>

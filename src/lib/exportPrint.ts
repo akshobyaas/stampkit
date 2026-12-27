@@ -357,7 +357,7 @@ export async function renderCardFaceDataUrl(
 
   await ensureGoogleFontLoaded(design.customFontName);
   const fontStack = getCanvasFontStack(design.cardFont, design.customFontName);
-  const monoStack = '"JetBrains Mono", Consolas, monospace';
+  const monoStack = '"Google Sans", "Space Grotesk", "Segoe UI", sans-serif';
   const programType = design.programType || "stamp";
   const isPoints = programType === "points";
   const isPunch = programType === "punch";

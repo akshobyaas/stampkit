@@ -83,7 +83,7 @@ const FONT_OPTIONS: { id: CardFontId; label: string; sample: string }[] = [
   { id: "editorial", label: "Editorial", sample: "Serif" },
   { id: "bold", label: "Bold", sample: "Geo" },
   { id: "poster", label: "Poster", sample: "Heavy" },
-  { id: "mono", label: "Mono", sample: "Code" },
+  { id: "mono", label: "Google", sample: "Sans" },
 ];
 
 const TYPE_OPTIONS: { id: ProgramType; label: string; desc: string }[] = [
