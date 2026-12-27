@@ -1,271 +1,326 @@
 import Link from "next/link";
+import { Stamp } from "lucide-react";
 import { HeroCardShowcase } from "@/components/HeroCardShowcase";
-import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
-import { Navbar } from "@/components/Navbar";
+import { PosterStarterBox } from "@/components/PosterStarterBox";
 import { CARD_TEMPLATES } from "@/lib/templates";
 
-export default function HomePage() {
-  const leadTemplate = CARD_TEMPLATES[0];
-  const sideTemplates = [
-    CARD_TEMPLATES[1],
-    CARD_TEMPLATES[10], // Solstice Yoga punch pass
-    CARD_TEMPLATES[11], // Harbor Goods points card
-    CARD_TEMPLATES[3], // Flour & Hearth bakery
-  ];
+const TICKER_ITEMS = [
+  "OPEN CARD STUDIO",
+  "SCAN BY QR",
+  "PRINT 300 DPI",
+  "NO APP NEEDED",
+  "FREE TO START",
+  "UNIQUE-QR BATCHES",
+];
 
+const FEATURE_LIST = [
+  "12 Ready Templates",
+  "Unique-QR Print Batches",
+  "A4 & Letter Cut Sheets",
+  "Counter QR Posters",
+  "Stamps, Points & Passes",
+  "Built-In Staff Scanner",
+];
+
+export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-ink">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-[#e1e7e7] text-[#141615] overflow-x-clip">
+      {/* Minimal poster header */}
+      <header className="no-print mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-8">
+        <Link
+          href="/"
+          className="pressable inline-flex items-center gap-2 font-bold text-[#141615]"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#14533d] text-white">
+            <Stamp className="h-3.5 w-3.5" />
+          </span>
+          <span className="font-display text-base font-bold tracking-tight">
+            StampKit
+          </span>
+        </Link>
+
+        <nav
+          aria-label="Main navigation"
+          className="flex items-center gap-3 sm:gap-6"
+        >
+          <Link
+            href="/templates"
+            className="text-xs sm:text-sm font-bold text-[#141615] hover:text-[#14533d]"
+          >
+            Templates
+          </Link>
+          <Link
+            href="/dashboard"
+            className="text-xs sm:text-sm font-bold text-[#141615] hover:text-[#14533d]"
+          >
+            Dashboard
+          </Link>
+          <Link
+            href="#pricing"
+            className="hidden sm:inline text-sm font-bold text-[#141615] hover:text-[#14533d]"
+          >
+            Pricing
+          </Link>
+          <Link
+            href="/builder"
+            className="pressable border-2 border-[#141615] bg-white px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#141615] hover:bg-[#141615] hover:text-white"
+          >
+            Create card
+          </Link>
+        </nav>
+      </header>
 
       <main id="main-content" className="flex-1">
-        {/* Hero — left-aligned, huge roman headline, one button, one real photo */}
-        <section className="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-24">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-6 text-left">
-              <h1 className="font-display text-[clamp(2.6rem,5.2vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink max-w-[14ch]">
-                Loyalty cards for phones and paper.
-              </h1>
-
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-muted">
-                Pick a template for your shop, scan customer QR codes at the
-                counter, and print A4 or Letter card sheets with cut marks.
-              </p>
-
-              <div className="mt-8">
-                <Link
-                  href="/builder"
-                  className="pressable inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
-                >
-                  Open card studio
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl surface-elevated bg-background aspect-[3/2]">
-                <img
-                  src="/images/hero-counter.jpg"
-                  alt="Printed cotton-paper loyalty stamp card beside a wooden stamp, coffee cup, and smartphone showing a QR code"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+        {/* Giant stacked poster hero + tilted ticker tape + 3 mascots */}
+        <section className="relative pt-4 pb-16 sm:pt-8 sm:pb-20">
+          <div className="mx-auto max-w-4xl px-4 text-center">
+            <div className="mb-1 flex items-center justify-between text-[11px] sm:text-xs font-bold text-[#141615]/70">
+              <span>Scan on phones</span>
+              <span>Print on paper</span>
             </div>
           </div>
-        </section>
 
-        {/* How it works — asymmetric two-column split, zero card boxes */}
-        <section className="bg-background border-t border-line/70">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
-            <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-ink max-w-[14ch]">
-                One card design runs every counter flow.
-              </h2>
-            </div>
+          <h1 className="relative text-center font-poster text-[clamp(3.6rem,13vw,9.2rem)] uppercase leading-[0.88] tracking-[-0.03em] text-[#141615] select-none">
+            <span className="relative z-0 block px-4">LOYALTY</span>
 
-            <div className="lg:col-span-7 divide-y divide-line">
-              <div className="pb-7 first:pt-0">
-                <h3 className="text-lg font-semibold text-ink">
-                  Stamps, points, or prepaid punch passes
-                </h3>
-                <p className="mt-1.5 max-w-xl text-base leading-relaxed text-ink-muted">
-                  Start from {CARD_TEMPLATES.length} ready templates. Swap your
-                  logo, colors, font, and reward rule with safe-zone print
-                  guides turned on.
-                </p>
-              </div>
-
-              <div className="py-7">
-                <h3 className="text-lg font-semibold text-ink">
-                  Scan digitally with no app install
-                </h3>
-                <p className="mt-1.5 max-w-xl text-base leading-relaxed text-ink-muted">
-                  Customers scan your counter poster to open their pass on their
-                  phone. Staff scan their QR code or type the short code to add
-                  stamps or redeem rewards.
-                </p>
-              </div>
-
-              <div className="pt-7">
-                <h3 className="text-lg font-semibold text-ink">
-                  Print sheets with unique QR codes
-                </h3>
-                <p className="mt-1.5 max-w-xl text-base leading-relaxed text-ink-muted">
-                  Export 8-up A4 or 10-up Letter PDFs with mirrored duplex backs,
-                  counter QR posters, folded table tents, or single 300 DPI
-                  files.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Live interactive card preview — left explanation, right tactile card */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-                Try stamping a sample card.
-              </h2>
-              <p className="mt-4 max-w-sm text-base leading-relaxed text-ink-muted">
-                Tap any circle on the front to stamp it, then flip the card to
-                check the QR code your staff or customers scan.
-              </p>
-              <Link
-                href="/dashboard/prog_demo_cafe"
-                className="pressable mt-6 inline-flex items-center rounded-lg bg-surface-muted px-4 py-2.5 text-sm font-semibold text-ink hover:bg-line/80"
-              >
-                Open demo shop
-              </Link>
-            </div>
-            <div className="lg:col-span-7">
-              <HeroCardShowcase />
-            </div>
-          </div>
-        </section>
-
-        {/* Templates — asymmetric 1 large + compact list rows (no 3-column grid) */}
-        <section className="bg-background border-t border-line/70">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-ink">
-                Templates built for real shops
-              </h2>
-              <Link
-                href="/templates"
-                className="pressable text-sm font-semibold text-brand hover:underline underline-offset-4"
-              >
-                See all {CARD_TEMPLATES.length} templates
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-              <Link
-                href={`/builder?template=${leadTemplate.id}`}
-                className="lg:col-span-6 hover-lift block rounded-2xl bg-surface p-6 surface-card"
-              >
-                <LoyaltyCardFace
-                  design={leadTemplate.design}
-                  side="front"
-                  filledStamps={5}
-                />
-                <div className="mt-5 flex items-baseline justify-between gap-4">
-                  <span className="text-lg font-bold text-ink">
-                    {leadTemplate.name}
-                  </span>
-                  <span className="text-sm text-ink-muted">
-                    {leadTemplate.category}
-                  </span>
-                </div>
-              </Link>
-
-              <div className="lg:col-span-6 divide-y divide-line">
-                {sideTemplates.map((tpl) => (
-                  <Link
-                    key={tpl.id}
-                    href={`/builder?template=${tpl.id}`}
-                    className="group flex items-center justify-between gap-4 py-5 first:pt-0 hover:text-brand transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-base font-bold text-ink group-hover:text-brand">
-                        {tpl.name}
-                      </div>
-                      <p className="mt-0.5 text-sm text-ink-muted truncate">
-                        {tpl.category}
-                        {tpl.design.programType === "points"
-                          ? ", points balance"
-                          : tpl.design.programType === "punch"
-                            ? ", prepaid punch pass"
-                            : `, ${tpl.design.stampsRequired} stamps`}
-                      </p>
-                    </div>
-                    <span className="text-sm font-semibold text-ink-muted group-hover:text-brand shrink-0">
-                      Customize
+            {/* Diagonal ticker ribbon locked cleanly between LOYALTY and CARDS */}
+            <span
+              className="relative z-10 my-1 sm:my-2 -mx-6 block rotate-[-2.2deg] border-y-2 border-[#141615] bg-white py-2 sm:py-2.5 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
+              aria-hidden="true"
+            >
+              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-poster text-[11px] sm:text-xs uppercase tracking-[0.09em] text-[#141615]">
+                {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
+                  (word, idx) => (
+                    <span key={idx} className="inline-flex items-center gap-8">
+                      <span>{word}</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#14533d]" />
                     </span>
-                  </Link>
-                ))}
-              </div>
+                  )
+                )}
+              </span>
+            </span>
+
+            <span className="relative z-0 block px-4">CARDS</span>
+          </h1>
+
+          {/* 3 StampKit Mascots */}
+          <div className="relative z-0 mx-auto mt-8 sm:mt-12 grid max-w-4xl grid-cols-3 items-end gap-2 sm:gap-6 px-4">
+            <div className="flex justify-center">
+              <img
+                src="/images/mascot-card.png"
+                alt="Smiling loyalty punch card mascot"
+                loading="eager"
+                className="mascot-bob w-full max-w-[225px] object-contain -rotate-3"
+              />
+            </div>
+            <div className="flex justify-center">
+              <img
+                src="/images/mascot-stamp.png"
+                alt="Winking wooden rubber stamp mascot"
+                loading="eager"
+                className="mascot-bob w-full max-w-[235px] object-contain"
+              />
+            </div>
+            <div className="flex justify-center">
+              <img
+                src="/images/mascot-scanner.png"
+                alt="Friendly retro phone QR scanner mascot"
+                loading="eager"
+                className="mascot-bob w-full max-w-[215px] object-contain rotate-3"
+              />
             </div>
           </div>
         </section>
 
-        {/* Upfront pricing — calm, unboxed, zero fake badges */}
-        <section
-          id="pricing"
-          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
-        >
-          <div className="max-w-xl mb-12">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-ink">
-              Simple pricing
+        {/* Centered bold poster statement */}
+        <section className="mx-auto max-w-2xl px-4 pb-16 text-center">
+          <h2 className="font-poster text-2xl sm:text-4xl leading-[1.08] tracking-tight text-[#141615]">
+            Stamp at the counter.
+            <br />
+            Scan on every phone.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#141615]/75">
+            Design one card for your café, salon, barber shop, gym, or bakery.
+            Customers scan your counter QR poster with no app download, and you
+            export print-ready A4 or US Letter sheets with crop marks in one
+            click.
+          </p>
+          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#141615]/75">
+            Need physical stacks? Generate unique-QR batches so every paper card
+            has its own serial code — even if staff stamp it before the customer
+            claims it online.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-[#141615]">
+            <Link
+              href="/templates"
+              className="underline underline-offset-4 hover:text-[#14533d]"
+            >
+              Browse {CARD_TEMPLATES.length} templates
+            </Link>
+            <span className="h-1 w-1 rounded-full bg-[#141615]/40" aria-hidden="true" />
+            <Link
+              href="/dashboard/prog_demo_cafe"
+              className="underline underline-offset-4 hover:text-[#14533d]"
+            >
+              Open live demo shop
+            </Link>
+            <span className="h-1 w-1 rounded-full bg-[#141615]/40" aria-hidden="true" />
+            <Link
+              href="/login"
+              className="underline underline-offset-4 hover:text-[#14533d]"
+            >
+              Merchant sign in
+            </Link>
+          </div>
+
+          <hr className="mx-auto mt-14 max-w-lg border-[#141615]/20" />
+        </section>
+
+        {/* Printer Mascot + Bold Feature List */}
+        <section className="mx-auto max-w-4xl px-4 pb-20">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-5 flex justify-center">
+              <img
+                src="/images/mascot-printer.png"
+                alt="Cheerful red-orange mini card printer mascot with yellow loyalty card"
+                className="mascot-bob w-56 sm:w-64 object-contain -rotate-2"
+              />
+            </div>
+
+            <div className="md:col-span-7 text-center md:text-left">
+              <p className="mb-3 text-xs font-bold text-[#141615]/70">
+                Included out of the box
+              </p>
+              <ul className="space-y-1.5 sm:space-y-2">
+                {FEATURE_LIST.map((item) => (
+                  <li
+                    key={item}
+                    className="font-poster text-2xl sm:text-3xl leading-tight tracking-tight text-[#141615]"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Sharp white bordered action box + peeking mascot */}
+        <section className="relative mx-auto max-w-3xl px-4 pb-20">
+          <div className="relative flex flex-col items-center justify-center">
+            <PosterStarterBox />
+            <img
+              src="/images/mascot-scanner.png"
+              alt=""
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute -right-10 bottom-2 w-40 object-contain rotate-6"
+            />
+          </div>
+        </section>
+
+        {/* Interactive real card sample */}
+        <section className="mx-auto max-w-3xl px-4 pb-20">
+          <div className="mb-6 text-center">
+            <h2 className="font-poster text-2xl sm:text-3xl uppercase tracking-tight text-[#141615]">
+              Test a real card
             </h2>
-            <p className="mt-3 text-base text-ink-muted">
-              Free while you build and test. Hosted plans only exist when you
-              want managed cloud storage and custom domains.
+            <p className="mt-1.5 text-sm text-[#141615]/70">
+              Tap any slot to stamp it, then flip to see the QR back.
             </p>
           </div>
+          <div className="flex justify-center">
+            <HeroCardShowcase />
+          </div>
+        </section>
 
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 border-t border-line pt-10">
-            <div>
-              <div className="text-lg font-bold text-ink">Single shop</div>
-              <div className="mt-2 font-display text-4xl font-bold text-ink">
-                $0
+        {/* Upfront calm pricing */}
+        <section id="pricing" className="mx-auto max-w-3xl px-4 pb-16">
+          <hr className="mb-12 border-[#141615]/20" />
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 text-center sm:text-left">
+            <div className="border-2 border-[#141615] bg-white p-6">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#141615]/70">
+                Single shop
               </div>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+              <div className="mt-1 font-poster text-4xl text-[#141615]">$0</div>
+              <p className="mt-2 text-xs leading-relaxed text-[#141615]/75">
                 All 12 templates, stamps, points, punch passes, A4 and Letter
-                PDF exports, unique-QR print batches, camera scanner, and CSV
-                export.
+                PDF sheets, unique-QR batches, scanner, and CSV export.
               </p>
               <Link
                 href="/builder"
-                className="pressable mt-6 inline-flex rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark"
+                className="pressable mt-5 inline-flex w-full justify-center border-2 border-[#141615] bg-[#14533d] py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#141615]"
               >
                 Start free
               </Link>
             </div>
 
-            <div className="md:border-l md:border-line md:pl-10">
-              <div className="text-lg font-bold text-ink">Hosted Pro</div>
-              <div className="mt-2 font-display text-4xl font-bold text-ink">
+            <div className="border-2 border-[#141615] bg-white p-6">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#141615]/70">
+                Hosted Pro (planned)
+              </div>
+              <div className="mt-1 font-poster text-4xl text-[#141615]">
                 $12
-                <span className="ml-1 text-base font-normal text-ink-muted">
-                  / month (planned)
+                <span className="ml-1 font-sans text-sm font-semibold text-[#141615]/70">
+                  /mo
                 </span>
               </div>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
-                Custom domain QR links, managed Postgres backups, and multiple
-                staff accounts across locations.
+              <p className="mt-2 text-xs leading-relaxed text-[#141615]/75">
+                Custom domain QR codes, managed Postgres backups, and multiple
+                staff accounts across shop locations.
               </p>
               <Link
                 href="/login"
-                className="pressable mt-6 inline-flex rounded-lg bg-surface-muted px-5 py-2.5 text-sm font-semibold text-ink hover:bg-line/80"
+                className="pressable mt-5 inline-flex w-full justify-center border-2 border-[#141615] bg-white py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#141615] hover:bg-[#141615] hover:text-white"
               >
                 Create account
               </Link>
             </div>
           </div>
-        </section>
-      </main>
 
-      <footer className="border-t border-line bg-surface py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="text-sm text-ink-muted">
-            <strong className="font-display font-bold text-ink">
-              StampKit
-            </strong>{" "}
-            by Akshobhya
-          </div>
-          <div className="flex items-center gap-6 text-sm text-ink-muted">
-            <Link href="/templates" className="hover:text-ink">
+          <p className="mt-12 text-center text-xs font-medium text-[#141615]/70">
+            Built by <strong className="text-[#141615]">Akshobhya</strong> ·{" "}
+            <Link href="/templates" className="underline hover:text-[#141615]">
               Templates
-            </Link>
-            <Link href="/dashboard" className="hover:text-ink">
+            </Link>{" "}
+            ·{" "}
+            <Link href="/dashboard" className="underline hover:text-[#141615]">
               Dashboard
-            </Link>
-            <Link href="/login" className="hover:text-ink">
+            </Link>{" "}
+            ·{" "}
+            <Link href="/login" className="underline hover:text-[#141615]">
               Sign in
             </Link>
-          </div>
-        </div>
-      </footer>
+          </p>
+        </section>
+
+        {/* Bottom peeking mascot row */}
+        <section
+          aria-hidden="true"
+          className="mx-auto flex max-w-5xl items-end justify-center gap-2 sm:gap-6 px-4 pt-2 overflow-hidden"
+        >
+          <img
+            src="/images/mascot-card.png"
+            alt=""
+            className="w-28 sm:w-44 md:w-48 translate-y-6 object-contain -rotate-3"
+          />
+          <img
+            src="/images/mascot-scanner.png"
+            alt=""
+            className="w-24 sm:w-36 md:w-40 translate-y-5 object-contain rotate-2"
+          />
+          <img
+            src="/images/mascot-stamp.png"
+            alt=""
+            className="w-28 sm:w-44 md:w-48 translate-y-6 object-contain -rotate-1"
+          />
+          <img
+            src="/images/mascot-printer.png"
+            alt=""
+            className="hidden sm:block w-40 md:w-48 translate-y-6 object-contain rotate-3"
+          />
+        </section>
+      </main>
     </div>
   );
 }

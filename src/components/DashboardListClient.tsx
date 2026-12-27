@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Badge } from "@astryxdesign/core/Badge";
-import { Banner } from "@astryxdesign/core/Banner";
-import { Button } from "@astryxdesign/core/Button";
 import {
   Gift,
   Loader2,
@@ -83,21 +81,23 @@ export function DashboardListClient() {
   return (
     <div className="space-y-6">
       {!signedIn && (
-        <Banner
-          status="info"
-          title="Viewing public demo shops"
-          description="Sign in or create a free merchant account to keep your own programs private."
-          container="card"
-          endContent={
-            <Button
-              as={Link}
-              href="/login"
-              variant="secondary"
-              size="sm"
-              label="Sign in"
-            />
-          }
-        />
+        <div className="flex flex-col gap-3 rounded-2xl border border-ink/20 bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-bold text-ink">
+              Viewing public demo shops
+            </p>
+            <p className="text-xs text-ink-muted">
+              Sign in or create a free merchant account to keep your own
+              programs private.
+            </p>
+          </div>
+          <Link
+            href="/login"
+            className="pressable inline-flex shrink-0 items-center justify-center rounded-lg border border-ink bg-surface px-4 py-2 text-xs font-bold text-ink hover:bg-ink hover:text-white"
+          >
+            Sign in
+          </Link>
+        </div>
       )}
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -127,7 +127,7 @@ export function DashboardListClient() {
               disabled={deletingId === program.id}
               onClick={() => handleDelete(program.id, program.businessName)}
               aria-label={`Delete ${program.businessName}`}
-              className="pressable rounded-lg p-2 text-ink-muted hover:bg-red-50 hover:text-red-700"
+              className="pressable rounded-lg p-2 text-ink-muted hover:bg-ink hover:text-white"
             >
               {deletingId === program.id ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

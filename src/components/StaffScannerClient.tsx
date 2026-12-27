@@ -421,7 +421,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
             autoFocus
           />
           {pinError && (
-            <p className="text-xs font-semibold text-red-600">{pinError}</p>
+            <p className="text-xs font-bold text-ink underline underline-offset-2">{pinError}</p>
           )}
           <button
             type="submit"
@@ -478,10 +478,10 @@ export function StaffScannerClient({ programId }: { programId: string }) {
         <div
           role="status"
           aria-live="polite"
-          className={`animate-status-in flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-bold ${
+          className={`animate-status-in flex items-center gap-2.5 rounded-xl border-2 px-4 py-3 text-sm font-bold ${
             feedback.type === "error"
-              ? "border-red-200 bg-red-50 text-red-800"
-              : "border-emerald-200 bg-emerald-50 text-emerald-900"
+              ? "border-ink bg-ink text-white"
+              : "border-brand bg-surface text-brand"
           }`}
         >
           <CheckCircle2 className="h-5 w-5 shrink-0" />
@@ -502,7 +502,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   {activeCard.shortCode}
                 </span>
                 {activeCard.isClaimed === false && (
-                  <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                  <span className="rounded-md border border-ink/25 bg-surface px-2 py-0.5 text-[11px] font-bold text-ink">
                     Printed · Unclaimed
                   </span>
                 )}
@@ -534,19 +534,19 @@ export function StaffScannerClient({ programId }: { programId: string }) {
           </div>
 
           {readyToRedeem ? (
-            <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50 p-4 text-center space-y-3">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
+            <div className="rounded-2xl border-2 border-brand bg-surface p-4 text-center space-y-3">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
                 <Gift className="h-3.5 w-3.5" />
                 Reward Unlocked!
               </div>
-              <p className="text-sm font-bold text-emerald-950">
+              <p className="text-sm font-bold text-ink">
                 {activeCard.customerName} earned: {program.rewardTitle}
               </p>
               <button
                 type="button"
                 disabled={actionBusy}
                 onClick={handleRedeem}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-sm font-extrabold text-white hover:bg-ink disabled:opacity-60"
               >
                 {actionBusy ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -643,7 +643,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   />
                   {/* Scan reticle */}
                   <div className="pointer-events-none absolute inset-10 rounded-2xl border-2 border-white/80 overflow-hidden">
-                    <div className="h-0.5 w-full bg-brand shadow-[0_0_12px_#1d4ed8] animate-scan-beam" />
+                    <div className="h-0.5 w-full bg-brand animate-scan-beam" />
                   </div>
                 </div>
                 <canvas ref={canvasRef} className="hidden" />
@@ -677,7 +677,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   Start Camera Scanner
                 </button>
                 {cameraError && (
-                  <p className="mt-3 text-xs font-semibold text-amber-800">
+                  <p className="mt-3 text-xs font-bold text-ink">
                     {cameraError}
                   </p>
                 )}
@@ -739,7 +739,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                       <span
                         className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold shrink-0 ${
                           ready
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? "bg-brand text-white"
                             : "bg-surface text-ink border border-line"
                         }`}
                       >

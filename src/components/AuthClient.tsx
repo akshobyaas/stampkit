@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import {
@@ -97,7 +96,12 @@ export function AuthClient() {
           </SegmentedControl>
 
           {error && (
-            <Banner status="error" title={error} container="card" />
+            <div
+              role="alert"
+              className="border-2 border-ink bg-surface px-4 py-3 text-xs font-bold text-ink"
+            >
+              {error}
+            </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">

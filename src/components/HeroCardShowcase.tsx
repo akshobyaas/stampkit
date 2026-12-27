@@ -34,7 +34,7 @@ export function HeroCardShowcase() {
 
   return (
     <div className="w-full max-w-xl">
-      <div className="surface-elevated rounded-2xl p-5 sm:p-6">
+      <div className="border-2 border-ink bg-surface p-5 sm:p-6">
         {/* Industry switch */}
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Sample business templates">

@@ -204,7 +204,7 @@ export function CustomerCardClient({ token }: { token: string }) {
         <div
           role="status"
           aria-live="polite"
-          className="animate-status-in rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-900"
+          className="animate-status-in rounded-xl border-2 border-brand bg-surface px-4 py-3 text-xs font-bold text-brand"
         >
           Card claimed! Bookmark this page to keep your stamps handy.
         </div>
@@ -227,7 +227,7 @@ export function CustomerCardClient({ token }: { token: string }) {
             </p>
           </div>
           {claimError && (
-            <p className="text-xs font-semibold text-red-700">{claimError}</p>
+            <p className="text-xs font-semibold text-ink underline underline-offset-2">{claimError}</p>
           )}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div>
@@ -274,7 +274,7 @@ export function CustomerCardClient({ token }: { token: string }) {
 
       {/* Reward Ready Celebration */}
       {rewardReady && (
-        <div className="surface-card rounded-2xl border border-brand/30 bg-emerald-50/70 p-4 text-center">
+        <div className="surface-card rounded-2xl border-2 border-brand bg-surface p-4 text-center">
           <div className="text-xs font-bold text-brand">
             Reward ready
           </div>
@@ -319,7 +319,7 @@ export function CustomerCardClient({ token }: { token: string }) {
 
         <p className="mt-3 text-xs font-semibold text-ink-muted">
           {rewardReady ? (
-            <span className="inline-flex items-center gap-1 text-emerald-700">
+            <span className="inline-flex items-center gap-1 text-brand">
               <Gift className="h-3.5 w-3.5" />
               {program.programType === "punch"
                 ? "Pass complete — show staff to renew."
@@ -359,7 +359,7 @@ export function CustomerCardClient({ token }: { token: string }) {
                   <span
                     className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                       ev.type === "redeem"
-                        ? "bg-emerald-100 text-emerald-700"
+                        ? "bg-brand text-white"
                         : ev.type === "stamp"
                           ? "bg-brand/10 text-brand"
                           : ev.type === "claim"

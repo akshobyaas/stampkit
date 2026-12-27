@@ -108,13 +108,13 @@ export function LoyaltyCardFace({
       aria-hidden="true"
     >
       {/* Outer trim outline */}
-      <div className="absolute inset-0 rounded-2xl ring-2 ring-inset ring-rose-500/75" />
+      <div className="absolute inset-0 rounded-2xl ring-2 ring-inset ring-ink/80" />
       {/* Safe-zone margin inside 3.5"x2" card */}
-      <div className="absolute inset-x-[3.5%] inset-y-[5.5%] rounded-xl border border-dashed border-sky-500/80" />
-      <span className="absolute left-[4%] top-[1.5%] rounded bg-sky-600 px-1 py-0.5 font-mono text-[8px] font-bold text-white">
+      <div className="absolute inset-x-[3.5%] inset-y-[5.5%] rounded-xl border border-dashed border-brand" />
+      <span className="absolute left-[4%] top-[1.5%] rounded bg-brand px-1 py-0.5 font-mono text-[8px] font-bold text-white">
         SAFE ZONE
       </span>
-      <span className="absolute bottom-[1.5%] right-[4%] rounded bg-rose-600 px-1 py-0.5 font-mono text-[8px] font-bold text-white">
+      <span className="absolute bottom-[1.5%] right-[4%] rounded bg-ink px-1 py-0.5 font-mono text-[8px] font-bold text-white">
         TRIM 3.5&quot; × 2&quot;
       </span>
     </div>

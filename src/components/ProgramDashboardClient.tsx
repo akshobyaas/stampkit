@@ -648,7 +648,7 @@ export function ProgramDashboardClient({
                               </span>
                             )}
                             {card.isClaimed === false && (
-                              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9.5px] font-bold text-amber-800">
+                              <span className="rounded border border-ink/25 bg-surface px-1.5 py-0.5 text-[9.5px] font-bold text-ink">
                                 Unclaimed
                               </span>
                             )}
@@ -724,7 +724,7 @@ export function ProgramDashboardClient({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleQuickRedeem(card)}
-                                className="pressable inline-flex items-center gap-1 rounded-lg bg-success px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+                                className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-ink disabled:opacity-60"
                               >
                                 {busy ? (
                                   <Loader2 className="h-3 w-3 animate-spin" />

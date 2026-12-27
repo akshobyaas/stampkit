@@ -33,7 +33,7 @@ function NavLinks() {
             aria-current={active ? "page" : undefined}
             className={`pressable rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-medium ${
               active
-                ? "text-ink bg-surface-muted"
+                ? "text-ink bg-surface border border-ink/20"
                 : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -98,7 +98,7 @@ function AuthLink() {
         type="button"
         onClick={handleLogout}
         title={`Signed in as ${user.email}. Click to sign out.`}
-        className="pressable inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted"
+        className="pressable inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface"
       >
         <span className="hidden sm:inline max-w-[100px] truncate">
           {user.name.split(" ")[0]}
@@ -111,7 +111,7 @@ function AuthLink() {
   return (
     <Link
       href="/login"
-      className="pressable inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-semibold text-ink hover:bg-surface-muted"
+      className="pressable inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-semibold text-ink hover:bg-surface"
     >
       Sign in
     </Link>
@@ -120,7 +120,7 @@ function AuthLink() {
 
 export function Navbar() {
   return (
-    <header className="no-print sticky top-0 z-40 bg-surface border-b border-line/80">
+    <header className="no-print sticky top-0 z-40 bg-bg border-b-2 border-ink/15">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"

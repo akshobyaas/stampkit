@@ -80,11 +80,17 @@ export function BuilderClient() {
   const searchParams = useSearchParams();
   const templateParam = searchParams.get("template");
   const editId = searchParams.get("edit");
+  const nameParam = searchParams.get("name")?.trim() || "";
+  const typeParam = searchParams.get("type");
+  const validTypeParam: ProgramType | null =
+    typeParam === "points" || typeParam === "punch" || typeParam === "stamp"
+      ? typeParam
+      : null;
 
   const initialTemplate =
     (templateParam && getTemplateById(templateParam)) || CARD_TEMPLATES[0];
 
-  const [tab, setTab] = useState<TabId>(editId ? "brand" : "template");
+  const [tab, setTab] = useState<TabId>(editId ? "brand" : nameParam ? "brand" : "template");
   const [design, setDesign] = useState<ProgramDesign>({
     programType: "stamp",
     cardFont: "modern",
@@ -92,6 +98,8 @@ export function BuilderClient() {
     unitLabel: "$1",
     targetPoints: 100,
     ...initialTemplate.design,
+    ...(nameParam ? { businessName: nameParam } : {}),
+    ...(validTypeParam ? { programType: validTypeParam } : {}),
   });
 
   // Undo / Redo history
@@ -177,9 +185,9 @@ export function BuilderClient() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [handleUndo, handleRedo]);
 
-  // Restore saved draft for brand-new cards (when no ?template= or ?edit= param)
+  // Restore saved draft for brand-new cards (when no query overrides are passed)
   useEffect(() => {
-    if (hydratedRef.current || editId || templateParam) {
+    if (hydratedRef.current || editId || templateParam || nameParam || validTypeParam) {
       hydratedRef.current = true;
       return;
     }
@@ -202,7 +210,7 @@ export function BuilderClient() {
     } catch {
       // ignore corrupted draft
     }
-  }, [editId, templateParam]);
+  }, [editId, templateParam, nameParam, validTypeParam]);
 
   // Auto-save draft for new cards
   useEffect(() => {
@@ -495,7 +503,7 @@ export function BuilderClient() {
             {error && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700"
+                className="rounded-xl border-2 border-ink bg-surface px-3.5 py-2.5 text-xs font-bold text-ink"
               >
                 {error}
               </div>
@@ -669,7 +677,7 @@ export function BuilderClient() {
                       <button
                         type="button"
                         onClick={() => update("logoDataUrl", null)}
-                        className="pressable inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100"
+                        className="pressable inline-flex items-center gap-1 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-white"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Remove
@@ -1124,12 +1132,12 @@ export function BuilderClient() {
                 </div>
 
                 {hasExistingPin && !clearPin && (
-                  <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-900">
+                  <div className="flex items-center justify-between rounded-xl border-2 border-brand bg-surface px-3.5 py-2.5 text-xs font-semibold text-ink">
                     <span>PIN protection is enabled.</span>
                     <button
                       type="button"
                       onClick={() => setClearPin(true)}
-                      className="underline hover:text-emerald-950"
+                      className="font-bold text-brand underline hover:text-ink"
                     >
                       Disable PIN
                     </button>
@@ -1236,7 +1244,7 @@ export function BuilderClient() {
                 onClick={() => setShowPrintGuides((v) => !v)}
                 className={`pressable inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${
                   showPrintGuides
-                    ? "border-sky-500 bg-sky-50 text-sky-800"
+                    ? "border-2 border-brand bg-brand text-white"
                     : "border-line bg-surface text-ink-muted hover:text-ink"
                 }`}
               >

@@ -494,7 +494,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                   <div
                     key={i}
                     className={`relative rounded-[3px] px-1.5 py-2 flex flex-col justify-between aspect-[7/4] ${
-                      showCutMarks ? "border border-dashed border-slate-300" : "border border-transparent"
+                      showCutMarks ? "border border-dashed border-ink/35" : "border border-transparent"
                     }`}
                     style={{
                       backgroundColor: program.backgroundColor,
@@ -620,7 +620,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                         disabled={busyKey !== null}
                         onClick={() => handleDeleteUnclaimed(b)}
                         aria-label={`Remove unclaimed cards from ${b.label}`}
-                        className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink-muted hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                        className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink-muted hover:border-ink hover:bg-ink hover:text-white"
                       >
                         <Trash2 className="h-3 w-3" />
                         Clean
@@ -669,7 +669,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                     onClick={() => setPosterFormat(val)}
                     className={`rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
                       posterFormat === val
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                        ? "border-2 border-brand bg-brand text-white"
                         : "border-line text-ink-muted hover:text-ink"
                     }`}
                   >

@@ -152,11 +152,11 @@ export function ProgramAnalytics({
                 : "Stamps"}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-success" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-ink" />
             {program.programType === "punch" ? "Renewals" : "Redeems"}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-slate-300" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-ink/25" />
             Joins / claims
           </span>
         </div>
@@ -188,13 +188,13 @@ export function ProgramAnalytics({
                       )}
                       {b.redeems > 0 && (
                         <div
-                          className="w-full bg-success transition-[height] duration-200"
+                          className="w-full bg-ink transition-[height] duration-200"
                           style={{ height: `${Math.max(8, redeemH * 1.1)}px` }}
                         />
                       )}
                       {b.joins > 0 && (
                         <div
-                          className="w-full bg-slate-300 transition-[height] duration-200"
+                          className="w-full bg-ink/25 transition-[height] duration-200"
                           style={{ height: `${Math.max(6, joinH * 1.1)}px` }}
                         />
                       )}

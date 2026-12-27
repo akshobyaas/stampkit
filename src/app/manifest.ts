@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Digital QR and printable loyalty cards for independent businesses.",
     start_url: "/dashboard",
     display: "standalone",
-    background_color: "#f6f7f6",
+    background_color: "#e1e7e7",
     theme_color: "#14533d",
     icons: [
       {
