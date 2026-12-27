@@ -1,0 +1,187 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
+import { Card } from "@astryxdesign/core/Card";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@astryxdesign/core/SegmentedControl";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { LogIn, UserPlus } from "lucide-react";
+
+export function AuthClient() {
+  const router = useRouter();
+  const [mode, setMode] = useState<"login" | "register">("login");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setBusy(true);
+    try {
+      const endpoint =
+        mode === "login" ? "/api/auth/login" : "/api/auth/register";
+      const payload =
+        mode === "login" ? { email, password } : { name, email, password };
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || "Could not complete request.");
+        return;
+      }
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDemo = async () => {
+    setError(null);
+    setDemoBusy(true);
+    try {
+      const res = await fetch("/api/auth/demo", { method: "POST" });
+      if (!res.ok) {
+        setError("Could not start demo session.");
+        return;
+      }
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setDemoBusy(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-md space-y-6">
+      <div className="text-center">
+        <h1 className="text-3xl font-extrabold tracking-[-0.025em] text-ink">
+          {mode === "login" ? "Sign in to StampKit" : "Create merchant account"}
+        </h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          {mode === "login"
+            ? "Access your saved loyalty cards, member lists, and print batches."
+            : "Save private loyalty programs and keep your shop data separate."}
+        </p>
+      </div>
+
+      <Card padding={6} elevation="low">
+        <div className="space-y-5">
+          <SegmentedControl
+            label="Account mode"
+            value={mode}
+            layout="fill"
+            onChange={(next) => {
+              setMode(next as "login" | "register");
+              setError(null);
+            }}
+          >
+            <SegmentedControlItem value="login" label="Sign in" />
+            <SegmentedControlItem value="register" label="Create account" />
+          </SegmentedControl>
+
+          {error && (
+            <Banner status="error" title={error} container="card" />
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {mode === "register" && (
+              <TextInput
+                label="Your name"
+                value={name}
+                onChange={(val) => setName(val)}
+                placeholder="Alex Rivera"
+                isRequired
+                width="100%"
+              />
+            )}
+
+            <TextInput
+              type="email"
+              label="Email address"
+              value={email}
+              onChange={(val) => setEmail(val)}
+              placeholder="you@yourshop.com"
+              autoComplete="email"
+              isRequired
+              width="100%"
+            />
+
+            <TextInput
+              type="password"
+              label="Password"
+              value={password}
+              onChange={(val) => setPassword(val)}
+              placeholder={
+                mode === "register"
+                  ? "At least 6 characters"
+                  : "Enter password"
+              }
+              autoComplete={
+                mode === "login" ? "current-password" : "new-password"
+              }
+              isRequired
+              width="100%"
+            />
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              width="100%"
+              label={mode === "login" ? "Sign in" : "Create account"}
+              isLoading={busy}
+              isDisabled={demoBusy}
+              icon={
+                mode === "login" ? (
+                  <LogIn className="h-4 w-4" />
+                ) : (
+                  <UserPlus className="h-4 w-4" />
+                )
+              }
+            />
+          </form>
+
+          <div className="relative flex items-center py-1">
+            <div className="flex-1 border-t border-line" />
+            <span className="px-3 text-xs font-medium text-ink-muted">
+              or explore first
+            </span>
+            <div className="flex-1 border-t border-line" />
+          </div>
+
+          <div className="space-y-2">
+            <Button
+              variant="secondary"
+              size="md"
+              width="100%"
+              label="Continue as Demo Merchant"
+              isLoading={demoBusy}
+              isDisabled={busy}
+              onClick={handleDemo}
+            />
+            <p className="text-center font-mono text-[11px] text-ink-muted">
+              demo@stampkit.app / stampkit123
+            </p>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}

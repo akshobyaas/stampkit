@@ -1,26 +1,233 @@
-@import "tailwindcss";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f7f6;
+  --surface: #ffffff;
+  --surface-muted: #edeff0;
+  --ink: #121614;
+  --ink-muted: #4f5853;
+  --border: #e0e3e1;
+  --brand: #14533d;
+  --brand-dark: #0e3d2c;
+  --success: #14533d;
+  --shadow-soft: 0 1px 2px rgba(18, 22, 20, 0.04), 0 6px 20px -10px rgba(18, 22, 20, 0.07);
+  --shadow-card: 0 1px 3px rgba(18, 22, 20, 0.05), 0 16px 36px -18px rgba(18, 22, 20, 0.11);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-success: var(--success);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-space-grotesk), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Soft shadow surface helpers — blends without harsh border stacks */
+.surface-card {
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-elevated {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Clean solid studio canvas (zero dots/noise) */
+.bg-paper-grid {
+  background-color: var(--bg);
+}
+
+/* Tactile press feedback */
+.pressable {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 180ms var(--ease-out);
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Touch-safe subtle lift */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Smooth glide route transition */
+@keyframes pageGlide {
+  from {
+    opacity: 0.9;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-glide {
+  animation: pageGlide 220ms var(--ease-out) forwards;
+}
+
+/* Soft skeleton pulse (opacity-only, GPU-friendly) */
+@keyframes skelPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton {
+  background: var(--surface-muted);
+  border-radius: 8px;
+  animation: skelPulse 1.5s var(--ease-in-out) infinite;
+}
+
+/* 3D card flip */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Stamp press animation — starts from scale(0.86), never scale(0) */
+@keyframes stampPop {
+  0% {
+    transform: scale(0.86) rotate(-5deg);
+    opacity: 0.35;
+  }
+  65% {
+    transform: scale(1.06) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp-pop {
+  animation: stampPop 240ms var(--ease-out) forwards;
+}
+
+@keyframes statusIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-status-in {
+  animation: statusIn 180ms var(--ease-out) forwards;
+}
+
+@keyframes scanBeam {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(230px);
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.2s var(--ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-glide,
+  .skeleton,
+  .animate-stamp-pop,
+  .animate-status-in,
+  .animate-scan-beam {
+    animation: none !important;
+  }
+  .pressable,
+  .hover-lift,
+  .preserve-3d {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
 }

@@ -1,0 +1,1115 @@
+"use client";
+
+import { jsPDF } from "jspdf";
+import QRCode from "qrcode";
+import { STAMP_ICON_SVG_INNER } from "@/components/StampIcon";
+import {
+  type CustomerCard,
+  type ProgramDesign,
+  type StampIconId,
+} from "./types";
+import {
+  getAppBaseUrl,
+  getCanvasFontStack,
+  getProgramGoal,
+  getStampGridDimensions,
+  hexToRgba,
+  isLightColor,
+  slugify,
+} from "./utils";
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = (err) => reject(err);
+    img.src = src;
+  });
+}
+
+async function renderIconImage(
+  iconId: StampIconId,
+  color: string,
+  sizePx: number
+): Promise<HTMLImageElement> {
+  const inner = STAMP_ICON_SVG_INNER[iconId] || STAMP_ICON_SVG_INNER.star;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  return loadImage(url);
+}
+
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+function truncateText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number
+): string {
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  let out = text;
+  while (out.length > 0 && ctx.measureText(out + "…").width > maxWidth) {
+    out = out.slice(0, -1);
+  }
+  return out + "…";
+}
+
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  maxLines: number
+): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+      if (lines.length === maxLines - 1) break;
+    } else {
+      line = test;
+    }
+  }
+  if (line) {
+    const usedCount = lines.join(" ").split(/\s+/).filter(Boolean).length;
+    const remaining = words.slice(usedCount).join(" ");
+    lines.push(
+      lines.length === maxLines - 1
+        ? truncateText(ctx, remaining, maxWidth)
+        : line
+    );
+  }
+  return lines;
+}
+
+function paintCardPattern(
+  ctx: CanvasRenderingContext2D,
+  design: ProgramDesign,
+  w: number,
+  h: number
+) {
+  ctx.fillStyle = design.backgroundColor;
+  ctx.fillRect(0, 0, w, h);
+
+  const tint = hexToRgba(design.primaryColor, 0.09);
+  const tintSoft = hexToRgba(design.accentColor, 0.14);
+
+  if (design.pattern === "dots") {
+    ctx.fillStyle = tint;
+    for (let x = 20; x < w; x += 34) {
+      for (let y = 20; y < h; y += 34) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (design.pattern === "grid") {
+    ctx.strokeStyle = tint;
+    ctx.lineWidth = 1.5;
+    for (let x = 0; x < w; x += 42) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 42) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  } else if (design.pattern === "diagonal") {
+    ctx.strokeStyle = tint;
+    ctx.lineWidth = 2.5;
+    for (let i = -h; i < w + h; i += 32) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i - h, h);
+      ctx.stroke();
+    }
+  } else if (design.pattern === "waves") {
+    const g1 = ctx.createRadialGradient(w * 0.95, 0, 20, w * 0.95, 0, w * 0.55);
+    g1.addColorStop(0, tintSoft);
+    g1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, w, h);
+
+    const g2 = ctx.createRadialGradient(0, h, 20, 0, h, w * 0.5);
+    g2.addColorStop(0, tint);
+    g2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, w, h);
+  } else if (design.pattern === "gradient") {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, design.backgroundColor);
+    g.addColorStop(1, hexToRgba(design.accentColor, 0.22));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+}
+
+/**
+ * Renders a 300 DPI business-card face (3.5" x 2" = 1050 x 600 px) as a PNG data URL.
+ */
+export async function renderCardFaceDataUrl(
+  design: ProgramDesign,
+  side: "front" | "back",
+  qrUrl: string,
+  options?: {
+    filledStamps?: number;
+    border?: boolean;
+    cardCode?: string;
+    qrCaption?: string;
+    forceQrOnBack?: boolean;
+  }
+): Promise<string> {
+  const W = 1050;
+  const H = 600;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas context unavailable");
+
+  const fontStack = getCanvasFontStack(design.cardFont);
+  const monoStack = '"JetBrains Mono", Consolas, monospace';
+  const programType = design.programType || "stamp";
+  const isPoints = programType === "points";
+  const isPunch = programType === "punch";
+  const goal = getProgramGoal(design);
+  const filledCount = options?.filledStamps ?? 0;
+  const remaining = Math.max(0, goal - filledCount);
+
+  paintCardPattern(ctx, design, W, H);
+
+  if (options?.border) {
+    ctx.strokeStyle = hexToRgba(design.primaryColor, 0.16);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+  }
+
+  if (side === "front") {
+    // Corner accent orb
+    ctx.fillStyle = hexToRgba(design.accentColor, 0.14);
+    ctx.beginPath();
+    ctx.arc(W - 40, 20, 140, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Header icon/logo
+    const padX = 58;
+    const headerY = 50;
+    const badgeSize = 86;
+    if (design.logoDataUrl) {
+      try {
+        const logoImg = await loadImage(design.logoDataUrl);
+        ctx.save();
+        drawRoundedRect(ctx, padX, headerY, badgeSize, badgeSize, 18);
+        ctx.clip();
+        ctx.drawImage(logoImg, padX, headerY, badgeSize, badgeSize);
+        ctx.restore();
+      } catch {
+        ctx.fillStyle = design.primaryColor;
+        drawRoundedRect(ctx, padX, headerY, badgeSize, badgeSize, 18);
+        ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = design.primaryColor;
+      drawRoundedRect(ctx, padX, headerY, badgeSize, badgeSize, 18);
+      ctx.fill();
+      const iconImg = await renderIconImage(design.logoIcon, "#FFFFFF", 96);
+      ctx.drawImage(iconImg, padX + 20, headerY + 20, 46, 46);
+    }
+
+    // Brand name & tagline
+    const textX = padX + badgeSize + 24;
+    ctx.fillStyle = design.textColor;
+    ctx.font = `800 42px ${fontStack}`;
+    ctx.textBaseline = "top";
+    ctx.fillText(truncateText(ctx, design.businessName, 540), textX, headerY + 8);
+
+    if (design.tagline) {
+      ctx.fillStyle = hexToRgba(design.textColor, 0.68);
+      ctx.font = `500 22px ${fontStack}`;
+      ctx.fillText(truncateText(ctx, design.tagline, 540), textX, headerY + 56);
+    }
+
+    // Top-right badge pill
+    const pillLabel = isPoints
+      ? `${design.pointsPerUnit || 10} PTS / ${design.unitLabel || "$1"}`.toUpperCase()
+      : isPunch
+        ? `${remaining} OF ${goal} LEFT`
+        : `${design.stampsRequired} STAMPS`;
+    ctx.font = `700 18px ${fontStack}`;
+    const pillW = ctx.measureText(pillLabel).width + 38;
+    const pillX = W - padX - pillW;
+    const pillY = headerY + 18;
+    ctx.fillStyle = design.accentColor;
+    drawRoundedRect(ctx, pillX, pillY, pillW, 42, 21);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textBaseline = "middle";
+    ctx.fillText(pillLabel, pillX + 19, pillY + 21);
+
+    // Center area: Points balance bar OR Stamp/Punch grid
+    if (isPoints) {
+      const barY = 345;
+      const barW = W - padX * 2;
+      const pct = Math.min(1, filledCount / Math.max(1, goal));
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = design.textColor;
+      ctx.font = `800 96px ${fontStack}`;
+      const numStr = String(filledCount);
+      ctx.fillText(numStr, padX, 294);
+      const numW = ctx.measureText(numStr).width;
+      ctx.font = `700 32px ${fontStack}`;
+      ctx.fillStyle = hexToRgba(design.textColor, 0.58);
+      ctx.fillText("pts", padX + numW + 14, 290);
+
+      ctx.font = `500 24px ${fontStack}`;
+      ctx.fillStyle = hexToRgba(design.textColor, 0.72);
+      ctx.fillText(
+        remaining > 0
+          ? `${remaining} pts to unlock ${design.rewardTitle}`
+          : "Reward ready to redeem",
+        padX,
+        328
+      );
+
+      ctx.textAlign = "right";
+      ctx.font = `700 26px ${monoStack}`;
+      ctx.fillStyle = design.primaryColor;
+      ctx.fillText(`${Math.round(pct * 100)}%`, W - padX, 326);
+
+      ctx.fillStyle = hexToRgba(design.primaryColor, 0.14);
+      drawRoundedRect(ctx, padX, barY, barW, 34, 17);
+      ctx.fill();
+      if (pct > 0) {
+        ctx.fillStyle = design.accentColor;
+        drawRoundedRect(ctx, padX, barY, Math.max(34, barW * pct), 34, 17);
+        ctx.fill();
+      }
+    } else {
+      const { cols, rows } = getStampGridDimensions(design.stampsRequired);
+      const gridTop = 188;
+      const gridBottom = 468;
+      const gridLeft = padX;
+      const gridRight = W - padX;
+      const cellW = (gridRight - gridLeft) / cols;
+      const cellH = (gridBottom - gridTop) / rows;
+      const stampSize = Math.min(cellW * 0.72, cellH * 0.78, 92);
+
+      const filledIcon = await renderIconImage(design.stampIcon, "#FFFFFF", 96);
+      const giftSvg =
+        '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>';
+      const giftImg = await loadImage(
+        `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${design.accentColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${giftSvg}</svg>`)}`
+      );
+
+      for (let i = 0; i < design.stampsRequired; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const cx = gridLeft + c * cellW + cellW / 2;
+        const cy = gridTop + r * cellH + cellH / 2;
+        const isFilled = i < filledCount;
+        const isLast = !isPunch && i === design.stampsRequired - 1;
+
+        ctx.save();
+        ctx.fillStyle = isFilled
+          ? design.accentColor
+          : hexToRgba(design.primaryColor, 0.045);
+        ctx.strokeStyle =
+          isFilled || isLast
+            ? design.accentColor
+            : hexToRgba(design.primaryColor, 0.28);
+        ctx.lineWidth = 4;
+        if (!isFilled) ctx.setLineDash([8, 6]);
+
+        if (design.stampShape === "circle" || design.stampShape === "pill") {
+          ctx.beginPath();
+          ctx.arc(cx, cy, stampSize / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          if (design.stampShape === "badge") {
+            ctx.translate(cx, cy);
+            ctx.rotate(0.06);
+            ctx.translate(-cx, -cy);
+          }
+          drawRoundedRect(
+            ctx,
+            cx - stampSize / 2,
+            cy - stampSize / 2,
+            stampSize,
+            stampSize,
+            design.stampShape === "rounded" ? 18 : 12
+          );
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        if (isFilled) {
+          ctx.drawImage(
+            filledIcon,
+            cx - stampSize * 0.26,
+            cy - stampSize * 0.26,
+            stampSize * 0.52,
+            stampSize * 0.52
+          );
+        } else if (isLast) {
+          ctx.drawImage(
+            giftImg,
+            cx - stampSize * 0.25,
+            cy - stampSize * 0.25,
+            stampSize * 0.5,
+            stampSize * 0.5
+          );
+        } else {
+          ctx.fillStyle = hexToRgba(design.primaryColor, 0.48);
+          ctx.font = `700 ${Math.round(stampSize * 0.3)}px ${monoStack}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i + 1), cx, cy + 1);
+        }
+        ctx.restore();
+      }
+    }
+
+    // Footer separator + reward rule
+    ctx.strokeStyle = hexToRgba(design.primaryColor, 0.16);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, 492);
+    ctx.lineTo(W - padX, 492);
+    ctx.stroke();
+
+    const brandHighlight = isLightColor(design.backgroundColor)
+      ? design.primaryColor
+      : design.accentColor;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = brandHighlight;
+    ctx.font = `800 30px ${fontStack}`;
+    ctx.fillText(truncateText(ctx, design.rewardTitle, 760), padX, 508);
+
+    if (design.frontFooterText) {
+      ctx.fillStyle = hexToRgba(design.textColor, 0.68);
+      ctx.font = `500 20px ${fontStack}`;
+      ctx.fillText(truncateText(ctx, design.frontFooterText, 760), padX, 546);
+    }
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = hexToRgba(design.primaryColor, 0.58);
+    ctx.font = `700 22px ${monoStack}`;
+    const rightCount = isPoints
+      ? `${filledCount}/${goal} PTS`
+      : isPunch
+        ? `${remaining} LEFT`
+        : `${filledCount}/${goal}`;
+    ctx.fillText(
+      options?.cardCode ? options.cardCode : rightCount,
+      W - padX,
+      512
+    );
+    if (options?.cardCode) {
+      ctx.font = `600 15px ${monoStack}`;
+      ctx.fillStyle = hexToRgba(design.textColor, 0.55);
+      ctx.fillText(
+        isPoints ? `${goal} PTS GOAL` : isPunch ? `${goal} SESSIONS` : `0/${goal} STAMPS`,
+        W - padX,
+        544
+      );
+    }
+  } else {
+    // BACK SIDE
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, design.primaryColor);
+    grad.addColorStop(1, design.accentColor);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 14);
+
+    const padX = 62;
+    const textMaxW = design.includeQrOnBack ? 610 : W - padX * 2;
+
+    // Small brand label
+    ctx.fillStyle = design.primaryColor;
+    ctx.font = `800 22px ${fontStack}`;
+    ctx.textBaseline = "top";
+    ctx.fillText(
+      truncateText(ctx, design.businessName.toUpperCase(), textMaxW),
+      padX,
+      62
+    );
+
+    ctx.fillStyle = design.textColor;
+    ctx.font = `800 44px ${fontStack}`;
+    const headlineLines = wrapText(
+      ctx,
+      design.backHeadline || "Thanks for visiting!",
+      textMaxW,
+      2
+    );
+    let y = 104;
+    for (const line of headlineLines) {
+      ctx.fillText(line, padX, y);
+      y += 50;
+    }
+
+    // Contact details
+    y = Math.max(y + 24, 240);
+    ctx.fillStyle = hexToRgba(design.textColor, 0.86);
+    ctx.font = `500 22px ${fontStack}`;
+    const details = [
+      design.address && `📍  ${design.address}`,
+      design.phone && `☎  ${design.phone}`,
+      design.website && `🌐  ${design.website}`,
+      design.instagram && `IG  ${design.instagram}`,
+    ].filter(Boolean) as string[];
+
+    for (const line of details) {
+      ctx.fillText(truncateText(ctx, line, textMaxW), padX, y);
+      y += 38;
+    }
+
+    // Terms at bottom
+    if (design.terms) {
+      ctx.fillStyle = hexToRgba(design.textColor, 0.58);
+      ctx.font = `400 17px ${fontStack}`;
+      const termLines = wrapText(ctx, design.terms, textMaxW, 3);
+      let ty = 468;
+      for (const line of termLines) {
+        ctx.fillText(line, padX, ty);
+        ty += 24;
+      }
+    }
+
+    // QR Code on right
+    if (design.includeQrOnBack || options?.forceQrOnBack) {
+      const boxSize = 264;
+      const boxX = W - padX - boxSize;
+      const boxY = 128;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = hexToRgba(design.primaryColor, 0.16);
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      const qrDataUrl = await QRCode.toDataURL(qrUrl, {
+        width: 480,
+        margin: 1,
+        errorCorrectionLevel: "M",
+        color: { dark: design.primaryColor, light: "#FFFFFF" },
+      });
+      const qrImg = await loadImage(qrDataUrl);
+      ctx.drawImage(qrImg, boxX + 20, boxY + 20, boxSize - 40, boxSize - 40);
+
+      ctx.fillStyle = design.primaryColor;
+      ctx.font = `700 17px ${fontStack}`;
+      ctx.textAlign = "center";
+      ctx.fillText(
+        options?.qrCaption || "SCAN FOR DIGITAL CARD",
+        boxX + boxSize / 2,
+        boxY + boxSize + 20
+      );
+
+      if (options?.cardCode) {
+        ctx.font = `700 20px ${monoStack}`;
+        ctx.fillStyle = design.textColor;
+        ctx.fillText(
+          options.cardCode,
+          boxX + boxSize / 2,
+          boxY + boxSize + 48
+        );
+      }
+    }
+  }
+
+  return canvas.toDataURL("image/png");
+}
+
+function triggerDownload(dataUrl: string, filename: string) {
+  const a = document.createElement("a");
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+export async function downloadSingleCardPng(
+  design: ProgramDesign,
+  side: "front" | "back",
+  qrUrl: string
+) {
+  const dataUrl = await renderCardFaceDataUrl(design, side, qrUrl, {
+    border: true,
+  });
+  triggerDownload(
+    dataUrl,
+    `${slugify(design.businessName)}-loyalty-card-${side}.png`
+  );
+}
+
+export async function downloadSingleCardPdf(
+  design: ProgramDesign,
+  qrUrl: string
+) {
+  const front = await renderCardFaceDataUrl(design, "front", qrUrl);
+  const back = await renderCardFaceDataUrl(design, "back", qrUrl);
+
+  // Standard US business card: 3.5" x 2"
+  const pdf = new jsPDF({
+    orientation: "landscape",
+    unit: "in",
+    format: [3.5, 2],
+  });
+
+  pdf.addImage(front, "PNG", 0, 0, 3.5, 2);
+  pdf.addPage([3.5, 2], "landscape");
+  pdf.addImage(back, "PNG", 0, 0, 3.5, 2);
+
+  pdf.save(`${slugify(design.businessName)}-single-card-3.5x2.pdf`);
+}
+
+export interface SheetExportOptions {
+  paperSize: "letter" | "a4";
+  includeBacks: boolean;
+  showCutMarks: boolean;
+}
+
+/**
+ * Generates a print-ready sheet of 3.5" x 2" cards (10-up on US Letter, 8-up on A4)
+ * with hairline crop/cut marks and mirrored back columns for accurate duplex printing.
+ */
+export async function downloadCardSheetPdf(
+  design: ProgramDesign,
+  qrUrl: string,
+  options: SheetExportOptions
+) {
+  const front = await renderCardFaceDataUrl(design, "front", qrUrl);
+  const back = options.includeBacks
+    ? await renderCardFaceDataUrl(design, "back", qrUrl)
+    : null;
+
+  const isLetter = options.paperSize === "letter";
+  const pageW = isLetter ? 8.5 : 8.2677; // inches
+  const pageH = isLetter ? 11.0 : 11.6929;
+  const cols = 2;
+  const rows = isLetter ? 5 : 4;
+  const cardW = 3.5;
+  const cardH = 2.0;
+  const gapX = isLetter ? 0.25 : 0.25;
+  const gapY = isLetter ? 0.125 : 0.35;
+
+  const totalW = cols * cardW + (cols - 1) * gapX;
+  const totalH = rows * cardH + (rows - 1) * gapY;
+  const startX = (pageW - totalW) / 2;
+  const startY = (pageH - totalH) / 2;
+
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "in",
+    format: isLetter ? "letter" : "a4",
+  });
+
+  const drawCutMarks = (x: number, y: number) => {
+    const len = 0.16;
+    const off = 0.04;
+    pdf.setDrawColor(145, 140, 132);
+    pdf.setLineWidth(0.008);
+    // Top-left
+    pdf.line(x - off - len, y, x - off, y);
+    pdf.line(x, y - off - len, x, y - off);
+    // Top-right
+    pdf.line(x + cardW + off, y, x + cardW + off + len, y);
+    pdf.line(x + cardW, y - off - len, x + cardW, y - off);
+    // Bottom-left
+    pdf.line(x - off - len, y + cardH, x - off, y + cardH);
+    pdf.line(x, y + cardH + off, x, y + cardH + off + len);
+    // Bottom-right
+    pdf.line(x + cardW + off, y + cardH, x + cardW + off + len, y + cardH);
+    pdf.line(x + cardW, y + cardH + off, x + cardW, y + cardH + off + len);
+  };
+
+  // Front sheet
+  pdf.setFontSize(8);
+  pdf.setTextColor(120, 114, 106);
+  pdf.text(
+    `${design.businessName} — Fronts (${cols * rows}-up, 3.5" × 2", print at 100% scale / Actual Size)`,
+    startX,
+    Math.max(0.28, startY - 0.22)
+  );
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = startX + c * (cardW + gapX);
+      const y = startY + r * (cardH + gapY);
+      pdf.addImage(front, "PNG", x, y, cardW, cardH);
+      if (options.showCutMarks) drawCutMarks(x, y);
+    }
+  }
+
+  // Back sheet (mirrored horizontally for duplex long-edge flip)
+  if (back) {
+    pdf.addPage(isLetter ? "letter" : "a4", "portrait");
+    pdf.setFontSize(8);
+    pdf.setTextColor(120, 114, 106);
+    pdf.text(
+      `${design.businessName} — Backs (flip on long edge for duplex printing)`,
+      startX,
+      Math.max(0.28, startY - 0.22)
+    );
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const mirroredCol = cols - 1 - c;
+        const x = startX + mirroredCol * (cardW + gapX);
+        const y = startY + r * (cardH + gapY);
+        pdf.addImage(back, "PNG", x, y, cardW, cardH);
+        if (options.showCutMarks) drawCutMarks(x, y);
+      }
+    }
+  }
+
+  pdf.save(
+    `${slugify(design.businessName)}-cards-${options.paperSize}-${cols * rows}up.pdf`
+  );
+}
+
+/**
+ * Generates multi-page print sheets where EVERY card has its own unique serial
+ * code and unique /card/[token] QR code. Back pages are mirrored horizontally so
+ * each unique QR aligns behind its matching front when printed duplex (long edge).
+ */
+export async function downloadBatchCardSheetPdf(
+  design: ProgramDesign,
+  cards: CustomerCard[],
+  options: SheetExportOptions & { batchLabel?: string; baseUrl?: string }
+) {
+  if (cards.length === 0) throw new Error("Batch has no cards");
+
+  const isLetter = options.paperSize === "letter";
+  const pageW = isLetter ? 8.5 : 8.2677;
+  const pageH = isLetter ? 11.0 : 11.6929;
+  const cols = 2;
+  const rows = isLetter ? 5 : 4;
+  const perSheet = cols * rows;
+  const cardW = 3.5;
+  const cardH = 2.0;
+  const gapX = 0.25;
+  const gapY = isLetter ? 0.125 : 0.35;
+
+  const totalW = cols * cardW + (cols - 1) * gapX;
+  const totalH = rows * cardH + (rows - 1) * gapY;
+  const startX = (pageW - totalW) / 2;
+  const startY = (pageH - totalH) / 2;
+
+  const baseUrl = (options.baseUrl || getAppBaseUrl()).replace(/\/$/, "");
+  const totalSheets = Math.ceil(cards.length / perSheet);
+
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "in",
+    format: isLetter ? "letter" : "a4",
+  });
+
+  const drawCutMarks = (x: number, y: number) => {
+    const len = 0.16;
+    const off = 0.04;
+    pdf.setDrawColor(145, 140, 132);
+    pdf.setLineWidth(0.008);
+    pdf.line(x - off - len, y, x - off, y);
+    pdf.line(x, y - off - len, x, y - off);
+    pdf.line(x + cardW + off, y, x + cardW + off + len, y);
+    pdf.line(x + cardW, y - off - len, x + cardW, y - off);
+    pdf.line(x - off - len, y + cardH, x - off, y + cardH);
+    pdf.line(x, y + cardH + off, x, y + cardH + off + len);
+    pdf.line(x + cardW + off, y + cardH, x + cardW + off + len, y + cardH);
+    pdf.line(x + cardW, y + cardH + off, x + cardW, y + cardH + off + len);
+  };
+
+  for (let sheetIdx = 0; sheetIdx < totalSheets; sheetIdx++) {
+    const slice = cards.slice(sheetIdx * perSheet, (sheetIdx + 1) * perSheet);
+    if (sheetIdx > 0) {
+      pdf.addPage(isLetter ? "letter" : "a4", "portrait");
+    }
+
+    // Front sheet header
+    pdf.setFontSize(8);
+    pdf.setTextColor(100, 110, 122);
+    pdf.text(
+      `${design.businessName} — ${options.batchLabel || "Unique-QR batch"} · Sheet ${sheetIdx + 1}/${totalSheets} Fronts (${slice.length} cards, 100% scale)`,
+      startX,
+      Math.max(0.28, startY - 0.22)
+    );
+
+    const frontFaces: string[] = [];
+    const backFaces: string[] = [];
+
+    for (const card of slice) {
+      const cardUrl = `${baseUrl}/card/${card.token}`;
+      frontFaces.push(
+        await renderCardFaceDataUrl(design, "front", cardUrl, {
+          filledStamps: card.stamps,
+          cardCode: card.shortCode,
+        })
+      );
+      if (options.includeBacks) {
+        backFaces.push(
+          await renderCardFaceDataUrl(design, "back", cardUrl, {
+            cardCode: card.shortCode,
+            qrCaption: "SCAN TO CLAIM & TRACK",
+            forceQrOnBack: true,
+          })
+        );
+      }
+    }
+
+    slice.forEach((_, idx) => {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const x = startX + c * (cardW + gapX);
+      const y = startY + r * (cardH + gapY);
+      pdf.addImage(frontFaces[idx], "PNG", x, y, cardW, cardH);
+      if (options.showCutMarks) drawCutMarks(x, y);
+    });
+
+    if (options.includeBacks) {
+      pdf.addPage(isLetter ? "letter" : "a4", "portrait");
+      pdf.setFontSize(8);
+      pdf.setTextColor(100, 110, 122);
+      pdf.text(
+        `${design.businessName} — ${options.batchLabel || "Unique-QR batch"} · Sheet ${sheetIdx + 1}/${totalSheets} Backs (flip on long edge for duplex alignment)`,
+        startX,
+        Math.max(0.28, startY - 0.22)
+      );
+
+      slice.forEach((_, idx) => {
+        const r = Math.floor(idx / cols);
+        const c = idx % cols;
+        const mirroredCol = cols - 1 - c;
+        const x = startX + mirroredCol * (cardW + gapX);
+        const y = startY + r * (cardH + gapY);
+        pdf.addImage(backFaces[idx], "PNG", x, y, cardW, cardH);
+        if (options.showCutMarks) drawCutMarks(x, y);
+      });
+    }
+  }
+
+  const labelSlug = slugify(options.batchLabel || "unique-batch");
+  pdf.save(
+    `${slugify(design.businessName)}-${labelSlug}-${options.paperSize}-${cards.length}cards.pdf`
+  );
+}
+
+export function downloadBatchCodesCsv(
+  design: ProgramDesign,
+  cards: CustomerCard[],
+  batchLabel?: string,
+  baseUrl?: string
+) {
+  const origin = (baseUrl || getAppBaseUrl()).replace(/\/$/, "");
+  const esc = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+  const rows = [
+    ["Short Code", "Status", "Customer Name", "Stamps", "Rewards Redeemed", "Card URL"].join(","),
+    ...cards.map((c) =>
+      [
+        esc(c.shortCode),
+        esc(c.isClaimed === false ? "Unclaimed" : "Claimed"),
+        esc(c.customerName),
+        esc(c.stamps),
+        esc(c.rewardsRedeemed),
+        esc(`${origin}/card/${c.token}`),
+      ].join(",")
+    ),
+  ];
+  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slugify(design.businessName)}-${slugify(batchLabel || "batch")}-codes.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+export function downloadMembersCsv(
+  design: ProgramDesign,
+  cards: CustomerCard[],
+  baseUrl?: string
+) {
+  const origin = (baseUrl || getAppBaseUrl()).replace(/\/$/, "");
+  const goal = getProgramGoal(design);
+  const esc = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+  const rows = [
+    [
+      "Customer Name",
+      "Short Code",
+      "Source",
+      "Status",
+      "Phone",
+      "Email",
+      "Current Balance",
+      "Goal",
+      "Lifetime Earned",
+      "Rewards Redeemed",
+      "Card URL",
+      "Joined At",
+      "Last Updated",
+    ].join(","),
+    ...cards.map((c) =>
+      [
+        esc(c.customerName),
+        esc(c.shortCode),
+        esc(c.source || "digital"),
+        esc(c.isClaimed === false ? "Unclaimed" : "Active"),
+        esc(c.customerPhone || ""),
+        esc(c.customerEmail || ""),
+        esc(c.stamps),
+        esc(goal),
+        esc(c.lifetimeStamps),
+        esc(c.rewardsRedeemed),
+        esc(`${origin}/card/${c.token}`),
+        esc(c.createdAt),
+        esc(c.updatedAt),
+      ].join(",")
+    ),
+  ];
+  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slugify(design.businessName)}-members.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+export interface PosterExportOptions {
+  format: "a4" | "a5" | "tent";
+}
+
+function parseHexRgb(
+  hex: string,
+  fallback: [number, number, number]
+): [number, number, number] {
+  const raw = (hex || "").replace("#", "").trim();
+  const clean =
+    raw.length === 3
+      ? raw
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : raw;
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return fallback;
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+/**
+ * Generates a print-ready Counter QR Poster (A4 / A5) or folded Table Tent PDF.
+ */
+export async function downloadCounterPosterPdf(
+  design: ProgramDesign,
+  qrUrl: string,
+  options: PosterExportOptions
+) {
+  const qrDataUrl = await QRCode.toDataURL(qrUrl, {
+    width: 900,
+    margin: 2,
+    errorCorrectionLevel: "H",
+    color: { dark: design.primaryColor, light: "#FFFFFF" },
+  });
+
+  const isTent = options.format === "tent";
+  const format = options.format === "a5" ? "a5" : "a4";
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format,
+  });
+
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+  const centerX = pageW / 2;
+
+  const drawPosterPanel = (
+    topY: number,
+    panelH: number,
+    inverted: boolean
+  ) => {
+    const W = pageW;
+    const H = panelH;
+    const scale = Math.min(W / 210, H / 297);
+
+    // Background
+    pdf.saveGraphicsState();
+    const [bgR, bgG, bgB] = parseHexRgb(design.backgroundColor, [245, 246, 248]);
+    pdf.setFillColor(bgR, bgG, bgB);
+    pdf.rect(0, topY, W, H, "F");
+
+    const [prR, prG, prB] = parseHexRgb(design.primaryColor, [17, 24, 39]);
+    const [acR, acG, acB] = parseHexRgb(design.accentColor, [29, 78, 216]);
+
+    // Top bar
+    pdf.setFillColor(prR, prG, prB);
+    pdf.rect(0, topY, W, 10 * scale + 2, "F");
+    pdf.setFillColor(acR, acG, acB);
+    pdf.rect(0, topY + 10 * scale + 2, W, 3 * scale + 1, "F");
+
+    if (inverted) {
+      // For table tent top half, note cut/fold instructions softly at outer edge
+      pdf.setFontSize(8);
+      pdf.setTextColor(150, 145, 138);
+      pdf.text("BACK PANEL — Fold along center dashed line", centerX, topY + H - 6, {
+        align: "center",
+      });
+    }
+
+    let y = topY + H * 0.14;
+
+    // Business Name
+    pdf.setTextColor(prR, prG, prB);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(isTent ? 20 : 28 * scale + 6);
+    pdf.text(design.businessName.toUpperCase(), centerX, y, { align: "center" });
+
+    y += isTent ? 7 : 10;
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(isTent ? 10 : 12 * scale + 2);
+    pdf.setTextColor(100, 94, 86);
+    pdf.text("LOYALTY REWARDS CLUB", centerX, y, { align: "center" });
+
+    // Reward Headline
+    y += isTent ? 12 : 20;
+    pdf.setTextColor(acR, acG, acB);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(isTent ? 22 : 32 * scale + 6);
+    const titleLines = pdf.splitTextToSize(design.rewardTitle, W * 0.8);
+    pdf.text(titleLines, centerX, y, { align: "center" });
+    y += titleLines.length * (isTent ? 9 : 13);
+
+    pdf.setTextColor(prR, prG, prB);
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(isTent ? 11 : 14 * scale + 2);
+    pdf.text(
+      `Collect ${design.stampsRequired} stamps to unlock your free reward`,
+      centerX,
+      y + 2,
+      { align: "center" }
+    );
+
+    // Big QR card frame
+    const qrSize = isTent ? 54 : Math.min(W * 0.48, H * 0.34);
+    const boxPad = isTent ? 5 : 8;
+    const boxY = y + (isTent ? 9 : 16);
+    pdf.setFillColor(255, 255, 255);
+    pdf.setDrawColor(prR, prG, prB);
+    pdf.setLineWidth(0.6);
+    pdf.roundedRect(
+      centerX - qrSize / 2 - boxPad,
+      boxY,
+      qrSize + boxPad * 2,
+      qrSize + boxPad * 2,
+      5,
+      5,
+      "FD"
+    );
+    pdf.addImage(qrDataUrl, "PNG", centerX - qrSize / 2, boxY + boxPad, qrSize, qrSize);
+
+    // Scan CTA pill
+    const pillY = boxY + qrSize + boxPad * 2 + (isTent ? 6 : 10);
+    const pillW = isTent ? 74 : 106;
+    const pillH = isTent ? 10 : 14;
+    pdf.setFillColor(acR, acG, acB);
+    pdf.roundedRect(centerX - pillW / 2, pillY, pillW, pillH, pillH / 2, pillH / 2, "F");
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(isTent ? 10 : 13);
+    pdf.text("SCAN TO JOIN FREE", centerX, pillY + pillH * 0.66, {
+      align: "center",
+    });
+
+    // 3-step strip
+    if (!isTent) {
+      const stepsY = pillY + pillH + 22;
+      const stepLabels = [
+        ["1", "Scan QR Code", "No app needed"],
+        ["2", "Collect Stamps", "On every visit"],
+        ["3", "Redeem Reward", "Show your pass"],
+      ];
+      const colW = (W - 36) / 3;
+      stepLabels.forEach(([num, title, sub], idx) => {
+        const sx = 18 + idx * colW + colW / 2;
+        pdf.setFillColor(prR, prG, prB);
+        pdf.circle(sx, stepsY, 5.5, "F");
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(10);
+        pdf.setFont("helvetica", "bold");
+        pdf.text(num, sx, stepsY + 1.2, { align: "center" });
+
+        pdf.setTextColor(prR, prG, prB);
+        pdf.setFontSize(11);
+        pdf.text(title, sx, stepsY + 12, { align: "center" });
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        pdf.setTextColor(100, 94, 86);
+        pdf.text(sub, sx, stepsY + 17.5, { align: "center" });
+      });
+
+      // Footer URL
+      pdf.setFontSize(8.5);
+      pdf.setTextColor(130, 124, 116);
+      pdf.text(qrUrl.replace(/^https?:\/\//, ""), centerX, topY + H - 12, {
+        align: "center",
+      });
+    }
+
+    pdf.restoreGraphicsState();
+  };
+
+  if (isTent) {
+    // Two identical panels stacked vertically for a folded A4 table tent
+    drawPosterPanel(0, pageH / 2, true);
+    drawPosterPanel(pageH / 2, pageH / 2, false);
+    // Dashed center fold guide
+    pdf.setDrawColor(140, 134, 126);
+    pdf.setLineWidth(0.4);
+    pdf.setLineDashPattern([3, 3], 0);
+    pdf.line(0, pageH / 2, pageW, pageH / 2);
+    pdf.setLineDashPattern([], 0);
+  } else {
+    drawPosterPanel(0, pageH, false);
+  }
+
+  pdf.save(
+    `${slugify(design.businessName)}-qr-${options.format}.pdf`
+  );
+}
