@@ -12,7 +12,7 @@ export default function NotFound() {
       >
         <div className="w-full max-w-md border-2 border-ink bg-surface p-8 text-center">
           <p className="font-mono text-xs font-bold text-brand">Error 404</p>
-          <h1 className="mt-2 font-poster text-4xl sm:text-5xl leading-[0.95] tracking-tight text-ink">
+          <h1 className="mt-2 font-poster text-3xl sm:text-4xl leading-[1.22] tracking-tight text-ink">
             Page not found
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-ink/70">

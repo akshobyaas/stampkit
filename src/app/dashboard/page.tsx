@@ -21,7 +21,7 @@ export default function DashboardPage() {
       >
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink/15 pb-6">
           <div>
-            <h1 className="font-poster text-3xl sm:text-5xl uppercase leading-[0.95] tracking-[-0.03em] text-ink">
+            <h1 className="font-poster text-2xl sm:text-4xl uppercase leading-[1.22] tracking-tight text-ink">
               Loyalty programs
             </h1>
             <p className="mt-2 text-sm sm:text-base text-ink/70">

@@ -19,7 +19,7 @@ export default function BuilderPage() {
         className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-8"
       >
         <div className="mb-6 border-b-2 border-ink/15 pb-5">
-          <h1 className="font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-[-0.03em] text-ink">
+          <h1 className="font-poster text-2xl sm:text-3xl uppercase leading-[1.22] tracking-tight text-ink">
             Card studio
           </h1>
           <p className="mt-1.5 text-sm text-ink/70">

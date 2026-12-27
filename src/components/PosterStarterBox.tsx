@@ -26,7 +26,7 @@ export function PosterStarterBox() {
       <p className="text-[11px] font-semibold text-ink/70">
         Free to start · No app required
       </p>
-      <h2 className="mt-1.5 font-poster text-3xl sm:text-4xl leading-[0.98] tracking-tight text-ink">
+      <h2 className="mt-2 font-poster text-2xl sm:text-3xl leading-[1.32] tracking-tight text-ink">
         Build your
         <br />
         loyalty card

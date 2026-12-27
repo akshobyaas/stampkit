@@ -94,7 +94,7 @@ export function AuthClient() {
   return (
     <div className="mx-auto w-full max-w-md space-y-6">
       <div className="text-center">
-        <h1 className="font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-[-0.03em] text-ink">
+        <h1 className="font-poster text-2xl sm:text-3xl uppercase leading-[1.25] tracking-tight text-ink">
           {mode === "login" ? "Sign in to StampKit" : "Create merchant account"}
         </h1>
         <p className="mt-2 text-sm text-ink/70">

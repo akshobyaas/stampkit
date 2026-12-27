@@ -40,16 +40,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          <h1 className="relative text-center font-poster text-[clamp(3.8rem,13.5vw,9.8rem)] uppercase leading-[0.86] tracking-[-0.045em] text-ink select-none">
+          <h1 className="relative text-center font-poster text-[clamp(2.9rem,10.5vw,7.4rem)] uppercase leading-[1.08] tracking-[-0.02em] text-ink select-none">
             <span data-gsap="hero-word" className="relative z-0 block px-4">LOYALTY</span>
 
             {/* Diagonal ticker ribbon overlaid across the tight seam */}
             <span
               data-gsap="hero-ribbon"
-              className="pointer-events-none absolute inset-x-0 top-[48%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-surface py-1.5 sm:py-2 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
+              className="pointer-events-none absolute inset-x-0 top-[49%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-surface py-1.5 sm:py-2 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
               aria-hidden="true"
             >
-              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-poster text-[11px] sm:text-xs uppercase tracking-[0.09em] text-ink">
+              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.12em] text-ink">
                 {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
                   (word, idx) => (
                     <span key={idx} className="inline-flex items-center gap-8">
@@ -107,7 +107,7 @@ export default function HomePage() {
 
         {/* Centered bold poster statement */}
         <section className="mx-auto max-w-2xl px-4 pb-16 text-center">
-          <h2 className="font-poster text-2xl sm:text-4xl leading-[1.08] tracking-tight text-[#141615]">
+          <h2 className="font-poster text-xl sm:text-3xl leading-[1.28] tracking-tight text-[#141615]">
             Stamp at the counter.
             <br />
             Scan on every phone.
@@ -169,12 +169,12 @@ export default function HomePage() {
               <p className="mb-3 text-xs font-bold text-[#141615]/70">
                 Included out of the box
               </p>
-              <ul data-gsap="features-list" className="space-y-1.5 sm:space-y-2">
+              <ul data-gsap="features-list" className="space-y-3 sm:space-y-3.5">
                 {FEATURE_LIST.map((item) => (
                   <li
                     key={item}
                     data-gsap="feature-item"
-                    className="font-poster text-2xl sm:text-3xl leading-tight tracking-tight text-[#141615]"
+                    className="font-poster text-lg sm:text-2xl leading-[1.28] tracking-tight text-[#141615]"
                   >
                     {item}
                   </li>
