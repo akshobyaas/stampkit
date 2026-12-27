@@ -13,8 +13,8 @@ export function Footer() {
           </Suspense>{" "}
           StampKit · Built by <strong className="text-ink">Akshobya</strong>
         </span>
-        <span className="hidden sm:inline text-ink/30" aria-hidden="true">
-          |
+        <span className="hidden sm:inline text-brand" aria-hidden="true">
+          •
         </span>
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <Link href="/templates" className="underline hover:text-ink">

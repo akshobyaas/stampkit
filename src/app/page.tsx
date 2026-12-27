@@ -46,15 +46,15 @@ export default function HomePage() {
             {/* Diagonal ticker ribbon overlaid across the tight seam */}
             <span
               data-gsap="hero-ribbon"
-              className="pointer-events-none absolute inset-x-0 top-[49%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-surface py-1.5 sm:py-2 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
+              className="pointer-events-none absolute inset-x-0 top-[49%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-brand py-2 sm:py-2.5 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
               aria-hidden="true"
             >
-              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.12em] text-ink">
+              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.12em] text-surface">
                 {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
                   (word, idx) => (
                     <span key={idx} className="inline-flex items-center gap-8">
                       <span>{word}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-surface" />
                     </span>
                   )
                 )}
@@ -147,7 +147,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <hr className="mx-auto mt-14 max-w-lg border-[#141615]/20" />
+          <div className="mx-auto mt-14 h-1 w-16 bg-brand" aria-hidden="true" />
         </section>
 
         {/* Printer Mascot + Bold Feature List */}
@@ -166,7 +166,7 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-7 text-center md:text-left">
-              <p className="mb-3 text-xs font-bold text-[#141615]/70">
+              <p className="mb-3 text-xs font-bold text-brand">
                 Included out of the box
               </p>
               <ul data-gsap="features-list" className="space-y-3 sm:space-y-3.5">
@@ -174,9 +174,13 @@ export default function HomePage() {
                   <li
                     key={item}
                     data-gsap="feature-item"
-                    className="font-poster text-lg sm:text-2xl leading-[1.28] tracking-tight text-[#141615]"
+                    className="flex items-center justify-center md:justify-start gap-3 font-poster text-lg sm:text-2xl leading-[1.28] tracking-tight text-ink"
                   >
-                    {item}
+                    <span
+                      className="h-2.5 w-2.5 rounded-full bg-brand shrink-0 hidden sm:inline-block"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -241,11 +245,11 @@ export default function HomePage() {
         <section id="pricing" className="mx-auto max-w-5xl px-4 pb-12">
           <hr className="mb-12 border-ink/20" />
           <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 text-center sm:text-left">
-            <div className="border border-ink/25 bg-surface p-6">
-              <div className="text-xs font-semibold text-ink/70">
+            <div className="border border-ink/25 border-t-4 border-t-brand bg-surface p-6">
+              <div className="text-xs font-bold text-brand">
                 Single shop
               </div>
-              <div className="mt-1 font-poster text-4xl text-ink">₹0</div>
+              <div className="mt-1 font-poster text-4xl text-brand">₹0</div>
               <p className="mt-2 text-xs leading-relaxed text-ink/75">
                 All 12 templates, stamps, points, punch passes, A4 and Letter
                 PDF sheets, unique-QR batches, scanner, and CSV export.

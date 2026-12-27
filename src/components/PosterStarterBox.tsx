@@ -21,9 +21,9 @@ export function PosterStarterBox() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative z-10 mx-auto w-full max-w-md border-2 border-ink bg-surface p-6 sm:p-8 text-center"
+      className="relative z-10 mx-auto w-full max-w-md border-2 border-ink border-t-[6px] border-t-brand bg-surface p-6 sm:p-8 text-center"
     >
-      <p className="text-[11px] font-semibold text-ink/70">
+      <p className="text-[11px] font-bold text-brand">
         Free to start · No app required
       </p>
       <h2 className="mt-2 font-poster text-2xl sm:text-3xl leading-[1.32] tracking-tight text-ink">
@@ -83,7 +83,7 @@ export function PosterStarterBox() {
 
         <button
           type="submit"
-          className="pressable w-full bg-ink py-3.5 text-xs font-bold text-surface hover:bg-brand"
+          className="pressable w-full bg-brand py-3.5 text-xs font-bold text-surface hover:bg-ink"
         >
           Open card studio
         </button>
