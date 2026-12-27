@@ -6,6 +6,7 @@ const hexColorSchema = z
 
 export const programDesignSchema = z.object({
   programType: z.enum(["stamp", "points", "punch"]).optional().default("stamp"),
+  cardMode: z.enum(["digital", "print"]).optional().default("digital"),
   cardFont: z
     .enum(["modern", "editorial", "bold", "mono", "poster"])
     .optional()

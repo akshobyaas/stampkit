@@ -266,6 +266,7 @@ export function BuilderClient() {
         const p = data.program;
         const loaded: ProgramDesign = {
           programType: p.programType || "stamp",
+          cardMode: p.cardMode || "digital",
           cardFont: p.cardFont || "modern",
           cardSize: p.cardSize || "business",
           customFontName: p.customFontName || "",
@@ -503,17 +504,25 @@ export function BuilderClient() {
   const previewGoal = getProgramGoal(design);
   const previewSizeSpec = getCardSizeSpec(design.cardSize);
 
+  const isPrintMode = design.cardMode === "print";
   const tabs: {
     id: TabId;
     label: string;
     icon: OmakaseIcon;
-  }[] = [
-    { id: "template", label: "Templates", icon: LayersIcon },
-    { id: "brand", label: "Brand", icon: PaletteIcon },
-    { id: "rules", label: "Rules", icon: BadgeCheckIcon },
-    { id: "back", label: "Back & QR", icon: QrCodeIcon },
-    { id: "security", label: "PIN", icon: LockIcon },
-  ];
+  }[] = isPrintMode
+    ? [
+        { id: "template", label: "Templates", icon: LayersIcon },
+        { id: "brand", label: "Brand", icon: PaletteIcon },
+        { id: "rules", label: "Rules", icon: BadgeCheckIcon },
+        { id: "back", label: "Back & Size", icon: QrCodeIcon },
+      ]
+    : [
+        { id: "template", label: "Templates", icon: LayersIcon },
+        { id: "brand", label: "Brand", icon: PaletteIcon },
+        { id: "rules", label: "Rules", icon: BadgeCheckIcon },
+        { id: "back", label: "Back & QR", icon: QrCodeIcon },
+        { id: "security", label: "PIN", icon: LockIcon },
+      ];
 
   if (loadingEdit) {
     return (
@@ -529,8 +538,66 @@ export function BuilderClient() {
       {/* Left: Editor Panel */}
       <div className="lg:col-span-6 xl:col-span-5">
         <div className="border-2 border-ink bg-surface overflow-hidden">
+          {/* Clear 1-mode choice so shopkeepers never juggle both */}
+          <div className="border-b-2 border-ink bg-background p-3 space-y-1.5">
+            <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink/70">
+              How will this shop run stamps?
+            </p>
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Card delivery mode">
+              <button
+                type="button"
+                aria-pressed={!isPrintMode}
+                onClick={() => {
+                  commitDesign((prev) => ({
+                    ...prev,
+                    cardMode: "digital",
+                    includeQrOnBack: true,
+                  }));
+                }}
+                className={`pressable border-2 px-3 py-2 text-left transition-colors ${
+                  !isPrintMode
+                    ? "border-brand bg-surface text-ink"
+                    : "border-ink/20 bg-surface/60 text-ink/70 hover:border-ink/50"
+                }`}
+              >
+                <div className="text-xs font-bold leading-tight">
+                  Digital QR / NFC
+                </div>
+                <div className="mt-0.5 text-[10px] text-ink/65">
+                  One counter poster · on phone
+                </div>
+              </button>
+              <button
+                type="button"
+                aria-pressed={isPrintMode}
+                onClick={() => {
+                  commitDesign((prev) => ({
+                    ...prev,
+                    cardMode: "print",
+                    includeQrOnBack: false,
+                  }));
+                  if (tab === "security") setTab("back");
+                }}
+                className={`pressable border-2 px-3 py-2 text-left transition-colors ${
+                  isPrintMode
+                    ? "border-brand bg-surface text-ink"
+                    : "border-ink/20 bg-surface/60 text-ink/70 hover:border-ink/50"
+                }`}
+              >
+                <div className="text-xs font-bold leading-tight">
+                  Printable Cards
+                </div>
+                <div className="mt-0.5 text-[10px] text-ink/65">
+                  Paper sheets · hand-stamped
+                </div>
+              </button>
+            </div>
+          </div>
+
           {/* Tabs */}
-          <div className="grid grid-cols-5 border-b-2 border-ink bg-background pt-1.5 px-1.5 gap-0.5">
+          <div
+            className={`grid ${isPrintMode ? "grid-cols-4" : "grid-cols-5"} border-b-2 border-ink bg-background pt-1.5 px-1.5 gap-0.5`}
+          >
             {tabs.map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -1314,7 +1381,8 @@ export function BuilderClient() {
                   </p>
                 </div>
 
-                {/* Growth & Review Perks */}
+                {/* Growth & Review Perks (Digital mode) */}
+                {!isPrintMode && (
                 <div className="rounded-xl border border-line bg-surface-muted/40 p-3.5 space-y-3">
                   <div>
                     <h3 className="text-xs font-bold text-ink">
@@ -1382,6 +1450,7 @@ export function BuilderClient() {
                     Enable “Refer a friend (+1 stamp)” WhatsApp button
                   </label>
                 </div>
+                )}
               </div>
             )}
 

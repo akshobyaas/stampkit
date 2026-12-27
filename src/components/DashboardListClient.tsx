@@ -166,6 +166,9 @@ export function DashboardListClient() {
                 <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-ink shrink-0">
                   {program.category}
                 </span>
+                <span className="border border-brand/30 bg-surface px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-brand shrink-0">
+                  {program.cardMode === "print" ? "Printable" : "Digital QR"}
+                </span>
               </div>
               <p className="mt-1 text-xs text-ink/70 truncate">
                 {program.programType === "points"
@@ -228,28 +231,46 @@ export function DashboardListClient() {
             </div>
           </dl>
 
-          <div className="mt-auto grid grid-cols-3 gap-2">
-            <Link
-              href={`/dashboard/${program.id}`}
-              className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
-            >
-              Manage
-            </Link>
-            <Link
-              href={`/dashboard/${program.id}/print`}
-              className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-surface px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
-            >
-              <PrinterIcon corner="sharp" size={14} />
-              Print
-            </Link>
-            <Link
-              href={`/dashboard/${program.id}/scan`}
-              className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
-            >
-              <ScanIcon corner="sharp" size={14} />
-              Scan
-            </Link>
-          </div>
+          {program.cardMode === "print" ? (
+            <div className="mt-auto grid grid-cols-2 gap-2">
+              <Link
+                href={`/dashboard/${program.id}`}
+                className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
+              >
+                Manage
+              </Link>
+              <Link
+                href={`/dashboard/${program.id}/print`}
+                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
+              >
+                <PrinterIcon corner="sharp" size={14} />
+                Print PDF
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-auto grid grid-cols-3 gap-2">
+              <Link
+                href={`/dashboard/${program.id}`}
+                className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
+              >
+                Manage
+              </Link>
+              <Link
+                href={`/dashboard/${program.id}/print`}
+                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-surface px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
+              >
+                <PrinterIcon corner="sharp" size={14} />
+                Poster
+              </Link>
+              <Link
+                href={`/dashboard/${program.id}/scan`}
+                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
+              >
+                <ScanIcon corner="sharp" size={14} />
+                Scan
+              </Link>
+            </div>
+          )}
         </article>
       ))}
       </div>

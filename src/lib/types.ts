@@ -4,6 +4,8 @@ export type CardFontId = "modern" | "editorial" | "bold" | "mono" | "poster";
 
 export type CardSizeId = "business" | "cr80";
 
+export type CardMode = "digital" | "print";
+
 export type StampIconId =
   | "coffee"
   | "star"
@@ -61,6 +63,7 @@ export type BusinessCategory =
 
 export interface ProgramDesign {
   programType?: ProgramType;
+  cardMode?: CardMode;
   cardFont?: CardFontId;
   cardSize?: CardSizeId;
   customFontName?: string;

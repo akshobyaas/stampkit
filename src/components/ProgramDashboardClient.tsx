@@ -364,20 +364,32 @@ export function ProgramDashboardClient({
             <EditIcon corner="sharp" size={14} />
             Edit design
           </Link>
-          <Link
-            href={`/dashboard/${program.id}/print`}
-            className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-bold text-ink hover:bg-surface-muted"
-          >
-            <PrinterIcon corner="sharp" size={14} />
-            Print studio
-          </Link>
-          <Link
-            href={`/dashboard/${program.id}/scan`}
-            className="pressable inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-dark"
-          >
-            <ScanIcon corner="sharp" size={14} />
-            Open scanner
-          </Link>
+          {program.cardMode === "print" ? (
+            <Link
+              href={`/dashboard/${program.id}/print`}
+              className="pressable inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-dark"
+            >
+              <PrinterIcon corner="sharp" size={14} />
+              Print cards (PDF)
+            </Link>
+          ) : (
+            <>
+              <Link
+                href={`/dashboard/${program.id}/print`}
+                className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-bold text-ink hover:bg-surface-muted"
+              >
+                <PrinterIcon corner="sharp" size={14} />
+                Counter poster
+              </Link>
+              <Link
+                href={`/dashboard/${program.id}/scan`}
+                className="pressable inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-dark"
+              >
+                <ScanIcon corner="sharp" size={14} />
+                Open scanner
+              </Link>
+            </>
+          )}
         </div>
       </div>
 
@@ -461,66 +473,105 @@ export function ProgramDashboardClient({
         </div>
 
         <div className="lg:col-span-5 rounded-2xl border border-line bg-surface p-6 flex flex-col items-center text-center justify-between">
-          <div>
-            <h2 className="text-lg font-extrabold text-ink">
-              Counter sign-up QR
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-              Customers scan this to open their own digital loyalty pass with no
-              app download.
-            </p>
-          </div>
-
-          <div className="my-4 rounded-xl border border-line bg-white p-3">
-            <QrCodeImage
-              value={joinUrl}
-              size={148}
-              darkColor={program.primaryColor}
-              alt={`Sign-up QR code for ${program.businessName}`}
-            />
-          </div>
-
-          <div className="w-full space-y-2">
-            <div className="flex items-center gap-2 rounded-lg border border-line bg-surface-muted px-3 py-2">
-              <span className="flex-1 truncate font-mono text-[11px] text-ink">
-                {joinUrl}
-              </span>
-              <button
-                type="button"
-                onClick={copyJoinUrl}
-                className="pressable inline-flex items-center gap-1 rounded-md bg-surface px-2 py-1 text-[11px] font-bold text-ink border border-line hover:bg-ink hover:text-white"
-              >
-                {copied ? (
-                  <CheckIcon corner="sharp" size={12} className="text-brand" />
-                ) : (
-                  <CopyIcon corner="sharp" size={12} />
-                )}
-                {copied ? "Copied" : "Copy"}
-              </button>
+          {program.cardMode === "print" ? (
+            <div className="flex h-full w-full flex-col justify-between gap-5 py-2">
+              <div className="space-y-2">
+                <span className="inline-block border border-brand/30 bg-background px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-brand">
+                  Printable cards mode
+                </span>
+                <h2 className="text-lg font-extrabold text-ink">
+                  Ready to print &amp; hand-stamp
+                </h2>
+                <p className="text-xs leading-relaxed text-ink-muted">
+                  This shop runs physical paper cards ({program.cardSize === "cr80" ? 'ATM / CR80 3.37" × 2.125"' : 'Visiting 3.5" × 2"'}). No phone scanning or QR codes needed at billing.
+                </p>
+              </div>
+              <div className="space-y-2.5 w-full">
+                <Link
+                  href={`/dashboard/${program.id}/print`}
+                  className="pressable inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 text-xs font-bold text-white hover:bg-ink"
+                >
+                  <PrinterIcon corner="sharp" size={15} />
+                  Open Print Studio (8-up / 10-up PDF)
+                </Link>
+                <Link
+                  href={`/builder?edit=${program.id}`}
+                  className="block text-[11px] font-semibold text-ink-muted underline underline-offset-2 hover:text-ink"
+                >
+                  Want phone QR scanning instead? Switch mode in Card Studio
+                </Link>
+              </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={downloadJoinQrPng}
-                className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-bold text-ink hover:bg-surface-muted"
-              >
-                <DownloadIcon corner="sharp" size={14} />
-                Download PNG
-              </button>
-              <Link
-                href={`/join/${program.slug}`}
-                className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-bold text-white hover:bg-brand"
-              >
-                <ExternalLinkIcon corner="sharp" size={14} />
-                Join page
-              </Link>
-            </div>
-            <NfcShareBox
-              joinUrl={joinUrl}
-              businessName={program.businessName}
-              rewardTitle={program.rewardTitle}
-            />
-          </div>
+          ) : (
+            <>
+              <div>
+                <h2 className="text-lg font-extrabold text-ink">
+                  Counter sign-up QR
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                  Customers scan this to open their own digital loyalty pass with no
+                  app download.
+                </p>
+              </div>
+
+              <div className="my-4 rounded-xl border border-line bg-white p-3">
+                <QrCodeImage
+                  value={joinUrl}
+                  size={148}
+                  darkColor={program.primaryColor}
+                  alt={`Sign-up QR code for ${program.businessName}`}
+                />
+              </div>
+
+              <div className="w-full space-y-2">
+                <div className="flex items-center gap-2 rounded-lg border border-line bg-surface-muted px-3 py-2">
+                  <span className="flex-1 truncate font-mono text-[11px] text-ink">
+                    {joinUrl}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyJoinUrl}
+                    className="pressable inline-flex items-center gap-1 rounded-md bg-surface px-2 py-1 text-[11px] font-bold text-ink border border-line hover:bg-ink hover:text-white"
+                  >
+                    {copied ? (
+                      <CheckIcon corner="sharp" size={12} className="text-brand" />
+                    ) : (
+                      <CopyIcon corner="sharp" size={12} />
+                    )}
+                    {copied ? "Copied" : "Copy"}
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={downloadJoinQrPng}
+                    className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-bold text-ink hover:bg-surface-muted"
+                  >
+                    <DownloadIcon corner="sharp" size={14} />
+                    Download PNG
+                  </button>
+                  <Link
+                    href={`/join/${program.slug}`}
+                    className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-bold text-white hover:bg-brand"
+                  >
+                    <ExternalLinkIcon corner="sharp" size={14} />
+                    Join page
+                  </Link>
+                </div>
+                <NfcShareBox
+                  joinUrl={joinUrl}
+                  businessName={program.businessName}
+                  rewardTitle={program.rewardTitle}
+                />
+                <Link
+                  href={`/builder?edit=${program.id}`}
+                  className="block pt-1 text-[10.5px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+                >
+                  Prefer paper stamp cards? Switch mode in Card Studio
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
 

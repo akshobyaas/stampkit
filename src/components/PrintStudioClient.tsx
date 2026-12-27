@@ -84,6 +84,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
         if (!active) return;
         setProgram(progData.program);
         if (progData.program?.cardSize === "cr80") setCardSize("cr80");
+        if (progData.program?.cardMode === "print") setSheetMode("standard");
         setBatches(batchData.batches || []);
       })
       .catch(() => {
@@ -305,6 +306,20 @@ export function PrintStudioClient({ programId }: { programId: string }) {
       )}
       {error && (
         <Banner status="error" title={error} container="card" />
+      )}
+
+      {program.cardMode !== "print" && (
+        <div className="rounded-2xl border border-line bg-surface px-5 py-3.5 text-xs text-ink-muted flex flex-wrap items-center justify-between gap-2">
+          <span>
+            This program is set to <strong className="text-ink">Digital QR / NFC</strong> mode — most shops only need the <strong className="text-ink">Counter QR Poster</strong> below.
+          </span>
+          <a
+            href="#counter-poster"
+            className="font-bold text-brand underline underline-offset-2 hover:text-ink"
+          >
+            Jump to poster
+          </a>
+        </div>
       )}
 
       {/* 1. Business-Card Sheet PDF */}
@@ -675,7 +690,10 @@ export function PrintStudioClient({ programId }: { programId: string }) {
       </section>
 
       {/* 2. Counter QR Poster / Table Tent */}
-      <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8 shadow-xs">
+      <section
+        id="counter-poster"
+        className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-8 shadow-xs"
+      >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-2 rounded-md bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
