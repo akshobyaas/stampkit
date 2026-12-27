@@ -73,6 +73,19 @@ export const metadata: Metadata = {
     title: "StampKit",
     statusBarStyle: "default",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      {
+        url: "/images/stampkit-favicon-192.png?v=2",
+        type: "image/png",
+        sizes: "192x192",
+      },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-icon?v=2",
+  },
 };
 
 export const viewport: Viewport = {
