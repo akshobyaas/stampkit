@@ -95,6 +95,7 @@ export function LoyaltyCardFace({
   const cardFontFamily = getCardFontStack(design.cardFont);
   const darkBg = !isLightColor(design.backgroundColor);
   const brandHighlight = darkBg ? design.accentColor : design.primaryColor;
+  const inkOnCard = darkBg ? design.textColor : design.primaryColor;
   const remaining = Math.max(0, goal - filledStamps);
   const badgeText = isPoints
     ? `${design.pointsPerUnit || 10} pts / ${design.unitLabel || "$1"}`
@@ -267,8 +268,8 @@ export function LoyaltyCardFace({
             />
           ) : (
             <div
-              className={`${compact ? "h-8 w-8 rounded-lg" : "h-10 w-10 rounded-xl"} flex items-center justify-center text-white shadow-sm shrink-0`}
-              style={{ backgroundColor: design.primaryColor }}
+              className={`${compact ? "h-8 w-8 rounded-lg" : "h-10 w-10 rounded-xl"} flex items-center justify-center text-white shadow-sm shrink-0 ${darkBg ? "border border-white/20" : ""}`}
+              style={{ backgroundColor: darkBg ? design.secondaryColor : design.primaryColor }}
             >
               <StampIcon
                 id={design.logoIcon}
@@ -285,7 +286,8 @@ export function LoyaltyCardFace({
             </h3>
             {design.tagline && (
               <p
-                className={`truncate opacity-70 ${compact ? "text-[10px]" : "text-xs"}`}
+                className={`truncate opacity-75 ${compact ? "text-[10px]" : "text-xs"}`}
+                style={{ color: design.textColor }}
               >
                 {design.tagline}
               </p>
@@ -318,7 +320,8 @@ export function LoyaltyCardFace({
                 </span>
               </div>
               <div
-                className={`mt-1 opacity-70 ${compact ? "text-[9px]" : "text-[11px]"}`}
+                className={`mt-1 opacity-75 ${compact ? "text-[9px]" : "text-[11px]"}`}
+                style={{ color: design.textColor }}
               >
                 {remaining > 0
                   ? `${remaining} pts to unlock ${design.rewardTitle}`
@@ -326,15 +329,15 @@ export function LoyaltyCardFace({
               </div>
             </div>
             <span
-              className={`font-mono font-bold opacity-70 ${compact ? "text-[9px]" : "text-xs"}`}
-              style={{ color: design.primaryColor }}
+              className={`font-mono font-bold opacity-80 ${compact ? "text-[9px]" : "text-xs"}`}
+              style={{ color: brandHighlight }}
             >
               {Math.min(100, Math.round((filledStamps / goal) * 100))}%
             </span>
           </div>
           <div
             className={`${compact ? "h-2.5" : "h-3.5"} w-full overflow-hidden rounded-full`}
-            style={{ backgroundColor: hexToRgba(design.primaryColor, 0.12) }}
+            style={{ backgroundColor: hexToRgba(inkOnCard, 0.16) }}
           >
             <div
               className="h-full rounded-full transition-[width] duration-200"
@@ -358,14 +361,14 @@ export function LoyaltyCardFace({
             const style: React.CSSProperties = {
               backgroundColor: isFilled
                 ? design.accentColor
-                : hexToRgba(design.primaryColor, 0.045),
+                : hexToRgba(inkOnCard, darkBg ? 0.08 : 0.045),
               borderColor: isFilled
                 ? design.accentColor
                 : isLast
                   ? design.accentColor
-                  : hexToRgba(design.primaryColor, 0.25),
+                  : hexToRgba(inkOnCard, darkBg ? 0.35 : 0.25),
               borderStyle: isFilled ? "solid" : "dashed",
-              color: isFilled ? "#FFFFFF" : design.primaryColor,
+              color: isFilled ? "#FFFFFF" : inkOnCard,
             };
             const inner = isFilled ? (
               <StampIcon
@@ -423,7 +426,7 @@ export function LoyaltyCardFace({
       {/* Footer reward callout */}
       <div
         className="relative flex items-center justify-between gap-2 border-t pt-2"
-        style={{ borderColor: hexToRgba(design.primaryColor, 0.14) }}
+        style={{ borderColor: hexToRgba(inkOnCard, 0.18) }}
       >
         <div className="min-w-0">
           <div
@@ -434,14 +437,16 @@ export function LoyaltyCardFace({
           </div>
           {design.frontFooterText && (
             <div
-              className={`truncate opacity-70 ${compact ? "text-[8.5px]" : "text-[10px]"}`}
+              className={`truncate opacity-75 ${compact ? "text-[8.5px]" : "text-[10px]"}`}
+              style={{ color: design.textColor }}
             >
               {design.frontFooterText}
             </div>
           )}
         </div>
         <span
-          className={`shrink-0 font-mono font-semibold opacity-65 ${compact ? "text-[8.5px]" : "text-[10px]"}`}
+          className={`shrink-0 font-mono font-semibold opacity-75 ${compact ? "text-[8.5px]" : "text-[10px]"}`}
+          style={{ color: design.textColor }}
         >
           {isPoints
             ? `${filledStamps}/${goal} pts`

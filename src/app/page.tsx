@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ink overflow-x-clip">
       {/* Minimal poster header */}
-      <header className="no-print mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-8">
+      <header className="no-print mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between px-4 sm:px-8">
         <Link
           href="/"
           className="pressable inline-flex items-center gap-2 font-bold text-ink"

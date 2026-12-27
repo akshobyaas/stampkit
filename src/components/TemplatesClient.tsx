@@ -29,8 +29,29 @@ export function TemplatesClient() {
   return (
     <div>
       {/* Filter Toolbar */}
-      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter templates by category">
+      <div className="mb-6 flex flex-col gap-4 border-y-2 border-ink/15 py-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs font-bold uppercase tracking-wider text-ink/70" aria-live="polite">
+            Showing {filtered.length} of {CARD_TEMPLATES.length} templates
+          </p>
+
+          <div className="relative w-full sm:w-80 shrink-0">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/55" />
+            <label htmlFor="template-search" className="sr-only">
+              Search templates
+            </label>
+            <input
+              id="template-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by business or reward"
+              className="w-full border-2 border-ink bg-surface py-2 pl-9 pr-3 text-xs font-semibold text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter templates by category">
           {(["All", ...BUSINESS_CATEGORIES] as const).map((cat) => {
             const active = category === cat;
             return (
@@ -39,10 +60,10 @@ export function TemplatesClient() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(cat)}
-                className={`pressable rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                className={`pressable border px-2.5 py-1.5 text-[11px] font-bold ${
                   active
-                    ? "bg-ink text-white"
-                    : "border border-line bg-surface text-ink-muted hover:text-ink hover:bg-surface-muted"
+                    ? "border-ink bg-ink text-surface"
+                    : "border-ink/25 bg-surface text-ink hover:border-ink hover:bg-background"
                 }`}
               >
                 {cat}
@@ -50,35 +71,15 @@ export function TemplatesClient() {
             );
           })}
         </div>
-
-        <div className="relative w-full lg:w-72 shrink-0">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
-          <label htmlFor="template-search" className="sr-only">
-            Search templates
-          </label>
-          <input
-            id="template-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by business or reward"
-            className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted/75 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15"
-          />
-        </div>
       </div>
-
-      {/* Results count */}
-      <p className="mb-4 text-xs font-medium text-ink-muted" aria-live="polite">
-        Showing {filtered.length} of {CARD_TEMPLATES.length} templates
-      </p>
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
-          <p className="text-base font-bold text-ink">
+        <div className="border-2 border-dashed border-ink/35 bg-surface p-12 text-center">
+          <p className="font-poster text-xl text-ink">
             No templates match &ldquo;{query}&rdquo;
           </p>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-sm text-ink/70">
             Clear the filter or start with a blank custom card.
           </p>
           <div className="mt-5 flex justify-center gap-2">
@@ -88,13 +89,13 @@ export function TemplatesClient() {
                 setCategory("All");
                 setQuery("");
               }}
-              className="pressable rounded-lg border border-line bg-surface-muted px-4 py-2 text-sm font-semibold text-ink hover:bg-line/70"
+              className="pressable border-2 border-ink bg-surface px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-ink hover:bg-background"
             >
               Reset filters
             </button>
             <Link
               href="/builder"
-              className="pressable rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand-dark"
+              className="pressable border-2 border-ink bg-brand px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
             >
               Create a card
             </Link>
@@ -107,7 +108,7 @@ export function TemplatesClient() {
             return (
               <article
                 key={tpl.id}
-                className="hover-lift surface-card flex flex-col rounded-2xl p-4"
+                className="flex flex-col border-2 border-ink bg-surface p-4 transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <LoyaltyCardFace
                   design={tpl.design}
@@ -124,12 +125,14 @@ export function TemplatesClient() {
                 <div className="mt-4 flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-bold text-ink">{tpl.name}</h2>
-                      <p className="text-xs font-medium text-ink-muted">
+                      <h2 className="font-poster text-lg leading-tight tracking-tight text-ink">
+                        {tpl.name}
+                      </h2>
+                      <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-ink/60">
                         {tpl.category}
                       </p>
                     </div>
-                    <span className="rounded-md bg-surface-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-muted shrink-0">
+                    <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-[10.5px] font-bold text-ink shrink-0">
                       {tpl.design.programType === "points"
                         ? `${tpl.design.targetPoints || 100} pts`
                         : tpl.design.programType === "punch"
@@ -138,14 +141,14 @@ export function TemplatesClient() {
                     </span>
                   </div>
 
-                  <p className="mt-2 flex-1 text-xs leading-relaxed text-ink-muted">
+                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-ink/75">
                     {tpl.description}
                   </p>
 
-                  <div className="mt-4 flex items-center gap-2 pt-3 border-t border-line/70">
+                  <div className="mt-4 flex items-center gap-2 pt-3 border-t border-ink/15">
                     <Link
                       href={`/builder?template=${tpl.id}`}
-                      className="pressable flex-1 inline-flex items-center justify-center rounded-lg bg-ink px-3.5 py-2 text-xs font-bold text-white hover:bg-brand"
+                      className="pressable flex-1 inline-flex items-center justify-center border-2 border-ink bg-brand px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
                     >
                       Use template
                     </Link>
@@ -157,7 +160,7 @@ export function TemplatesClient() {
                           ? `Show front of ${tpl.name}`
                           : `Show QR back of ${tpl.name}`
                       }
-                      className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface-muted px-3 py-2 text-xs font-semibold text-ink hover:bg-line/70"
+                      className="pressable inline-flex items-center gap-1 border-2 border-ink bg-surface px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       {isBack ? "Front" : "Back"}

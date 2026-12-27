@@ -20,7 +20,7 @@ interface NavUser {
 function NavLinks() {
   const pathname = usePathname();
   return (
-    <div className="flex items-center gap-1 sm:gap-2">
+    <div className="flex items-center gap-3 sm:gap-5">
       {NAV_LINKS.map((item) => {
         const isAnchor = item.href.includes("#");
         const active =
@@ -31,10 +31,10 @@ function NavLinks() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`pressable rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-medium ${
+            className={`${isAnchor ? "hidden sm:inline " : ""}text-xs sm:text-sm font-bold transition-colors ${
               active
-                ? "text-ink bg-surface border border-ink/20"
-                : "text-ink-muted hover:text-ink"
+                ? "text-brand underline decoration-2 underline-offset-4"
+                : "text-ink hover:text-brand"
             }`}
           >
             {item.label}
@@ -47,12 +47,12 @@ function NavLinks() {
 
 function NavLinksFallback() {
   return (
-    <div className="flex items-center gap-1 sm:gap-2">
+    <div className="flex items-center gap-3 sm:gap-5">
       {NAV_LINKS.map((item) => (
         <Link
           key={item.href}
           href={item.href}
-          className="rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-medium text-ink-muted hover:text-ink"
+          className={`${item.href.includes("#") ? "hidden sm:inline " : ""}text-xs sm:text-sm font-bold text-ink hover:text-brand`}
         >
           {item.label}
         </Link>
@@ -92,7 +92,7 @@ function AuthLink() {
     return (
       <span
         aria-hidden="true"
-        className="skeleton h-8 w-16 rounded-lg inline-block"
+        className="skeleton h-7 w-14 rounded-lg inline-block"
       />
     );
   }
@@ -103,9 +103,9 @@ function AuthLink() {
         type="button"
         onClick={handleLogout}
         title={`Signed in as ${user.email}. Click to sign out.`}
-        className="pressable inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface"
+        className="pressable hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink/70 hover:text-ink"
       >
-        <span className="hidden sm:inline max-w-[100px] truncate">
+        <span className="max-w-[96px] truncate">
           {user.name.split(" ")[0]}
         </span>
         <LogOut className="h-3.5 w-3.5" />
@@ -116,7 +116,7 @@ function AuthLink() {
   return (
     <Link
       href="/login"
-      className="pressable inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-semibold text-ink hover:bg-surface"
+      className="hidden sm:inline-flex items-center text-xs sm:text-sm font-bold text-ink/70 hover:text-ink"
     >
       Sign in
     </Link>
@@ -125,29 +125,38 @@ function AuthLink() {
 
 export function Navbar() {
   return (
-    <header className="no-print sticky top-0 z-40 bg-bg border-b-2 border-ink/15">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-40 bg-background border-b-2 border-ink/15">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
         <Link
           href="/"
-          className="pressable inline-flex items-center gap-2 font-bold tracking-tight text-ink rounded-lg py-1 pr-1 shrink-0"
+          className="pressable inline-flex items-center gap-2 font-bold text-ink shrink-0"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand text-white">
-            <Stamp className="h-4 w-4" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-surface">
+            <Stamp className="h-3.5 w-3.5" />
           </span>
-          <span className="text-[17px] font-display">StampKit</span>
+          <span className="font-display text-base font-bold tracking-tight">
+            StampKit
+          </span>
         </Link>
 
         <nav
           aria-label="Main navigation"
-          className="flex items-center gap-2 sm:gap-4"
+          className="flex items-center gap-3 sm:gap-5"
         >
           <Suspense fallback={<NavLinksFallback />}>
             <NavLinks />
           </Suspense>
 
-          <div className="h-4 w-px bg-line hidden sm:block" aria-hidden="true" />
+          <div className="h-4 w-px bg-ink/20 hidden sm:block" aria-hidden="true" />
 
           <AuthLink />
+
+          <Link
+            href="/builder"
+            className="pressable border-2 border-ink bg-surface px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface shrink-0"
+          >
+            Create card
+          </Link>
         </nav>
       </div>
     </header>
