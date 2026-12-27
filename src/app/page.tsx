@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { HeroCardShowcase } from "@/components/HeroCardShowcase";
+import { HomeMotion } from "@/components/HomeMotion";
 import { Navbar } from "@/components/Navbar";
 import { PosterStarterBox } from "@/components/PosterStarterBox";
 import { CARD_TEMPLATES } from "@/lib/templates";
@@ -28,9 +29,10 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-background text-ink overflow-x-clip pb-16 sm:pb-0">
       <Navbar />
 
+      <HomeMotion>
       <main id="main-content" className="flex-1">
         {/* Giant stacked poster hero + tilted ticker tape + 3 mascots */}
-        <section className="relative pt-4 pb-16 sm:pt-8 sm:pb-20">
+        <section data-gsap="hero-section" className="relative pt-4 pb-16 sm:pt-8 sm:pb-20">
           <div className="mx-auto max-w-4xl px-4 text-center">
             <div className="mb-1 flex items-center justify-between text-[11px] sm:text-xs font-bold text-ink/70">
               <span>Scan on phones</span>
@@ -39,10 +41,11 @@ export default function HomePage() {
           </div>
 
           <h1 className="relative text-center font-poster text-[clamp(3.8rem,13.5vw,9.8rem)] uppercase leading-[0.86] tracking-[-0.045em] text-ink select-none">
-            <span className="relative z-0 block px-4">LOYALTY</span>
+            <span data-gsap="hero-word" className="relative z-0 block px-4">LOYALTY</span>
 
             {/* Diagonal ticker ribbon overlaid across the tight seam */}
             <span
+              data-gsap="hero-ribbon"
               className="pointer-events-none absolute inset-x-0 top-[48%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-surface py-1.5 sm:py-2 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
               aria-hidden="true"
             >
@@ -58,29 +61,32 @@ export default function HomePage() {
               </span>
             </span>
 
-            <span className="relative z-0 block px-4 mt-1">CARDS</span>
+            <span data-gsap="hero-word" className="relative z-0 block px-4 mt-1">CARDS</span>
           </h1>
 
           {/* 3 StampKit Mascots */}
           <div className="relative z-0 mx-auto mt-6 sm:mt-8 grid max-w-4xl grid-cols-3 items-end gap-2 sm:gap-6 px-4">
-            <div className="flex justify-center">
+            <div data-gsap="hero-mascot-wrap-0" className="flex justify-center will-change-transform">
               <img
+                data-gsap="hero-mascot"
                 src="/images/mascot-card.webp"
                 alt="Smiling loyalty punch card mascot"
                 loading="eager"
                 className="mascot-bob w-full max-w-[225px] object-contain -rotate-3"
               />
             </div>
-            <div className="flex justify-center">
+            <div data-gsap="hero-mascot-wrap-1" className="flex justify-center will-change-transform">
               <img
+                data-gsap="hero-mascot"
                 src="/images/mascot-stamp.webp"
                 alt="Winking wooden rubber stamp mascot"
                 loading="eager"
                 className="mascot-bob w-full max-w-[235px] object-contain"
               />
             </div>
-            <div className="flex justify-center">
+            <div data-gsap="hero-mascot-wrap-2" className="flex justify-center will-change-transform">
               <img
+                data-gsap="hero-mascot"
                 src="/images/mascot-scanner.webp"
                 alt="Friendly modern smartphone QR scanner mascot"
                 loading="eager"
@@ -136,14 +142,15 @@ export default function HomePage() {
         </section>
 
         {/* Printer Mascot + Bold Feature List */}
-        <section className="mx-auto max-w-4xl px-4 pb-20">
+        <section data-gsap="features-section" className="mx-auto max-w-4xl px-4 pb-20">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-5 flex justify-center">
               <img
+                data-gsap="printer-mascot"
                 src="/images/mascot-printer.webp"
                 alt="Cheerful red-orange mini card printer mascot with yellow loyalty card"
                 loading="lazy"
-                className="mascot-bob w-56 sm:w-64 object-contain -rotate-2"
+                className="mascot-bob w-56 sm:w-64 object-contain -rotate-2 will-change-transform"
               />
             </div>
 
@@ -151,10 +158,11 @@ export default function HomePage() {
               <p className="mb-3 text-xs font-bold text-[#141615]/70">
                 Included out of the box
               </p>
-              <ul className="space-y-1.5 sm:space-y-2">
+              <ul data-gsap="features-list" className="space-y-1.5 sm:space-y-2">
                 {FEATURE_LIST.map((item) => (
                   <li
                     key={item}
+                    data-gsap="feature-item"
                     className="font-poster text-2xl sm:text-3xl leading-tight tracking-tight text-[#141615]"
                   >
                     {item}
@@ -166,15 +174,16 @@ export default function HomePage() {
         </section>
 
         {/* Sharp white bordered action box + peeking mascot */}
-        <section className="relative mx-auto max-w-3xl px-4 pb-20">
+        <section data-gsap="starter-section" className="relative mx-auto max-w-3xl px-4 pb-20">
           <div className="relative flex flex-col items-center justify-center">
             <PosterStarterBox />
             <img
+              data-gsap="starter-mascot"
               src="/images/mascot-scanner.webp"
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="hidden md:block pointer-events-none absolute -right-10 bottom-2 w-40 object-contain rotate-6"
+              className="hidden md:block pointer-events-none absolute -right-10 bottom-2 w-40 object-contain rotate-6 will-change-transform"
             />
           </div>
         </section>
@@ -258,28 +267,33 @@ export default function HomePage() {
 
         {/* Bottom full mascot row */}
         <section
+          data-gsap="bottom-mascots"
           aria-hidden="true"
           className="mx-auto flex max-w-5xl items-end justify-center gap-3 sm:gap-8 px-4 pt-2 pb-4"
         >
           <img
+            data-gsap="bottom-mascot"
             src="/images/mascot-card.webp"
             alt=""
             loading="lazy"
             className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-3"
           />
           <img
+            data-gsap="bottom-mascot"
             src="/images/mascot-scanner.webp"
             alt=""
             loading="lazy"
             className="mascot-bob w-20 sm:w-32 md:w-36 object-contain rotate-2"
           />
           <img
+            data-gsap="bottom-mascot"
             src="/images/mascot-stamp.webp"
             alt=""
             loading="lazy"
             className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-1"
           />
           <img
+            data-gsap="bottom-mascot"
             src="/images/mascot-printer.webp"
             alt=""
             loading="lazy"
@@ -287,6 +301,7 @@ export default function HomePage() {
           />
         </section>
       </main>
+      </HomeMotion>
 
       <Footer />
 

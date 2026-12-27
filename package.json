@@ -11,9 +11,11 @@
   "dependencies": {
     "@astryxdesign/core": "^0.7.36",
     "@astryxdesign/theme-neutral": "^0.7.36",
+    "@gsap/react": "^2.1.2",
     "@stylexjs/stylex": "^0.19.2",
     "@types/qrcode": "^1.5.6",
     "@vercel/analytics": "^2.0.1",
+    "gsap": "^3.15.1",
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.96.0",
