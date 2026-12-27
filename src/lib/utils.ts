@@ -167,25 +167,43 @@ export function getProgramUnitNoun(programType?: string, plural = true): string 
   return plural ? "stamps" : "stamp";
 }
 
-export function getCardFontStack(font?: string): string {
+export function getCardFontStack(
+  font?: string,
+  customFontName?: string | null
+): string {
+  const custom = (customFontName || "").trim();
+  if (custom && /^[A-Za-z0-9 ]{2,60}$/.test(custom)) {
+    return `"${custom}", var(--font-space-grotesk), sans-serif`;
+  }
   switch (font) {
     case "editorial":
       return 'var(--font-playfair), Georgia, "Times New Roman", serif';
     case "bold":
       return 'var(--font-space-grotesk), "Trebuchet MS", Arial, sans-serif';
+    case "poster":
+      return 'var(--font-poster), var(--font-space-grotesk), sans-serif';
     case "mono":
       return 'var(--font-jetbrains-mono), Consolas, monospace';
     default:
-      return 'var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif';
+      return 'var(--font-plus-jakarta), sans-serif';
   }
 }
 
-export function getCanvasFontStack(font?: string): string {
+export function getCanvasFontStack(
+  font?: string,
+  customFontName?: string | null
+): string {
+  const custom = (customFontName || "").trim();
+  if (custom && /^[A-Za-z0-9 ]{2,60}$/.test(custom)) {
+    return `"${custom}", "Space Grotesk", "Segoe UI", sans-serif`;
+  }
   switch (font) {
     case "editorial":
       return '"Playfair Display", Georgia, "Times New Roman", serif';
     case "bold":
       return '"Space Grotesk", "Segoe UI", "Trebuchet MS", sans-serif';
+    case "poster":
+      return '"Boldonse", "Space Grotesk", "Arial Black", sans-serif';
     case "mono":
       return '"JetBrains Mono", Consolas, monospace';
     default:

@@ -3,6 +3,7 @@
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 import { STAMP_ICON_SVG_INNER } from "@/components/StampIcon";
+import { ensureGoogleFontLoaded } from "./googleFonts";
 import {
   type CustomerCard,
   type ProgramDesign,
@@ -101,15 +102,71 @@ function wrapText(
   return lines;
 }
 
+function traceScallopPath(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  outerR: number,
+  innerR: number,
+  lobes = 12
+) {
+  const total = lobes * 2;
+  ctx.beginPath();
+  for (let i = 0; i < total; i++) {
+    const a = (i * Math.PI) / lobes - Math.PI / 2;
+    const nextA = ((i + 1) * Math.PI) / lobes - Math.PI / 2;
+    const midA = ((i + 0.5) * Math.PI) / lobes - Math.PI / 2;
+    const r = i % 2 === 0 ? outerR : innerR;
+    const nr = (i + 1) % 2 === 0 ? outerR : innerR;
+    const cr = i % 2 === 0 ? outerR * 1.03 : innerR * 1.02;
+    if (i === 0) {
+      ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    ctx.quadraticCurveTo(
+      cx + Math.cos(midA) * cr,
+      cy + Math.sin(midA) * cr,
+      cx + Math.cos(nextA) * nr,
+      cy + Math.sin(nextA) * nr
+    );
+  }
+  ctx.closePath();
+}
+
+function traceHeartPath(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size: number
+) {
+  const s = size / 24;
+  ctx.save();
+  ctx.translate(cx - size / 2, cy - size / 2);
+  ctx.scale(s, s);
+  ctx.beginPath();
+  ctx.moveTo(12, 21.1);
+  ctx.bezierCurveTo(6.6, 16.9, 2.3, 13.1, 2.3, 8.5);
+  ctx.bezierCurveTo(2.3, 5.3, 4.8, 2.9, 7.8, 2.9);
+  ctx.bezierCurveTo(9.5, 2.9, 11.1, 3.7, 12, 5);
+  ctx.bezierCurveTo(12.9, 3.7, 14.5, 2.9, 16.2, 2.9);
+  ctx.bezierCurveTo(19.2, 2.9, 21.7, 5.3, 21.7, 8.5);
+  ctx.bezierCurveTo(21.7, 13.1, 17.4, 16.9, 12, 21.1);
+  ctx.closePath();
+  ctx.restore();
+}
+
 function paintCardPattern(
   ctx: CanvasRenderingContext2D,
   design: ProgramDesign,
   w: number,
   h: number
 ) {
-  ctx.fillStyle = design.backgroundColor;
+  const isBarber = design.pattern === "barber";
+  ctx.fillStyle = isBarber ? "#FFFFFF" : design.backgroundColor;
   ctx.fillRect(0, 0, w, h);
 
+  const ink = isLightColor(isBarber ? "#FFFFFF" : design.backgroundColor)
+    ? design.primaryColor
+    : design.textColor;
   const tint = hexToRgba(design.primaryColor, 0.09);
   const tintSoft = hexToRgba(design.accentColor, 0.14);
 
@@ -164,6 +221,108 @@ function paintCardPattern(
     g.addColorStop(1, hexToRgba(design.accentColor, 0.22));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
+  } else if (design.pattern === "kraft") {
+    ctx.fillStyle = hexToRgba(ink, 0.1);
+    for (let x = 12; x < w; x += 38) {
+      for (let y = 14; y < h; y += 34) {
+        const ox = ((x * 7 + y * 3) % 19) - 9;
+        const oy = ((y * 11 + x) % 17) - 8;
+        ctx.beginPath();
+        ctx.arc(x + ox, y + oy, 1.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = hexToRgba("#FFFFFF", 0.22);
+    for (let x = 22; x < w; x += 48) {
+      for (let y = 26; y < h; y += 44) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (design.pattern === "checker") {
+    const sq = 22;
+    ctx.fillStyle = hexToRgba(ink, 0.22);
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        if ((r + c) % 2 === 0) {
+          ctx.fillRect(w - sq * 3 + c * sq, r * sq, sq, sq);
+          ctx.fillRect(w - sq * 3 + c * sq, h - sq * 3 + r * sq, sq, sq);
+        }
+      }
+    }
+  } else if (design.pattern === "barber") {
+    const stripe = 30;
+    const whiteGap = 24;
+    const step = (stripe + whiteGap) * 2;
+    ctx.save();
+    for (let i = -h; i < w + h + step; i += step) {
+      ctx.fillStyle = design.accentColor;
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + stripe, 0);
+      ctx.lineTo(i + stripe - h, h);
+      ctx.lineTo(i - h, h);
+      ctx.closePath();
+      ctx.fill();
+
+      const i2 = i + stripe + whiteGap;
+      ctx.fillStyle = design.primaryColor;
+      ctx.beginPath();
+      ctx.moveTo(i2, 0);
+      ctx.lineTo(i2 + stripe, 0);
+      ctx.lineTo(i2 + stripe - h, h);
+      ctx.lineTo(i2 - h, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+    // Crisp white inner panel
+    ctx.fillStyle = "#FFFFFF";
+    drawRoundedRect(ctx, 28, 28, w - 56, h - 56, 22);
+    ctx.fill();
+  } else if (design.pattern === "frame") {
+    ctx.strokeStyle = hexToRgba(ink, 0.35);
+    ctx.lineWidth = 3;
+    drawRoundedRect(ctx, 20, 20, w - 40, h - 40, 20);
+    ctx.stroke();
+  } else if (design.pattern === "confetti") {
+    const colors = [
+      hexToRgba(design.accentColor, 0.28),
+      hexToRgba(ink, 0.2),
+      hexToRgba(design.secondaryColor, 0.24),
+    ];
+    for (let i = 0; i < 65; i++) {
+      ctx.fillStyle = colors[i % colors.length];
+      const cx = (i * 173 + 29) % w;
+      const cy = (i * 131 + 47) % h;
+      ctx.beginPath();
+      ctx.arc(cx, cy, (i % 3) + 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (design.pattern === "trail") {
+    ctx.save();
+    ctx.strokeStyle = hexToRgba(ink, 0.3);
+    ctx.lineWidth = 4.5;
+    ctx.setLineDash([14, 14]);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(76, 336);
+    ctx.bezierCurveTo(246, 165, 396, 486, 555, 306);
+    ctx.bezierCurveTo(714, 126, 834, 474, 978, 294);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Subtle stitched inner print border (skipped when barber/frame already frames)
+  if (design.pattern !== "barber" && design.pattern !== "frame") {
+    ctx.save();
+    ctx.strokeStyle = hexToRgba(ink, 0.16);
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([10, 7]);
+    drawRoundedRect(ctx, 20, 20, w - 40, h - 40, 20);
+    ctx.stroke();
+    ctx.restore();
   }
 }
 
@@ -190,7 +349,8 @@ export async function renderCardFaceDataUrl(
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas context unavailable");
 
-  const fontStack = getCanvasFontStack(design.cardFont);
+  await ensureGoogleFontLoaded(design.customFontName);
+  const fontStack = getCanvasFontStack(design.cardFont, design.customFontName);
   const monoStack = '"JetBrains Mono", Consolas, monospace';
   const programType = design.programType || "stamp";
   const isPoints = programType === "points";
@@ -208,11 +368,39 @@ export async function renderCardFaceDataUrl(
   }
 
   if (side === "front") {
-    // Corner accent orb
+    // Theme corner artwork accents + oversized faint watermark
+    const effBg =
+      design.pattern === "barber" ? "#FFFFFF" : design.backgroundColor;
+    const isDark = !isLightColor(effBg);
+    const artInk = isDark ? design.textColor : design.primaryColor;
+    ctx.save();
     ctx.fillStyle = hexToRgba(design.accentColor, 0.14);
     ctx.beginPath();
-    ctx.arc(W - 40, 20, 140, 0, Math.PI * 2);
+    ctx.arc(W - 44, 24, 138, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = hexToRgba(artInk, 0.16);
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.arc(W - 44, 24, 106, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    try {
+      const wmImg = await renderIconImage(
+        design.logoIcon,
+        hexToRgba(artInk, isDark ? 0.08 : 0.055),
+        260
+      );
+      ctx.save();
+      ctx.translate(W - 92, H - 86);
+      ctx.rotate(-0.2);
+      ctx.drawImage(wmImg, -130, -130, 260, 260);
+      ctx.restore();
+    } catch {
+      // ignore watermark render failures
+    }
 
     // Header icon/logo
     const padX = 58;
@@ -232,7 +420,7 @@ export async function renderCardFaceDataUrl(
         ctx.fill();
       }
     } else {
-      ctx.fillStyle = design.primaryColor;
+      ctx.fillStyle = isDark ? design.secondaryColor : design.primaryColor;
       drawRoundedRect(ctx, padX, headerY, badgeSize, badgeSize, 18);
       ctx.fill();
       const iconImg = await renderIconImage(design.logoIcon, "#FFFFFF", 96);
@@ -317,9 +505,23 @@ export async function renderCardFaceDataUrl(
       const gridRight = W - padX;
       const cellW = (gridRight - gridLeft) / cols;
       const cellH = (gridBottom - gridTop) / rows;
-      const stampSize = Math.min(cellW * 0.72, cellH * 0.78, 92);
+      const stampSize = Math.min(cellW * 0.78, cellH * 0.84, 108);
 
-      const filledIcon = await renderIconImage(design.stampIcon, "#FFFFFF", 96);
+      const isVectorShape =
+        design.stampShape === "scallop" || design.stampShape === "heart";
+      const isOutlineShape = design.stampShape === "outline";
+      const effectiveBg =
+        design.pattern === "barber" ? "#FFFFFF" : design.backgroundColor;
+      const darkBg = !isLightColor(effectiveBg);
+      const inkOnCard = darkBg ? design.textColor : design.primaryColor;
+      const filledIconColor = isLightColor(design.accentColor)
+        ? design.primaryColor
+        : "#FFFFFF";
+      const filledIcon = await renderIconImage(
+        design.stampIcon,
+        filledIconColor,
+        96
+      );
       const giftSvg =
         '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>';
       const giftImg = await loadImage(
@@ -335,17 +537,55 @@ export async function renderCardFaceDataUrl(
         const isLast = !isPunch && i === design.stampsRequired - 1;
 
         ctx.save();
-        ctx.fillStyle = isFilled
-          ? design.accentColor
-          : hexToRgba(design.primaryColor, 0.045);
-        ctx.strokeStyle =
-          isFilled || isLast
+        if (isOutlineShape) {
+          ctx.fillStyle =
+            isFilled || isLast
+              ? design.accentColor
+              : hexToRgba(effectiveBg, 0.88);
+          ctx.strokeStyle =
+            isFilled || isLast
+              ? design.accentColor
+              : hexToRgba(inkOnCard, 0.78);
+          ctx.lineWidth = isFilled ? 4 : 3.5;
+        } else if (isVectorShape) {
+          ctx.fillStyle = isFilled
             ? design.accentColor
-            : hexToRgba(design.primaryColor, 0.28);
-        ctx.lineWidth = 4;
-        if (!isFilled) ctx.setLineDash([8, 6]);
+            : isLast
+              ? hexToRgba(design.accentColor, 0.14)
+              : hexToRgba(inkOnCard, darkBg ? 0.12 : 0.065);
+          ctx.strokeStyle =
+            isFilled || isLast
+              ? design.accentColor
+              : hexToRgba(inkOnCard, darkBg ? 0.45 : 0.34);
+          ctx.lineWidth = design.stampShape === "scallop" ? 3.5 : 3;
+          if (!isFilled && design.stampShape === "heart") {
+            ctx.setLineDash([7, 5]);
+          }
+        } else {
+          ctx.fillStyle = isFilled
+            ? design.accentColor
+            : hexToRgba(inkOnCard, darkBg ? 0.08 : 0.045);
+          ctx.strokeStyle =
+            isFilled || isLast
+              ? design.accentColor
+              : hexToRgba(inkOnCard, darkBg ? 0.35 : 0.28);
+          ctx.lineWidth = 4;
+          if (!isFilled) ctx.setLineDash([8, 6]);
+        }
 
-        if (design.stampShape === "circle" || design.stampShape === "pill") {
+        if (design.stampShape === "scallop") {
+          traceScallopPath(ctx, cx, cy, stampSize * 0.5, stampSize * 0.41, 12);
+          ctx.fill();
+          ctx.stroke();
+        } else if (design.stampShape === "heart") {
+          traceHeartPath(ctx, cx, cy, stampSize * 1.02);
+          ctx.fill();
+          ctx.stroke();
+        } else if (
+          design.stampShape === "circle" ||
+          design.stampShape === "pill" ||
+          design.stampShape === "outline"
+        ) {
           ctx.beginPath();
           ctx.arc(cx, cy, stampSize / 2, 0, Math.PI * 2);
           ctx.fill();
@@ -377,6 +617,12 @@ export async function renderCardFaceDataUrl(
             stampSize * 0.52,
             stampSize * 0.52
           );
+        } else if (isLast && (isOutlineShape || isVectorShape)) {
+          ctx.fillStyle = isOutlineShape ? filledIconColor : design.accentColor;
+          ctx.font = `800 ${Math.round(stampSize * 0.23)}px ${fontStack}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("FREE", cx, cy + 1);
         } else if (isLast) {
           ctx.drawImage(
             giftImg,
@@ -386,7 +632,7 @@ export async function renderCardFaceDataUrl(
             stampSize * 0.5
           );
         } else {
-          ctx.fillStyle = hexToRgba(design.primaryColor, 0.48);
+          ctx.fillStyle = hexToRgba(inkOnCard, 0.55);
           ctx.font = `700 ${Math.round(stampSize * 0.3)}px ${monoStack}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -404,23 +650,32 @@ export async function renderCardFaceDataUrl(
     ctx.lineTo(W - padX, 492);
     ctx.stroke();
 
-    const brandHighlight = isLightColor(design.backgroundColor)
-      ? design.primaryColor
-      : design.accentColor;
+    const effectiveBgForFooter =
+      design.pattern === "barber" ? "#FFFFFF" : design.backgroundColor;
+    const footerDarkBg = !isLightColor(effectiveBgForFooter);
+    const footerText =
+      design.pattern === "barber" ? design.primaryColor : design.textColor;
+    const brandHighlight = footerDarkBg
+      ? design.accentColor
+      : design.primaryColor;
+    const rewardTextColor =
+      footerDarkBg && !isLightColor(design.accentColor)
+        ? footerText
+        : brandHighlight;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillStyle = brandHighlight;
+    ctx.fillStyle = rewardTextColor;
     ctx.font = `800 30px ${fontStack}`;
     ctx.fillText(truncateText(ctx, design.rewardTitle, 760), padX, 508);
 
     if (design.frontFooterText) {
-      ctx.fillStyle = hexToRgba(design.textColor, 0.68);
+      ctx.fillStyle = hexToRgba(footerText, 0.78);
       ctx.font = `500 20px ${fontStack}`;
       ctx.fillText(truncateText(ctx, design.frontFooterText, 760), padX, 546);
     }
 
     ctx.textAlign = "right";
-    ctx.fillStyle = hexToRgba(design.primaryColor, 0.58);
+    ctx.fillStyle = hexToRgba(footerText, 0.72);
     ctx.font = `700 22px ${monoStack}`;
     const rightCount = isPoints
       ? `${filledCount}/${goal} PTS`

@@ -22,6 +22,11 @@ import {
 import { LoyaltyCardFlip } from "@/components/LoyaltyCardPreview";
 import { StampIcon } from "@/components/StampIcon";
 import {
+  GOOGLE_FONT_PRESETS,
+  loadGoogleFontInBrowser,
+  sanitizeGoogleFontName,
+} from "@/lib/googleFonts";
+import {
   BUSINESS_CATEGORIES,
   CARD_TEMPLATES,
   COLOR_PALETTES,
@@ -54,6 +59,12 @@ const PATTERN_OPTIONS: { id: BackgroundPattern; label: string }[] = [
   { id: "diagonal", label: "Diagonal" },
   { id: "waves", label: "Glow" },
   { id: "gradient", label: "Gradient" },
+  { id: "kraft", label: "Kraft" },
+  { id: "checker", label: "Checker" },
+  { id: "barber", label: "Barber" },
+  { id: "frame", label: "Frame" },
+  { id: "confetti", label: "Confetti" },
+  { id: "trail", label: "Trail" },
 ];
 
 const SHAPE_OPTIONS: { id: StampShape; label: string }[] = [
@@ -61,12 +72,16 @@ const SHAPE_OPTIONS: { id: StampShape; label: string }[] = [
   { id: "rounded", label: "Square" },
   { id: "badge", label: "Tilted" },
   { id: "pill", label: "Soft" },
+  { id: "scallop", label: "Scallop" },
+  { id: "heart", label: "Heart" },
+  { id: "outline", label: "Outline" },
 ];
 
 const FONT_OPTIONS: { id: CardFontId; label: string; sample: string }[] = [
   { id: "modern", label: "Modern", sample: "Sans" },
   { id: "editorial", label: "Editorial", sample: "Serif" },
   { id: "bold", label: "Bold", sample: "Geo" },
+  { id: "poster", label: "Poster", sample: "Heavy" },
   { id: "mono", label: "Mono", sample: "Code" },
 ];
 
@@ -95,6 +110,7 @@ export function BuilderClient() {
   const [design, setDesign] = useState<ProgramDesign>({
     programType: "stamp",
     cardFont: "modern",
+    customFontName: "",
     pointsPerUnit: 10,
     unitLabel: "$1",
     targetPoints: 100,
@@ -102,6 +118,9 @@ export function BuilderClient() {
     ...(nameParam ? { businessName: nameParam } : {}),
     ...(validTypeParam ? { programType: validTypeParam } : {}),
   });
+  const [fontInput, setFontInput] = useState(
+    initialTemplate.design.customFontName || ""
+  );
 
   // Undo / Redo history
   const [past, setPast] = useState<ProgramDesign[]>([]);
@@ -247,6 +266,7 @@ export function BuilderClient() {
         const loaded: ProgramDesign = {
           programType: p.programType || "stamp",
           cardFont: p.cardFont || "modern",
+          customFontName: p.customFontName || "",
           businessName: p.businessName,
           tagline: p.tagline,
           category: p.category,
@@ -323,12 +343,14 @@ export function BuilderClient() {
     commitDesign((prev) => ({
       programType: "stamp",
       cardFont: "modern",
+      customFontName: "",
       pointsPerUnit: 10,
       unitLabel: "$1",
       targetPoints: 100,
       ...tpl.design,
       logoDataUrl: prev.logoDataUrl ?? null,
     }));
+    setFontInput(tpl.design.customFontName || "");
     setPreviewStamps(
       tpl.design.programType === "points"
         ? Math.round((tpl.design.targetPoints || 100) * 0.6)
@@ -347,11 +369,13 @@ export function BuilderClient() {
     commitDesign(() => ({
       programType: "stamp",
       cardFont: "modern",
+      customFontName: "",
       pointsPerUnit: 10,
       unitLabel: "$1",
       targetPoints: 100,
       ...CARD_TEMPLATES[0].design,
     }));
+    setFontInput(CARD_TEMPLATES[0].design.customFontName || "");
     setPreviewStamps(4);
   };
 
@@ -639,37 +663,138 @@ export function BuilderClient() {
                   />
                 </div>
 
-                {/* Card Font Picker */}
-                <div>
-                  <label className="mb-2 block text-xs font-bold text-ink">
+                {/* Card Font Picker + Any Google Font */}
+                <div className="space-y-2.5">
+                  <label className="block text-xs font-bold text-ink">
                     Card typography
                   </label>
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-5 gap-1.5">
                     {FONT_OPTIONS.map((f) => {
-                      const active = (design.cardFont || "modern") === f.id;
+                      const active =
+                        !design.customFontName &&
+                        (design.cardFont || "modern") === f.id;
                       return (
                         <button
                           key={f.id}
                           type="button"
-                          onClick={() => update("cardFont", f.id)}
-                          className={`pressable rounded-xl border px-2 py-2.5 text-center ${
+                          onClick={() => {
+                            commitDesign((prev) => ({
+                              ...prev,
+                              cardFont: f.id,
+                              customFontName: "",
+                            }));
+                            setFontInput("");
+                          }}
+                          className={`pressable rounded-xl border px-1.5 py-2 text-center ${
                             active
                               ? "border-brand bg-brand/5 text-brand"
                               : "border-line text-ink hover:bg-surface-muted"
                           }`}
                         >
                           <div
-                            className="text-base font-bold leading-none"
+                            className="text-sm font-bold leading-none"
                             style={{ fontFamily: getCardFontStack(f.id) }}
                           >
                             Aa
                           </div>
-                          <div className="mt-1 text-[10px] font-semibold opacity-80">
+                          <div className="mt-1 text-[9.5px] font-semibold opacity-80">
                             {f.label}
                           </div>
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Curated Google Fonts */}
+                  <div className="rounded-xl border border-line bg-surface-muted/40 p-3 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-ink">
+                        Google Fonts (free)
+                      </span>
+                      <a
+                        href="https://fonts.google.com"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[10.5px] font-semibold text-brand hover:underline"
+                      >
+                        Browse fonts
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {GOOGLE_FONT_PRESETS.map((gf) => {
+                        const isActive =
+                          (design.customFontName || "").toLowerCase() ===
+                          gf.family.toLowerCase();
+                        return (
+                          <button
+                            key={gf.family}
+                            type="button"
+                            title={gf.vibe}
+                            onClick={() => {
+                              loadGoogleFontInBrowser(gf.family);
+                              setFontInput(gf.family);
+                              update("customFontName", gf.family);
+                            }}
+                            className={`pressable rounded-lg border px-2 py-1 text-[10.5px] font-semibold ${
+                              isActive
+                                ? "border-brand bg-brand text-white"
+                                : "border-line bg-surface text-ink hover:border-ink"
+                            }`}
+                          >
+                            {gf.family}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="text"
+                        value={fontInput}
+                        onChange={(e) => setFontInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            const safe = sanitizeGoogleFontName(fontInput);
+                            if (safe) {
+                              loadGoogleFontInBrowser(safe);
+                              update("customFontName", safe);
+                            }
+                          }
+                        }}
+                        placeholder="Type any Google Font (e.g. Lobster)"
+                        maxLength={60}
+                        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const safe = sanitizeGoogleFontName(fontInput);
+                          if (!safe) {
+                            update("customFontName", "");
+                            setFontInput("");
+                            return;
+                          }
+                          loadGoogleFontInBrowser(safe);
+                          update("customFontName", safe);
+                        }}
+                        className="pressable shrink-0 rounded-lg border border-ink bg-ink px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand hover:border-brand"
+                      >
+                        Apply
+                      </button>
+                      {design.customFontName && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFontInput("");
+                            update("customFontName", "");
+                          }}
+                          className="pressable shrink-0 rounded-lg border border-line bg-surface px-2 py-1.5 text-[11px] font-semibold text-ink-muted hover:text-ink"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -801,13 +926,13 @@ export function BuilderClient() {
                   <label className="mb-2 block text-xs font-bold text-ink">
                     Background texture
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
                     {PATTERN_OPTIONS.map((p) => (
                       <button
                         key={p.id}
                         type="button"
                         onClick={() => update("pattern", p.id)}
-                        className={`pressable rounded-xl border px-3 py-2 text-xs font-semibold ${
+                        className={`pressable rounded-xl border px-2 py-2 text-[11px] font-semibold ${
                           design.pattern === p.id
                             ? "border-brand bg-brand/5 text-brand"
                             : "border-line text-ink-muted hover:text-ink hover:bg-surface-muted"
@@ -989,13 +1114,13 @@ export function BuilderClient() {
                     <label className="mb-2 block text-xs font-bold text-ink">
                       Slot shape
                     </label>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-4 gap-1.5">
                       {SHAPE_OPTIONS.map((s) => (
                         <button
                           key={s.id}
                           type="button"
                           onClick={() => update("stampShape", s.id)}
-                          className={`pressable rounded-xl border px-2 py-2 text-xs font-semibold ${
+                          className={`pressable rounded-xl border px-2 py-2 text-[11px] font-semibold ${
                             design.stampShape === s.id
                               ? "border-brand bg-brand/5 text-brand"
                               : "border-line text-ink-muted hover:text-ink hover:bg-surface-muted"

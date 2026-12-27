@@ -28,7 +28,7 @@ export default function SupportPage() {
               Support StampKit
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-ink/75">
-              Every feature in StampKit — all 12 templates, digital QR passes,
+              Every feature in StampKit — all 19 templates, custom Google Fonts, digital QR passes,
               print-ready A4/Letter sheets, unique-QR batches, staff scanner, and
               CSV export — is completely free for shops right now.
             </p>

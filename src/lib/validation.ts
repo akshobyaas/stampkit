@@ -7,9 +7,19 @@ const hexColorSchema = z
 export const programDesignSchema = z.object({
   programType: z.enum(["stamp", "points", "punch"]).optional().default("stamp"),
   cardFont: z
-    .enum(["modern", "editorial", "bold", "mono"])
+    .enum(["modern", "editorial", "bold", "mono", "poster"])
     .optional()
     .default("modern"),
+  customFontName: z
+    .string()
+    .trim()
+    .max(60, "Font name is too long")
+    .refine(
+      (val) => val === "" || /^[A-Za-z0-9 ]{2,60}$/.test(val),
+      "Use letters, numbers, and spaces for a Google Font name"
+    )
+    .optional()
+    .default(""),
   businessName: z.string().trim().min(1, "Business name is required").max(60),
   tagline: z.string().trim().max(80).default(""),
   category: z.enum([
@@ -60,7 +70,20 @@ export const programDesignSchema = z.object({
   accentColor: hexColorSchema,
   backgroundColor: hexColorSchema,
   textColor: hexColorSchema,
-  pattern: z.enum(["solid", "dots", "grid", "diagonal", "waves", "gradient"]),
+  pattern: z.enum([
+    "solid",
+    "dots",
+    "grid",
+    "diagonal",
+    "waves",
+    "gradient",
+    "kraft",
+    "checker",
+    "barber",
+    "frame",
+    "confetti",
+    "trail",
+  ]),
   stampIcon: z.enum([
     "coffee",
     "star",
@@ -81,7 +104,15 @@ export const programDesignSchema = z.object({
     "flame",
     "ticket",
   ]),
-  stampShape: z.enum(["circle", "rounded", "badge", "pill"]),
+  stampShape: z.enum([
+    "circle",
+    "rounded",
+    "badge",
+    "pill",
+    "scallop",
+    "heart",
+    "outline",
+  ]),
   stampsRequired: z.number().int().min(4).max(15),
   pointsPerUnit: z.number().int().min(1).max(100).optional().default(10),
   unitLabel: z.string().trim().max(20).optional().default("$1"),

@@ -1,6 +1,6 @@
 export type ProgramType = "stamp" | "points" | "punch";
 
-export type CardFontId = "modern" | "editorial" | "bold" | "mono";
+export type CardFontId = "modern" | "editorial" | "bold" | "mono" | "poster";
 
 export type StampIconId =
   | "coffee"
@@ -22,7 +22,14 @@ export type StampIconId =
   | "flame"
   | "ticket";
 
-export type StampShape = "circle" | "rounded" | "badge" | "pill";
+export type StampShape =
+  | "circle"
+  | "rounded"
+  | "badge"
+  | "pill"
+  | "scallop"
+  | "heart"
+  | "outline";
 
 export type BackgroundPattern =
   | "solid"
@@ -30,7 +37,13 @@ export type BackgroundPattern =
   | "grid"
   | "diagonal"
   | "waves"
-  | "gradient";
+  | "gradient"
+  | "kraft"
+  | "checker"
+  | "barber"
+  | "frame"
+  | "confetti"
+  | "trail";
 
 export type BusinessCategory =
   | "Cafe & Coffee"
@@ -47,6 +60,7 @@ export type BusinessCategory =
 export interface ProgramDesign {
   programType?: ProgramType;
   cardFont?: CardFontId;
+  customFontName?: string;
   businessName: string;
   tagline: string;
   category: BusinessCategory;

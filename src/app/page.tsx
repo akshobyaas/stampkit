@@ -253,7 +253,7 @@ export default function HomePage() {
                 ₹0
               </div>
               <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/75">
-                All 12 templates, stamps, points, punch passes, A4 and Letter
+                All 19 templates, custom Google Fonts, stamps, points, punch passes, A4 and Letter
                 PDF sheets, unique-QR batches, scanner, and CSV export. Cards
                 include a small &ldquo;Made with StampKit&rdquo; credit on the
                 back.
