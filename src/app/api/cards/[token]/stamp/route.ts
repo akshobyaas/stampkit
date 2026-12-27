@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { canManageProgram, getServerSession } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import {
   addStampsToCard,
   findCard,
@@ -14,6 +16,7 @@ export async function POST(
   context: { params: Promise<{ token: string }> }
 ) {
   try {
+    const ip = getClientIp(req);
     const { token } = await context.params;
     const body = await req.json().catch(() => ({}));
     const parsed = stampActionSchema.safeParse(body);
@@ -24,6 +27,7 @@ export async function POST(
       );
     }
 
+    const session = await getServerSession();
     const db = await readDb();
     const card = findCard(db, token);
     if (!card) {
@@ -33,9 +37,29 @@ export async function POST(
     if (!program) {
       return NextResponse.json({ error: "Program not found" }, { status: 404 });
     }
-    if (!verifyStaffPin(program, parsed.data.staffPin)) {
+
+    // Rate-limit PIN/stamp attempts per program + IP to stop 4-digit PIN brute-forcing
+    const rl = checkRateLimit(`stamp:${program.id}:${ip}`, 40, 5 * 60_000);
+    if (!rl.allowed) {
       return NextResponse.json(
-        { error: "Valid 4-digit staff PIN required" },
+        { error: `Too many stamp attempts. Wait ${rl.retryAfterSeconds}s.` },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+      );
+    }
+
+    const isOwner = canManageProgram(program, session);
+    const pinAllowed =
+      Boolean(program.staffPinHash) &&
+      verifyStaffPin(program, parsed.data.staffPin);
+
+    // Private programs require either an authenticated owner/admin OR a valid staff PIN
+    if (!isOwner && !pinAllowed) {
+      return NextResponse.json(
+        {
+          error: program.staffPinHash
+            ? "Valid 4-digit staff PIN or owner sign-in required"
+            : "Sign in as the shop owner to stamp cards",
+        },
         { status: 401 }
       );
     }

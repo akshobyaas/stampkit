@@ -16,7 +16,9 @@ export interface SessionPayload {
 function getSessionSecret(): string {
   const configured = process.env.AUTH_SECRET?.trim();
   if (configured && configured.length >= 16) return configured;
-  // Deterministic local/dev secret fallback so zero-config dev works out of the box
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET environment variable must be set (16+ chars) in production.");
+  }
   return "stampkit-local-dev-secret-change-in-production-v1";
 }
 
@@ -181,5 +183,5 @@ export function canManageProgram(
 ): boolean {
   if (isDemoProgram(program)) return true;
   if (!session) return false;
-  return program.ownerId === session.userId;
+  return program.ownerId === session.userId || isAdminSession(session);
 }

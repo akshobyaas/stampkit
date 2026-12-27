@@ -64,10 +64,13 @@ export async function GET() {
     events: (db.events || []).length,
   };
 
-  return NextResponse.json({
-    storageMode,
-    totals,
-    users,
-    programs,
-  });
+  return NextResponse.json(
+    {
+      storageMode,
+      totals,
+      users,
+      programs,
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession, isDemoProgram } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { createProgram, readDb, toPublicProgram } from "@/lib/store";
 import { programDesignSchema } from "@/lib/validation";
 
@@ -15,6 +16,14 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const rl = checkRateLimit(`program-create:${ip}`, 20, 10 * 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Too many programs created. Wait ${rl.retryAfterSeconds}s.` },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+      );
+    }
     const session = await getServerSession();
     if (!session) {
       return NextResponse.json(

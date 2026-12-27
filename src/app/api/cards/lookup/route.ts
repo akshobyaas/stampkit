@@ -18,15 +18,15 @@ export async function POST(req: Request) {
     const parsed = lookupCardSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Enter at least 6 digits of your phone number." },
+        { error: "Enter your full 10-digit phone number to recover your card." },
         { status: 400 }
       );
     }
 
     const digits = parsed.data.phone.replace(/\D/g, "");
-    if (digits.length < 6) {
+    if (digits.length < 10) {
       return NextResponse.json(
-        { error: "Enter at least 6 digits of your phone number." },
+        { error: "Enter your full 10-digit phone number to recover your card." },
         { status: 400 }
       );
     }

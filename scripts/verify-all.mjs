@@ -265,21 +265,45 @@ try {
     assert.equal(new Set(bRes.json.cards.map((c) => c.shortCode)).size, 8);
 
     const card0 = bRes.json.cards[0];
-    const st = await req(`/api/cards/${card0.token}/stamp`, {
+    // Unauthenticated stamp on private program must fail with 401
+    const unauthSt = await req(`/api/cards/${card0.token}/stamp`, {
       method: "POST",
       body: { amount: 2 },
     });
+    assert.equal(unauthSt.status, 401);
+
+    // Owner stamp succeeds
+    const st = await req(`/api/cards/${card0.token}/stamp`, {
+      method: "POST",
+      body: { amount: 2 },
+      jar: jarA,
+    });
+    assert.equal(st.status, 200);
     assert.equal(st.json.card.stamps, 2);
     assert.equal(st.json.card.isClaimed, false);
 
+    // Public claim via shortCode must fail with 404 (secret token only)
+    const claimByShort = await req(`/api/cards/${card0.shortCode}/claim`, {
+      method: "POST",
+      body: { customerName: "Hijacker" },
+    });
+    assert.equal(claimByShort.status, 404);
+
     const cl = await req(`/api/cards/${card0.token}/claim`, {
       method: "POST",
-      body: { customerName: "Priya QA" },
+      body: { customerName: "Priya QA", customerPhone: "9876543210", customerEmail: "priya@example.com" },
     });
     assert.equal(cl.status, 200);
     assert.equal(cl.json.card.isClaimed, true);
     assert.equal(cl.json.card.stamps, 2);
     assert.equal(cl.json.event.type, "claim");
+
+    // Re-claim hijack on already-claimed card must return 409
+    const hijack = await req(`/api/cards/${card0.token}/claim`, {
+      method: "POST",
+      body: { customerName: "Attacker" },
+    });
+    assert.equal(hijack.status, 409);
 
     const del = await req(`/api/programs/${privProgId}/batches/${bid}`, {
       method: "DELETE",
@@ -364,8 +388,22 @@ try {
       body: { programId: punchId, customerName: "Punch Tester" },
     });
     const pTok = pc.json.card.token;
-    await req(`/api/cards/${pTok}/stamp`, { method: "POST", body: { amount: 4 } });
-    const renew = await req(`/api/cards/${pTok}/redeem`, { method: "POST", body: {} });
+    const pStamp = await req(`/api/cards/${pTok}/stamp`, {
+      method: "POST",
+      body: { amount: 4 },
+      jar: jarA,
+    });
+    assert.equal(pStamp.status, 200);
+    const unauthRenew = await req(`/api/cards/${pTok}/redeem`, {
+      method: "POST",
+      body: {},
+    });
+    assert.equal(unauthRenew.status, 401);
+    const renew = await req(`/api/cards/${pTok}/redeem`, {
+      method: "POST",
+      body: {},
+      jar: jarA,
+    });
     assert.equal(renew.status, 200);
     assert.equal(renew.json.card.stamps, 0);
   });
@@ -392,7 +430,11 @@ try {
 
     const results = await Promise.all(
       Array.from({ length: 20 }, () =>
-        req(`/api/cards/${tok}/stamp`, { method: "POST", body: { amount: 1 } })
+        req(`/api/cards/${tok}/stamp`, {
+          method: "POST",
+          body: { amount: 1 },
+          jar: jarA,
+        })
       )
     );
     assert.equal(results.every((r) => r.status === 200), true);
@@ -406,7 +448,71 @@ try {
     assert.equal(finalState.json.card.lifetimeStamps, 20);
   });
 
-  // 6. Rate limiter sanity check
+  // 6. Security hardening regression checks
+  await test("Security hardening: headers, PII redaction, shortCode block, cross-merchant stamp block, phone lookup, admin guard", async () => {
+    const home = await req("/");
+    assert.equal(home.headers.get("x-frame-options"), "DENY");
+    assert.equal(home.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(home.headers.get("cross-origin-opener-policy"), "same-origin");
+    assert.equal(home.headers.get("x-dns-prefetch-control"), "off");
+
+    const piiCardRes = await req("/api/cards", {
+      method: "POST",
+      body: {
+        programId: privProgId,
+        customerName: "PII Check",
+        customerPhone: "9123456789",
+        customerEmail: "secret@example.com",
+      },
+    });
+    assert.equal(piiCardRes.status, 201);
+    const { token, shortCode } = piiCardRes.json.card;
+
+    // Cross-merchant Bob cannot stamp Alice's card
+    const bobStamp = await req(`/api/cards/${token}/stamp`, {
+      method: "POST",
+      body: { amount: 1 },
+      jar: jarB,
+    });
+    assert.equal(bobStamp.status, 401);
+
+    // Public GET by shortCode blocked (404)
+    const pubShort = await req(`/api/cards/${shortCode}`);
+    assert.equal(pubShort.status, 404);
+
+    // Public GET by secret token strips phone/email
+    const pubTok = await req(`/api/cards/${token}`);
+    assert.equal(pubTok.status, 200);
+    assert.equal(pubTok.json.card.customerPhone, "");
+    assert.equal(pubTok.json.card.customerEmail, "");
+
+    // Owner GET by secret token retains phone/email
+    const ownerTok = await req(`/api/cards/${token}`, { jar: jarA });
+    assert.equal(ownerTok.status, 200);
+    assert.equal(ownerTok.json.card.customerPhone, "9123456789");
+    assert.equal(ownerTok.json.card.customerEmail, "secret@example.com");
+
+    // Phone lookup rejects < 10 digits and allows full 10 digits
+    const shortLookup = await req("/api/cards/lookup", {
+      method: "POST",
+      body: { programId: privProgId, phone: "6789" },
+    });
+    assert.equal(shortLookup.status, 400);
+    const validLookup = await req("/api/cards/lookup", {
+      method: "POST",
+      body: { programId: privProgId, phone: "9123456789" },
+    });
+    assert.equal(validLookup.status, 200);
+    assert.equal(validLookup.json.token, token);
+
+    // Admin endpoints reject non-admin callers
+    const adminUnauth = await req("/api/admin/overview");
+    assert.ok([401, 503].includes(adminUnauth.status), `Expected 401/503, got ${adminUnauth.status}`);
+    const adminBob = await req("/api/admin/overview", { jar: jarB });
+    assert.ok([403, 503].includes(adminBob.status), `Expected 403/503, got ${adminBob.status}`);
+  });
+
+  // 7. Rate limiter sanity check
   await test("JSON store remains valid after concurrent writes", async () => {
     if (fs.existsSync(DB_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));

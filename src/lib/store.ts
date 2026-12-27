@@ -432,7 +432,16 @@ export function findCard(
   );
 }
 
-/** Finds a customer's card in a program by normalized phone digits (exact or last-10 match). */
+export function findCardByToken(
+  db: DatabaseSchema,
+  token: string
+): CustomerCard | undefined {
+  const norm = token.trim().toLowerCase();
+  if (!norm) return undefined;
+  return db.cards.find((c) => c.token.toLowerCase() === norm);
+}
+
+/** Finds a customer's card in a program by normalized phone digits (requires 10+ digits for privacy). */
 export function findCardByPhone(
   db: DatabaseSchema,
   programIdOrSlug: string,
@@ -441,17 +450,15 @@ export function findCardByPhone(
   const program = findProgram(db, programIdOrSlug);
   if (!program) return undefined;
   const queryDigits = phone.replace(/\D/g, "");
-  if (queryDigits.length < 6) return undefined;
+  if (queryDigits.length < 10) return undefined;
   const queryTail = queryDigits.slice(-10);
 
   const matches = db.cards.filter((c) => {
     if (c.programId !== program.id) return false;
     const cardDigits = (c.customerPhone || "").replace(/\D/g, "");
-    if (!cardDigits) return false;
+    if (cardDigits.length < 10) return false;
     return (
-      cardDigits === queryDigits ||
-      (cardDigits.length >= 10 && cardDigits.slice(-10) === queryTail) ||
-      (queryDigits.length >= 6 && cardDigits.endsWith(queryDigits))
+      cardDigits === queryDigits || cardDigits.slice(-10) === queryTail
     );
   });
 
@@ -799,20 +806,24 @@ export async function claimCustomerCard(
     customerEmail?: string;
   }
 ): Promise<
-  { card: CustomerCard; program: Program; event: StampEvent } | null
+  | { card: CustomerCard; program: Program; event: StampEvent }
+  | { error: string; status: number }
+  | null
 > {
   return withDbLock(async () => {
     const db = await readDb();
     const norm = tokenOrCode.trim().toLowerCase();
-    const idx = db.cards.findIndex(
-      (c) =>
-        c.token.toLowerCase() === norm ||
-        c.shortCode.toLowerCase() === norm ||
-        c.id.toLowerCase() === norm
-    );
+    // Claim strictly by secret card token so short codes cannot hijack cards
+    const idx = db.cards.findIndex((c) => c.token.toLowerCase() === norm);
     if (idx === -1) return null;
 
     const current = db.cards[idx];
+    if (current.isClaimed === true) {
+      return {
+        error: "This card has already been claimed.",
+        status: 409,
+      };
+    }
     const program = findProgram(db, current.programId);
     if (!program) return null;
 

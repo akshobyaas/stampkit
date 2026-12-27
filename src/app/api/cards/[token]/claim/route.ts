@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { claimCustomerCard, toPublicProgram } from "@/lib/store";
 import { claimCardSchema } from "@/lib/validation";
 
@@ -7,6 +8,15 @@ export async function POST(
   context: { params: Promise<{ token: string }> }
 ) {
   try {
+    const ip = getClientIp(req);
+    const rl = checkRateLimit(`claim:${ip}`, 20, 5 * 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Too many claim attempts. Wait ${rl.retryAfterSeconds}s.` },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+      );
+    }
+
     const { token } = await context.params;
     const body = await req.json();
     const parsed = claimCardSchema.safeParse(body);
@@ -23,6 +33,12 @@ export async function POST(
     const result = await claimCustomerCard(token, parsed.data);
     if (!result) {
       return NextResponse.json({ error: "Card not found" }, { status: 404 });
+    }
+    if ("error" in result) {
+      return NextResponse.json(
+        { error: result.error },
+        { status: result.status }
+      );
     }
 
     return NextResponse.json({

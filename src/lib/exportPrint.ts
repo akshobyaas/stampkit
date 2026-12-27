@@ -1127,7 +1127,12 @@ export function downloadBatchCodesCsv(
   baseUrl?: string
 ) {
   const origin = (baseUrl || getAppBaseUrl()).replace(/\/$/, "");
-  const esc = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+  // Defend against spreadsheet formula injection (=, +, -, @, tab, CR)
+  const esc = (val: string | number) => {
+    const raw = String(val);
+    const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
   const rows = [
     ["Short Code", "Status", "Customer Name", "Stamps", "Rewards Redeemed", "Card URL"].join(","),
     ...cards.map((c) =>
@@ -1159,7 +1164,12 @@ export function downloadMembersCsv(
 ) {
   const origin = (baseUrl || getAppBaseUrl()).replace(/\/$/, "");
   const goal = getProgramGoal(design);
-  const esc = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+  // Defend against spreadsheet formula injection (=, +, -, @, tab, CR)
+  const esc = (val: string | number) => {
+    const raw = String(val);
+    const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
   const rows = [
     [
       "Customer Name",

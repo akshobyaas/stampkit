@@ -192,7 +192,7 @@ export const claimCardSchema = z.object({
 
 export const lookupCardSchema = z.object({
   programId: z.string().min(1),
-  phone: z.string().trim().min(4, "Enter at least 4 digits of your phone number").max(30),
+  phone: z.string().trim().min(10, "Enter your full 10-digit phone number").max(30),
 });
 
 export const registerSchema = z.object({
