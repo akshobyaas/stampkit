@@ -101,6 +101,18 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
   }
 }
 
+export function getAdminEmail(): string | null {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  return email && email.includes("@") ? email : null;
+}
+
+export function isAdminSession(session: SessionPayload | null): boolean {
+  if (!session) return false;
+  const adminEmail = getAdminEmail();
+  if (!adminEmail) return false;
+  return session.email.trim().toLowerCase() === adminEmail;
+}
+
 export async function getServerSession(): Promise<SessionPayload | null> {
   try {
     const cookieStore = await cookies();
