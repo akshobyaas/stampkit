@@ -130,17 +130,26 @@ function MobileLinks({
         </Link>
 
         {user ? (
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate();
-              onLogout();
-            }}
-            className="pressable inline-flex w-full items-center justify-center gap-2 border border-ink/25 bg-background py-2.5 text-sm font-bold text-ink"
-          >
-            <span>Sign out ({user.name.split(" ")[0]})</span>
-            <LogOutIcon corner="sharp" size={14} />
-          </button>
+          <>
+            <Link
+              href="/account"
+              onClick={onNavigate}
+              className="pressable inline-flex w-full items-center justify-center border border-ink/25 bg-surface py-2.5 text-sm font-bold text-ink hover:bg-background"
+            >
+              Account settings
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate();
+                onLogout();
+              }}
+              className="pressable inline-flex w-full items-center justify-center gap-2 border border-ink/25 bg-background py-2.5 text-sm font-bold text-ink"
+            >
+              <span>Sign out ({user.name.split(" ")[0]})</span>
+              <LogOutIcon corner="sharp" size={14} />
+            </button>
+          </>
         ) : (
           <Link
             href="/login"
@@ -253,10 +262,9 @@ export function Navbar() {
                   Admin
                 </Link>
               )}
-              <button
-                type="button"
-                onClick={handleLogout}
-                title={`Signed in as ${user.email}. Click to sign out.`}
+              <Link
+                href="/account"
+                title={`Account settings (${user.email})`}
                 className="pressable hidden md:inline-flex items-center gap-2 border border-ink/20 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-ink text-[11px] font-bold text-surface">
@@ -265,8 +273,7 @@ export function Navbar() {
                 <span className="max-w-[84px] truncate">
                   {user.name.split(" ")[0]}
                 </span>
-                <LogOutIcon corner="sharp" size={14} className="text-ink/60" />
-              </button>
+              </Link>
             </>
           ) : (
             <Link

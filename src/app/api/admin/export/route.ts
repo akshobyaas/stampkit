@@ -25,6 +25,7 @@ export async function GET() {
     cards: db.cards,
     batches: db.batches || [],
     events: db.events || [],
+    // OTP hashes are intentionally excluded from backups
   };
 
   return new NextResponse(JSON.stringify(safeExport, null, 2), {

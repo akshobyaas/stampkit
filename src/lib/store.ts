@@ -7,6 +7,8 @@ import {
   type CustomerCard,
   type DatabaseSchema,
   type MerchantUser,
+  type OtpPurpose,
+  type OtpRecord,
   type PrintBatch,
   type PrintBatchSummary,
   type Program,
@@ -491,6 +493,181 @@ export async function findUserByEmail(
   const db = await readDb();
   const norm = email.trim().toLowerCase();
   return (db.users || []).find((u) => u.email.toLowerCase() === norm) || null;
+}
+
+export async function findUserById(
+  userId: string
+): Promise<MerchantUser | null> {
+  const db = await readDb();
+  return (db.users || []).find((u) => u.id === userId) || null;
+}
+
+const OTP_TTL_MS = 10 * 60_000;
+const OTP_MAX_ATTEMPTS = 5;
+
+function hashOtpCode(code: string, salt: string): string {
+  return crypto
+    .createHmac("sha256", salt)
+    .update(code)
+    .digest("hex");
+}
+
+function verifyOtpCode(code: string, salt: string, expectedHex: string): boolean {
+  const computed = Buffer.from(hashOtpCode(code, salt), "hex");
+  const expected = Buffer.from(expectedHex, "hex");
+  if (computed.length !== expected.length) return false;
+  return crypto.timingSafeEqual(computed, expected);
+}
+
+/** Creates a 6-digit hashed OTP expiring in 10 minutes (replaces previous for same user+purpose). */
+export async function createOtpChallenge(input: {
+  userId: string;
+  purpose: OtpPurpose;
+  targetEmail: string;
+}): Promise<{ code: string; expiresAt: string }> {
+  return withDbLock(async () => {
+    const db = await readDb();
+    const nowMs = Date.now();
+    const normEmail = input.targetEmail.trim().toLowerCase();
+    const code = String(crypto.randomInt(100000, 1000000));
+    const salt = crypto.randomBytes(16).toString("hex");
+    const expiresAt = new Date(nowMs + OTP_TTL_MS).toISOString();
+
+    const record: OtpRecord = {
+      id: generateId("otp"),
+      userId: input.userId,
+      purpose: input.purpose,
+      targetEmail: normEmail,
+      salt,
+      codeHash: hashOtpCode(code, salt),
+      expiresAt,
+      attempts: 0,
+      createdAt: new Date(nowMs).toISOString(),
+    };
+
+    const existing = (db.otps || []).filter((o) => {
+      if (Date.parse(o.expiresAt) <= nowMs) return false;
+      if (o.userId === input.userId && o.purpose === input.purpose) return false;
+      return true;
+    });
+
+    db.otps = [record, ...existing].slice(0, 500);
+    await writeDb(db);
+    return { code, expiresAt };
+  });
+}
+
+/** Validates and consumes a 6-digit OTP; auto-deletes after 5 failed attempts or success. */
+export async function consumeOtpChallenge(input: {
+  userId: string;
+  purpose: OtpPurpose;
+  targetEmail: string;
+  code: string;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  return withDbLock(async () => {
+    const db = await readDb();
+    const nowMs = Date.now();
+    const normEmail = input.targetEmail.trim().toLowerCase();
+    const otps = (db.otps || []).filter((o) => Date.parse(o.expiresAt) > nowMs);
+
+    const idx = otps.findIndex(
+      (o) =>
+        o.userId === input.userId &&
+        o.purpose === input.purpose &&
+        o.targetEmail === normEmail
+    );
+
+    if (idx === -1) {
+      db.otps = otps;
+      await writeDb(db);
+      return { ok: false, error: "Code expired or not found. Request a new code." };
+    }
+
+    const record = otps[idx];
+    if (record.attempts >= OTP_MAX_ATTEMPTS) {
+      otps.splice(idx, 1);
+      db.otps = otps;
+      await writeDb(db);
+      return { ok: false, error: "Too many wrong attempts. Request a new code." };
+    }
+
+    if (!verifyOtpCode(input.code.trim(), record.salt, record.codeHash)) {
+      const nextAttempts = record.attempts + 1;
+      if (nextAttempts >= OTP_MAX_ATTEMPTS) {
+        otps.splice(idx, 1);
+        db.otps = otps;
+        await writeDb(db);
+        return { ok: false, error: "Too many wrong attempts. Request a new code." };
+      }
+      otps[idx] = { ...record, attempts: nextAttempts };
+      db.otps = otps;
+      await writeDb(db);
+      return {
+        ok: false,
+        error: `Incorrect code (${OTP_MAX_ATTEMPTS - nextAttempts} tries left).`,
+      };
+    }
+
+    // Success — single-use consume
+    otps.splice(idx, 1);
+    db.otps = otps;
+    await writeDb(db);
+    return { ok: true };
+  });
+}
+
+export async function updateMerchantPassword(
+  userId: string,
+  newPassword: string
+): Promise<MerchantUser | null> {
+  return withDbLock(async () => {
+    const db = await readDb();
+    const users = db.users || [];
+    const idx = users.findIndex((u) => u.id === userId);
+    if (idx === -1) return null;
+    const updated: MerchantUser = {
+      ...users[idx],
+      passwordHash: hashPassword(newPassword),
+    };
+    users[idx] = updated;
+    db.users = users;
+    await writeDb(db);
+    return updated;
+  });
+}
+
+export async function updateMerchantEmail(
+  userId: string,
+  newEmail: string
+): Promise<{ user: MerchantUser; oldEmail: string } | { error: string; status: number } | null> {
+  return withDbLock(async () => {
+    const db = await readDb();
+    const users = db.users || [];
+    const idx = users.findIndex((u) => u.id === userId);
+    if (idx === -1) return null;
+
+    const normEmail = newEmail.trim().toLowerCase();
+    const oldEmail = users[idx].email;
+    if (
+      users.some(
+        (u) => u.id !== userId && u.email.toLowerCase() === normEmail
+      )
+    ) {
+      return {
+        error: "That email is already registered to another account.",
+        status: 409,
+      };
+    }
+
+    const updated: MerchantUser = {
+      ...users[idx],
+      email: normEmail,
+    };
+    users[idx] = updated;
+    db.users = users;
+    await writeDb(db);
+    return { user: updated, oldEmail };
+  });
 }
 
 export async function createMerchantUser(input: {

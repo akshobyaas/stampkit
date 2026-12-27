@@ -193,10 +193,25 @@ export interface StampEvent {
   createdAt: string;
 }
 
+export type OtpPurpose = "password_reset" | "email_change";
+
+export interface OtpRecord {
+  id: string;
+  userId: string;
+  purpose: OtpPurpose;
+  targetEmail: string;
+  salt: string;
+  codeHash: string;
+  expiresAt: string;
+  attempts: number;
+  createdAt: string;
+}
+
 export interface DatabaseSchema {
   programs: Program[];
   cards: CustomerCard[];
   events: StampEvent[];
   batches?: PrintBatch[];
   users?: MerchantUser[];
+  otps?: OtpRecord[];
 }

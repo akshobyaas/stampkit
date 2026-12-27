@@ -208,3 +208,34 @@ export const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address").max(120),
   password: z.string().min(1, "Password is required").max(100),
 });
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address").max(120),
+});
+
+export const resetPasswordSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address").max(120),
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code from your email"),
+  newPassword: z
+    .string()
+    .min(6, "New password must be at least 6 characters")
+    .max(100),
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Enter your current password").max(100),
+  newPassword: z
+    .string()
+    .min(6, "New password must be at least 6 characters")
+    .max(100),
+});
+
+export const requestEmailChangeSchema = z.object({
+  newEmail: z.string().trim().email("Enter a valid new email address").max(120),
+  currentPassword: z.string().min(1, "Enter your current password").max(100),
+});
+
+export const confirmEmailChangeSchema = z.object({
+  newEmail: z.string().trim().email("Enter a valid new email address").max(120),
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code from your email"),
+});

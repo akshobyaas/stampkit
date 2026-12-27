@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { attachSessionCookie, toPublicUser } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { sendWelcomeEmail } from "@/lib/mailer";
 import { createMerchantUser } from "@/lib/store";
 import { registerSchema } from "@/lib/validation";
 
@@ -33,6 +34,8 @@ export async function POST(req: Request) {
     }
 
     const publicUser = toPublicUser(result);
+    // Fire-and-forget welcome email so signup stays fast and never fails if SMTP is down
+    sendWelcomeEmail({ to: publicUser.email, name: publicUser.name }).catch(() => {});
     const res = NextResponse.json({ user: publicUser }, { status: 201 });
     attachSessionCookie(res, publicUser, req);
     return res;
