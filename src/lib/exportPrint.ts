@@ -504,6 +504,11 @@ export async function renderCardFaceDataUrl(
       }
     }
 
+    // Subtle StampKit credit on free cards (organic growth mark)
+    ctx.fillStyle = hexToRgba(design.textColor, 0.45);
+    ctx.font = `600 14px ${fontStack}`;
+    ctx.fillText("Made with StampKit", padX, 558);
+
     // QR Code on right
     if (design.includeQrOnBack || options?.forceQrOnBack) {
       const boxSize = 264;

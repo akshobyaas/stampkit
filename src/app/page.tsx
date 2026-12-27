@@ -241,18 +241,22 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Upfront calm pricing */}
+        {/* Upfront calm pricing — free for now + pay what you want */}
         <section id="pricing" className="mx-auto max-w-5xl px-4 pb-12">
           <hr className="mb-12 border-ink/20" />
           <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 text-center sm:text-left">
-            <div className="border border-ink/25 border-t-4 border-t-brand bg-surface p-6">
+            <div className="border border-ink/25 border-t-4 border-t-brand bg-surface p-6 flex flex-col">
               <div className="text-xs font-bold text-brand">
-                Single shop
+                All features · Free for now
               </div>
-              <div className="mt-1 font-poster text-4xl text-brand">₹0</div>
-              <p className="mt-2 text-xs leading-relaxed text-ink/75">
+              <div className="mt-1 font-poster text-4xl leading-[1.15] text-brand">
+                ₹0
+              </div>
+              <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/75">
                 All 12 templates, stamps, points, punch passes, A4 and Letter
-                PDF sheets, unique-QR batches, scanner, and CSV export.
+                PDF sheets, unique-QR batches, scanner, and CSV export. Cards
+                include a small &ldquo;Made with StampKit&rdquo; credit on the
+                back.
               </p>
               <Link
                 href="/builder"
@@ -262,25 +266,23 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="border border-ink/25 bg-surface p-6">
+            <div className="border border-ink/25 bg-surface p-6 flex flex-col">
               <div className="text-xs font-semibold text-ink/70">
-                Hosted Pro (planned)
+                Support StampKit
               </div>
-              <div className="mt-1 font-poster text-4xl text-ink">
-                ₹499
-                <span className="ml-1 font-sans text-sm font-semibold text-ink/70">
-                  /mo
-                </span>
+              <div className="mt-1 font-poster text-2xl sm:text-3xl leading-[1.22] text-ink">
+                Pay what you feel
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-ink/75">
-                Custom domain QR codes, managed Postgres backups, and multiple
-                staff accounts across shop locations.
+              <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/75">
+                No subscription required right now. If StampKit helps bring
+                regulars back to your shop, chip in whatever feels right
+                anytime to support hosting and new features.
               </p>
               <Link
-                href="/login"
+                href="/support"
                 className="pressable mt-5 inline-flex w-full justify-center border border-ink bg-surface py-2.5 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
               >
-                Create account
+                Support the project
               </Link>
             </div>
           </div>

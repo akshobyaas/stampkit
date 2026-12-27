@@ -196,10 +196,17 @@ export function LoyaltyCardFace({
             {design.terms && (
               <p
                 className={`leading-snug opacity-60 line-clamp-2 ${compact ? "text-[8px]" : "text-[9.5px]"}`}
+                style={{ color: design.textColor }}
               >
                 {design.terms}
               </p>
             )}
+            <p
+              className={`opacity-45 font-medium ${compact ? "text-[7px]" : "text-[8px]"}`}
+              style={{ color: design.textColor }}
+            >
+              Made with StampKit
+            </p>
           </div>
 
           {/* Right column: optional QR code */}
