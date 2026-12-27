@@ -29,6 +29,12 @@ export function Footer() {
           <Link href="/terms" className="underline hover:text-ink">
             Terms
           </Link>
+          <a
+            href="mailto:mailsfromstampkit@gmail.com"
+            className="underline hover:text-ink"
+          >
+            Contact
+          </a>
           <Link href="/login" className="underline hover:text-ink">
             Sign in
           </Link>

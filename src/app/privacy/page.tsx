@@ -77,15 +77,28 @@ export default function PrivacyPage() {
             <p>
               Merchants can delete their loyalty programs and associated member
               cards directly from the dashboard. For data export or deletion
-              requests regarding a merchant account, add your real support email
-              and postal address here before commercial launch.
+              requests regarding a merchant account, email{" "}
+              <a
+                href="mailto:mailsfromstampkit@gmail.com"
+                className="font-semibold text-ink underline hover:text-brand"
+              >
+                mailsfromstampkit@gmail.com
+              </a>
+              .
             </p>
           </section>
 
           <section className="space-y-2 text-sm leading-relaxed text-ink/80">
             <h2 className="font-bold text-ink">5. Contact</h2>
             <p>
-              Operated by <strong className="text-ink">Akshobya</strong>.{" "}
+              Operated by <strong className="text-ink">Akshobya</strong> ·{" "}
+              <a
+                href="mailto:mailsfromstampkit@gmail.com"
+                className="underline hover:text-brand"
+              >
+                mailsfromstampkit@gmail.com
+              </a>{" "}
+              ·{" "}
               <Link href="/" className="underline hover:text-brand">
                 Return to StampKit
               </Link>

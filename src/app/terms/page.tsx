@@ -71,8 +71,14 @@ export default function TermsPage() {
           <section className="space-y-2 text-sm leading-relaxed text-ink/80">
             <h2 className="font-bold text-ink">5. Contact</h2>
             <p>
-              Operated by <strong className="text-ink">Akshobya</strong>. See
-              also our{" "}
+              Operated by <strong className="text-ink">Akshobya</strong> ·{" "}
+              <a
+                href="mailto:mailsfromstampkit@gmail.com"
+                className="underline hover:text-brand"
+              >
+                mailsfromstampkit@gmail.com
+              </a>{" "}
+              · See also our{" "}
               <Link href="/privacy" className="underline hover:text-brand">
                 Privacy Policy
               </Link>
