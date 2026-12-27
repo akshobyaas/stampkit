@@ -112,21 +112,21 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-[#141615]">
             <Link
               href="/templates"
-              className="underline underline-offset-4 hover:text-[#14533d]"
+              className="underline underline-offset-4 hover:text-brand"
             >
               Browse {CARD_TEMPLATES.length} templates
             </Link>
             <span className="h-1 w-1 rounded-full bg-[#141615]/40" aria-hidden="true" />
             <Link
               href="/dashboard/prog_demo_cafe"
-              className="underline underline-offset-4 hover:text-[#14533d]"
+              className="underline underline-offset-4 hover:text-brand"
             >
               Open live demo shop
             </Link>
             <span className="h-1 w-1 rounded-full bg-[#141615]/40" aria-hidden="true" />
             <Link
               href="/login"
-              className="underline underline-offset-4 hover:text-[#14533d]"
+              className="underline underline-offset-4 hover:text-brand"
             >
               Merchant sign in
             </Link>

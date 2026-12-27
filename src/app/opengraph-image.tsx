@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
               width: "44px",
               height: "44px",
               borderRadius: "10px",
-              background: "#14533D",
+              background: "#B81104",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
