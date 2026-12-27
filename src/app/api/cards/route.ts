@@ -1,9 +1,18 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { createCustomerCard, toPublicProgram } from "@/lib/store";
 import { createCardSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const rl = checkRateLimit(`join:${ip}`, 40, 5 * 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Too many card sign-ups. Wait ${rl.retryAfterSeconds}s.` },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+      );
+    }
     const body = await req.json();
     const parsed = createCardSchema.safeParse(body);
     if (!parsed.success) {

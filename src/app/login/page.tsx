@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthClient } from "@/components/AuthClient";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Sign In — StampKit",
+  description:
+    "Sign in or create a free StampKit merchant account to publish private loyalty programs and manage customer cards.",
+};
 
 export default function LoginPage() {
   return (
@@ -20,6 +28,7 @@ export default function LoginPage() {
           <AuthClient />
         </Suspense>
       </main>
+      <Footer />
     </div>
   );
 }

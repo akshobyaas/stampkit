@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { TemplatesClient } from "@/components/TemplatesClient";
 import { CARD_TEMPLATES } from "@/lib/templates";
+
+export const metadata: Metadata = {
+  title: "Loyalty Card Templates — StampKit",
+  description:
+    "Browse 12 customizable stamp, points, and punch-pass loyalty card templates ready for mobile QR scanning and 300 DPI printing.",
+};
 
 export default function TemplatesPage() {
   return (
@@ -23,6 +31,7 @@ export default function TemplatesPage() {
 
         <TemplatesClient />
       </main>
+      <Footer />
     </div>
   );
 }

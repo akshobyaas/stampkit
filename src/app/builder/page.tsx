@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BuilderClient } from "@/components/BuilderClient";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Card Studio — StampKit",
+  description:
+    "Customize colors, logo, fonts, stamps, points, or punch rules once to generate both your QR pass and printable PDF sheets.",
+};
 
 export default function BuilderPage() {
   return (
@@ -30,6 +38,7 @@ export default function BuilderPage() {
           <BuilderClient />
         </Suspense>
       </main>
+      <Footer />
     </div>
   );
 }

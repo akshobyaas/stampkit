@@ -24,7 +24,17 @@ export const programDesignSchema = z.object({
     "Retail & Books",
     "Boba & Juice",
   ]),
-  logoDataUrl: z.string().max(400_000).nullable().optional(),
+  logoDataUrl: z
+    .string()
+    .max(400_000, "Logo image is too large")
+    .refine(
+      (val) =>
+        val === "" ||
+        /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(val),
+      "Logo must be a valid PNG, JPG, or WebP image"
+    )
+    .nullable()
+    .optional(),
   logoIcon: z.enum([
     "coffee",
     "star",

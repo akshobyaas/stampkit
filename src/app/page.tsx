@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/BrandMark";
+import { Footer } from "@/components/Footer";
 import { HeroCardShowcase } from "@/components/HeroCardShowcase";
+import { Navbar } from "@/components/Navbar";
 import { PosterStarterBox } from "@/components/PosterStarterBox";
 import { CARD_TEMPLATES } from "@/lib/templates";
 
@@ -24,49 +25,8 @@ const FEATURE_LIST = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-ink overflow-x-clip">
-      {/* Minimal poster header */}
-      <header className="no-print mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between px-4 sm:px-8">
-        <Link
-          href="/"
-          className="pressable inline-flex items-center gap-2 font-bold text-ink"
-        >
-          <BrandMark className="h-7 w-7" />
-          <span className="font-display text-base font-bold tracking-tight">
-            StampKit
-          </span>
-        </Link>
-
-        <nav
-          aria-label="Main navigation"
-          className="flex items-center gap-3 sm:gap-6"
-        >
-          <Link
-            href="/templates"
-            className="text-xs sm:text-sm font-bold text-ink hover:text-brand"
-          >
-            Templates
-          </Link>
-          <Link
-            href="/dashboard"
-            className="text-xs sm:text-sm font-bold text-ink hover:text-brand"
-          >
-            Dashboard
-          </Link>
-          <Link
-            href="#pricing"
-            className="hidden sm:inline text-sm font-bold text-ink hover:text-brand"
-          >
-            Pricing
-          </Link>
-          <Link
-            href="/builder"
-            className="pressable border border-ink bg-surface px-3.5 py-2 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
-          >
-            Create card
-          </Link>
-        </nav>
-      </header>
+    <div className="min-h-screen flex flex-col bg-background text-ink overflow-x-clip pb-16 sm:pb-0">
+      <Navbar />
 
       <main id="main-content" className="flex-1">
         {/* Giant stacked poster hero + tilted ticker tape + 3 mascots */}
@@ -105,7 +65,7 @@ export default function HomePage() {
           <div className="relative z-0 mx-auto mt-6 sm:mt-8 grid max-w-4xl grid-cols-3 items-end gap-2 sm:gap-6 px-4">
             <div className="flex justify-center">
               <img
-                src="/images/mascot-card.png"
+                src="/images/mascot-card.webp"
                 alt="Smiling loyalty punch card mascot"
                 loading="eager"
                 className="mascot-bob w-full max-w-[225px] object-contain -rotate-3"
@@ -113,7 +73,7 @@ export default function HomePage() {
             </div>
             <div className="flex justify-center">
               <img
-                src="/images/mascot-stamp.png"
+                src="/images/mascot-stamp.webp"
                 alt="Winking wooden rubber stamp mascot"
                 loading="eager"
                 className="mascot-bob w-full max-w-[235px] object-contain"
@@ -121,7 +81,7 @@ export default function HomePage() {
             </div>
             <div className="flex justify-center">
               <img
-                src="/images/mascot-scanner.png"
+                src="/images/mascot-scanner.webp"
                 alt="Friendly modern smartphone QR scanner mascot"
                 loading="eager"
                 className="mascot-bob w-full max-w-[215px] object-contain rotate-3"
@@ -180,8 +140,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-5 flex justify-center">
               <img
-                src="/images/mascot-printer.png"
+                src="/images/mascot-printer.webp"
                 alt="Cheerful red-orange mini card printer mascot with yellow loyalty card"
+                loading="lazy"
                 className="mascot-bob w-56 sm:w-64 object-contain -rotate-2"
               />
             </div>
@@ -209,9 +170,10 @@ export default function HomePage() {
           <div className="relative flex flex-col items-center justify-center">
             <PosterStarterBox />
             <img
-              src="/images/mascot-scanner.png"
+              src="/images/mascot-scanner.webp"
               alt=""
               aria-hidden="true"
+              loading="lazy"
               className="hidden md:block pointer-events-none absolute -right-10 bottom-2 w-40 object-contain rotate-6"
             />
           </div>
@@ -235,8 +197,9 @@ export default function HomePage() {
             <figure className="lg:col-span-5 flex flex-col border border-ink/20 bg-surface p-3">
               <div className="relative flex-1 min-h-[260px] overflow-hidden">
                 <img
-                  src="/images/hero-counter.jpg"
+                  src="/images/hero-counter.webp"
                   alt="Printed loyalty stamp cards and a QR counter stand on a sunlit café bar"
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -291,49 +254,51 @@ export default function HomePage() {
             </div>
           </div>
 
-          <p className="mt-10 text-center text-xs font-medium text-ink/70">
-            Built by <strong className="text-ink">Akshobya</strong> ·{" "}
-            <Link href="/templates" className="underline hover:text-ink">
-              Templates
-            </Link>{" "}
-            ·{" "}
-            <Link href="/dashboard" className="underline hover:text-ink">
-              Dashboard
-            </Link>{" "}
-            ·{" "}
-            <Link href="/login" className="underline hover:text-ink">
-              Sign in
-            </Link>
-          </p>
         </section>
 
         {/* Bottom full mascot row */}
         <section
           aria-hidden="true"
-          className="mx-auto flex max-w-5xl items-end justify-center gap-3 sm:gap-8 px-4 pt-2 pb-10"
+          className="mx-auto flex max-w-5xl items-end justify-center gap-3 sm:gap-8 px-4 pt-2 pb-4"
         >
           <img
-            src="/images/mascot-card.png"
+            src="/images/mascot-card.webp"
             alt=""
+            loading="lazy"
             className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-3"
           />
           <img
-            src="/images/mascot-scanner.png"
+            src="/images/mascot-scanner.webp"
             alt=""
+            loading="lazy"
             className="mascot-bob w-20 sm:w-32 md:w-36 object-contain rotate-2"
           />
           <img
-            src="/images/mascot-stamp.png"
+            src="/images/mascot-stamp.webp"
             alt=""
+            loading="lazy"
             className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-1"
           />
           <img
-            src="/images/mascot-printer.png"
+            src="/images/mascot-printer.webp"
             alt=""
+            loading="lazy"
             className="mascot-bob hidden sm:block w-36 md:w-44 object-contain rotate-3"
           />
         </section>
       </main>
+
+      <Footer />
+
+      {/* Mobile sticky primary CTA */}
+      <div className="no-print sm:hidden fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-background/95 px-4 py-2.5">
+        <Link
+          href="/builder"
+          className="pressable flex w-full items-center justify-center bg-brand py-2.5 text-sm font-bold text-surface"
+        >
+          Create your loyalty card
+        </Link>
+      </div>
     </div>
   );
 }

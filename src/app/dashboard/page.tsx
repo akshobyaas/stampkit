@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { DashboardListClient } from "@/components/DashboardListClient";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Merchant Dashboard — StampKit",
+  description:
+    "Manage loyalty programs, track member stamps and redemptions, export A4/Letter sheets, and open the staff QR scanner.",
+};
 
 export default function DashboardPage() {
   return (
@@ -31,6 +39,7 @@ export default function DashboardPage() {
 
         <DashboardListClient />
       </main>
+      <Footer />
     </div>
   );
 }

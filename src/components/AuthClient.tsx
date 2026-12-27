@@ -26,10 +26,28 @@ export function AuthClient() {
   const [busy, setBusy] = useState(false);
   const [demoBusy, setDemoBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    const nextErrors: Record<string, string> = {};
+    if (mode === "register" && !name.trim()) {
+      nextErrors.name = "Please enter your name.";
+    }
+    if (!email.trim() || !email.includes("@")) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    if (mode === "register" && password.length < 6) {
+      nextErrors.password = "Password must be at least 6 characters.";
+    } else if (!password) {
+      nextErrors.password = "Enter your password.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+    setFieldErrors({});
     setBusy(true);
     try {
       const endpoint =
@@ -118,43 +136,73 @@ export function AuthClient() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === "register" && (
+              <div>
+                <TextInput
+                  label="Your name"
+                  value={name}
+                  onChange={(val) => {
+                    setName(val);
+                    setFieldErrors((prev) => ({ ...prev, name: "" }));
+                  }}
+                  placeholder="Akshobya"
+                  isRequired
+                  width="100%"
+                />
+                {fieldErrors.name && (
+                  <p className="mt-1 text-xs font-bold text-ink underline underline-offset-2">
+                    {fieldErrors.name}
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div>
               <TextInput
-                label="Your name"
-                value={name}
-                onChange={(val) => setName(val)}
-                placeholder="Alex Rivera"
+                type="email"
+                label="Email address"
+                value={email}
+                onChange={(val) => {
+                  setEmail(val);
+                  setFieldErrors((prev) => ({ ...prev, email: "" }));
+                }}
+                placeholder="you@yourshop.com"
+                autoComplete="email"
                 isRequired
                 width="100%"
               />
-            )}
+              {fieldErrors.email && (
+                <p className="mt-1 text-xs font-bold text-ink underline underline-offset-2">
+                  {fieldErrors.email}
+                </p>
+              )}
+            </div>
 
-            <TextInput
-              type="email"
-              label="Email address"
-              value={email}
-              onChange={(val) => setEmail(val)}
-              placeholder="you@yourshop.com"
-              autoComplete="email"
-              isRequired
-              width="100%"
-            />
-
-            <TextInput
-              type="password"
-              label="Password"
-              value={password}
-              onChange={(val) => setPassword(val)}
-              placeholder={
-                mode === "register"
-                  ? "At least 6 characters"
-                  : "Enter password"
-              }
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-              isRequired
-              width="100%"
-            />
+            <div>
+              <TextInput
+                type="password"
+                label="Password"
+                value={password}
+                onChange={(val) => {
+                  setPassword(val);
+                  setFieldErrors((prev) => ({ ...prev, password: "" }));
+                }}
+                placeholder={
+                  mode === "register"
+                    ? "At least 6 characters"
+                    : "Enter password"
+                }
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
+                isRequired
+                width="100%"
+              />
+              {fieldErrors.password && (
+                <p className="mt-1 text-xs font-bold text-ink underline underline-offset-2">
+                  {fieldErrors.password}
+                </p>
+              )}
+            </div>
 
             <Button
               type="submit"

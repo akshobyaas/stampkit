@@ -41,10 +41,32 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+  "https://stampkit-one.vercel.app";
+
 export const metadata: Metadata = {
-  title: "StampKit — Digital QR & Printable Loyalty Cards",
+  metadataBase: new URL(APP_URL),
+  title: {
+    default: "StampKit — Digital QR & Printable Loyalty Cards",
+    template: "%s",
+  },
   description:
-    "Create branded loyalty stamp, points, and punch cards from ready-made templates. Scan digitally via QR codes and export print-ready A4/Letter sheets, counter posters, and single cards.",
+    "Create loyalty stamp, points, and punch cards for your shop. Scan via QR codes with no app needed and export 300 DPI A4/Letter print sheets.",
+  openGraph: {
+    type: "website",
+    siteName: "StampKit",
+    title: "StampKit — Digital QR & Printable Loyalty Cards",
+    description:
+      "Design one loyalty card, scan it on every phone by QR, and print 300 DPI A4 or Letter cut sheets.",
+    url: APP_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StampKit — Digital QR & Printable Loyalty Cards",
+    description:
+      "Design one loyalty card, scan it on every phone by QR, and print 300 DPI A4 or Letter cut sheets.",
+  },
   appleWebApp: {
     capable: true,
     title: "StampKit",
