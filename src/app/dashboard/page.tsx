@@ -5,24 +5,24 @@ import { Navbar } from "@/components/Navbar";
 
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-ink">
       <Navbar />
       <main
         id="main-content"
-        className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8"
+        className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-8"
       >
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink/15 pb-6">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-[-0.025em] text-ink">
+            <h1 className="font-poster text-3xl sm:text-5xl uppercase leading-[0.95] tracking-[-0.03em] text-ink">
               Loyalty programs
             </h1>
-            <p className="mt-1 text-base text-ink-muted">
+            <p className="mt-2 text-sm sm:text-base text-ink/70">
               Manage members, export printable files, and scan customer passes.
             </p>
           </div>
           <Link
             href="/builder"
-            className="pressable inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
+            className="pressable inline-flex items-center gap-2 border-2 border-ink bg-brand px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
           >
             <Plus className="h-4 w-4" />
             New card

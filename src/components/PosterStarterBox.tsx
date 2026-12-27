@@ -26,7 +26,7 @@ export function PosterStarterBox() {
       <p className="text-[11px] font-semibold text-ink/70">
         Free to start · No app required
       </p>
-      <h2 className="mt-1.5 font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-tight text-ink">
+      <h2 className="mt-1.5 font-poster text-3xl sm:text-4xl leading-[0.98] tracking-tight text-ink">
         Build your
         <br />
         loyalty card
@@ -45,9 +45,9 @@ export function PosterStarterBox() {
           type="text"
           value={businessName}
           onChange={(e) => setBusinessName(e.target.value)}
-          placeholder="YOUR SHOP NAME"
+          placeholder="Your shop name"
           maxLength={60}
-          className="w-full border-2 border-ink bg-surface px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none"
+          className="w-full border border-ink/35 bg-surface px-4 py-3 text-center text-sm font-semibold text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none"
         />
 
         <div
@@ -69,10 +69,10 @@ export function PosterStarterBox() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCardType(id)}
-                className={`pressable border-2 border-ink py-2 text-[11px] font-bold uppercase tracking-wider ${
+                className={`pressable border py-2 text-xs font-semibold ${
                   active
-                    ? "bg-brand text-surface"
-                    : "bg-surface text-ink hover:bg-background active:bg-brand active:text-surface"
+                    ? "border-brand bg-brand text-surface"
+                    : "border-ink/25 bg-surface text-ink hover:bg-background active:bg-brand active:text-surface"
                 }`}
               >
                 {label}
@@ -83,7 +83,7 @@ export function PosterStarterBox() {
 
         <button
           type="submit"
-          className="pressable w-full border-2 border-ink bg-ink py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-surface hover:bg-brand"
+          className="pressable w-full bg-ink py-3.5 text-xs font-bold text-surface hover:bg-brand"
         >
           Open card studio
         </button>

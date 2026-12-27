@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw, Stamp } from "lucide-react";
 import { CARD_TEMPLATES } from "@/lib/templates";
 import { LoyaltyCardFlip } from "./LoyaltyCardPreview";
 
@@ -34,7 +33,7 @@ export function HeroCardShowcase() {
 
   return (
     <div className="w-full max-w-xl">
-      <div className="border-2 border-ink bg-surface p-5 sm:p-6">
+      <div className="border border-ink/25 bg-surface p-5 sm:p-6">
         {/* Industry switch */}
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Sample business templates">
@@ -80,9 +79,8 @@ export function HeroCardShowcase() {
           <button
             type="button"
             onClick={handleAddStamp}
-            className="pressable inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-dark"
+            className="pressable inline-flex items-center gap-1.5 bg-brand px-3.5 py-2 text-xs font-bold text-surface hover:bg-ink"
           >
-            <Stamp className="h-3.5 w-3.5" />
             {stamps >= active.design.stampsRequired
               ? "Reset sample"
               : "Add stamp"}
@@ -94,10 +92,9 @@ export function HeroCardShowcase() {
           <button
             type="button"
             onClick={() => setSide((s) => (s === "front" ? "back" : "front"))}
-            className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-muted px-3.5 py-2 text-xs font-semibold text-ink hover:bg-line/70"
+            className="pressable inline-flex items-center border border-ink/25 bg-background px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {side === "front" ? "View QR back" : "View front"}
+            {side === "front" ? "Flip to QR back" : "Show front"}
           </button>
         </div>
 

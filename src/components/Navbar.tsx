@@ -3,7 +3,8 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, Stamp } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 
 const NAV_LINKS = [
   { href: "/templates", label: "Templates" },
@@ -131,9 +132,7 @@ export function Navbar() {
           href="/"
           className="pressable inline-flex items-center gap-2 font-bold text-ink shrink-0"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-surface">
-            <Stamp className="h-3.5 w-3.5" />
-          </span>
+          <BrandMark className="h-7 w-7" />
           <span className="font-display text-base font-bold tracking-tight">
             StampKit
           </span>
@@ -153,7 +152,7 @@ export function Navbar() {
 
           <Link
             href="/builder"
-            className="pressable border-2 border-ink bg-surface px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface shrink-0"
+            className="pressable border border-ink bg-surface px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-ink hover:bg-ink hover:text-surface shrink-0"
           >
             Create card
           </Link>

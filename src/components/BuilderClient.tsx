@@ -462,9 +462,9 @@ export function BuilderClient() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Left: Editor Panel */}
       <div className="lg:col-span-6 xl:col-span-5">
-        <div className="rounded-2xl border border-line bg-surface shadow-sm overflow-hidden">
+        <div className="border-2 border-ink bg-surface overflow-hidden">
           {/* Tabs */}
-          <div className="flex overflow-x-auto border-b border-line bg-surface-muted/60 px-2 pt-2 gap-1">
+          <div className="grid grid-cols-5 border-b-2 border-ink bg-background pt-1.5 px-1.5 gap-0.5">
             {tabs.map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -473,14 +473,14 @@ export function BuilderClient() {
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`pressable inline-flex shrink-0 items-center gap-1.5 rounded-t-xl px-3 py-2.5 text-xs font-bold ${
+                  className={`pressable inline-flex items-center justify-center gap-1 px-1.5 py-2.5 text-[11px] font-bold whitespace-nowrap ${
                     active
-                      ? "bg-surface text-ink border border-b-0 border-line"
-                      : "text-ink-muted hover:text-ink"
+                      ? "bg-surface text-ink border-2 border-b-0 border-ink -mb-[2px]"
+                      : "text-ink/65 hover:text-ink"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  {t.label}
+                  <Icon className="h-3.5 w-3.5 hidden sm:inline shrink-0" />
+                  <span>{t.label}</span>
                 </button>
               );
             })}
@@ -1171,12 +1171,12 @@ export function BuilderClient() {
           </div>
 
           {/* Sticky Footer Action */}
-          <div className="border-t border-line bg-surface-muted/50 p-4 space-y-2">
+          <div className="border-t-2 border-ink bg-background p-4 space-y-2">
             <button
               type="button"
               disabled={saving}
               onClick={handleSave}
-              className="pressable inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-60"
+              className="pressable inline-flex w-full items-center justify-center gap-2 border-2 border-ink bg-brand px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1196,12 +1196,12 @@ export function BuilderClient() {
 
       {/* Right: Sticky Live Preview */}
       <div className="lg:col-span-6 xl:col-span-7">
-        <div className="lg:sticky lg:top-24 rounded-2xl border border-line bg-paper-grid p-6 sm:p-8 shadow-xs">
+        <div className="lg:sticky lg:top-24 border-2 border-ink bg-surface p-6 sm:p-8">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-bold text-ink">
+              <p className="font-poster text-base uppercase tracking-tight text-ink">
                 Live preview
-                <span className="ml-2 rounded-md bg-surface px-2 py-0.5 text-[10.5px] font-semibold text-ink-muted border border-line capitalize">
+                <span className="ml-2 border border-ink/25 bg-background px-2 py-0.5 font-sans text-[10.5px] font-bold text-ink capitalize">
                   {programType === "punch"
                     ? "Punch pass"
                     : programType === "points"
@@ -1300,7 +1300,7 @@ export function BuilderClient() {
           </div>
 
           {/* Preview Balance Slider */}
-          <div className="mx-auto mt-6 max-w-xl rounded-xl border border-line bg-surface p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto mt-6 max-w-xl border-2 border-ink/15 bg-background p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3 flex-1">
               <span className="text-xs font-bold text-ink whitespace-nowrap">
                 {programType === "points"

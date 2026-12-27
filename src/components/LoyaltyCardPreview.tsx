@@ -1,6 +1,6 @@
 "use client";
 
-import { AtSign, Gift, Globe, MapPin, Phone } from "lucide-react";
+import { Gift } from "lucide-react";
 import { type ProgramDesign } from "@/lib/types";
 import {
   getCardFontStack,
@@ -161,7 +161,7 @@ export function LoyaltyCardFace({
                   </span>
                 )}
                 <span
-                  className="text-xs font-bold uppercase tracking-wider truncate"
+                  className="text-xs font-bold truncate"
                   style={{ color: brandHighlight }}
                 >
                   {design.businessName}
@@ -177,30 +177,19 @@ export function LoyaltyCardFace({
 
             <div
               className={`space-y-1 opacity-85 ${compact ? "text-[10px]" : "text-[11px]"}`}
+              style={{ color: design.textColor }}
             >
               {design.address && (
-                <div className="flex items-center gap-1.5 truncate">
-                  <MapPin className="h-3 w-3 shrink-0 opacity-70" />
-                  <span className="truncate">{design.address}</span>
-                </div>
+                <div className="truncate">{design.address}</div>
               )}
               {design.phone && (
-                <div className="flex items-center gap-1.5 truncate">
-                  <Phone className="h-3 w-3 shrink-0 opacity-70" />
-                  <span className="truncate">{design.phone}</span>
-                </div>
+                <div className="truncate tabular-nums">{design.phone}</div>
               )}
               {design.website && (
-                <div className="flex items-center gap-1.5 truncate">
-                  <Globe className="h-3 w-3 shrink-0 opacity-70" />
-                  <span className="truncate">{design.website}</span>
-                </div>
+                <div className="truncate">{design.website}</div>
               )}
               {design.instagram && (
-                <div className="flex items-center gap-1.5 truncate">
-                  <AtSign className="h-3 w-3 shrink-0 opacity-70" />
-                  <span className="truncate">{design.instagram}</span>
-                </div>
+                <div className="truncate">{design.instagram}</div>
               )}
             </div>
 
@@ -227,7 +216,7 @@ export function LoyaltyCardFace({
                 />
               </div>
               <span
-                className="mt-1.5 text-[9px] font-bold uppercase tracking-wider text-center"
+                className="mt-1.5 text-[9.5px] font-semibold text-center"
                 style={{ color: brandHighlight }}
               >
                 Scan for digital card
@@ -296,7 +285,7 @@ export function LoyaltyCardFace({
         </div>
 
         <span
-          className={`shrink-0 rounded-full font-bold uppercase tracking-wider text-white ${compact ? "px-2 py-0.5 text-[8px]" : "px-2.5 py-1 text-[9.5px]"}`}
+          className={`shrink-0 rounded-full font-bold text-white ${compact ? "px-2 py-0.5 text-[8.5px]" : "px-2.5 py-1 text-[10px]"}`}
           style={{ backgroundColor: design.accentColor }}
         >
           {badgeText}

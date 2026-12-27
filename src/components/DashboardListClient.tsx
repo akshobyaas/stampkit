@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Badge } from "@astryxdesign/core/Badge";
 import {
   Gift,
   Loader2,
@@ -89,12 +88,12 @@ export function DashboardListClient() {
     return (
       <div
         role="alert"
-        className="rounded-2xl border-2 border-ink bg-surface p-8 text-center space-y-3"
+        className="border-2 border-ink bg-surface p-8 text-center space-y-3"
       >
-        <p className="text-base font-extrabold text-ink">
+        <p className="font-poster text-lg text-ink">
           Unable to load programs
         </p>
-        <p className="text-sm text-ink-muted">{error}</p>
+        <p className="text-sm text-ink/70">{error}</p>
         <button
           type="button"
           onClick={() => {
@@ -102,7 +101,7 @@ export function DashboardListClient() {
             setError(null);
             loadPrograms();
           }}
-          className="pressable inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-ink"
+          className="pressable inline-flex items-center justify-center border-2 border-ink bg-brand px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
         >
           Try again
         </button>
@@ -112,16 +111,16 @@ export function DashboardListClient() {
 
   if (programs.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-line bg-surface p-12 text-center">
-        <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-ink">
+      <div className="border-2 border-dashed border-ink/35 bg-surface p-12 text-center">
+        <h2 className="font-poster text-2xl text-ink">
           No loyalty programs yet
-        </h1>
-        <p className="mt-1 text-sm text-ink-muted">
+        </h2>
+        <p className="mt-1 text-sm text-ink/70">
           Pick a template to create your first digital and printable card.
         </p>
         <Link
           href="/builder"
-          className="pressable mt-5 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
+          className="pressable mt-5 inline-flex items-center gap-2 border-2 border-ink bg-brand px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
         >
           <Plus className="h-4 w-4" />
           Create a card
@@ -133,19 +132,19 @@ export function DashboardListClient() {
   return (
     <div className="space-y-6">
       {!signedIn && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-ink/20 bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-2 border-ink bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-bold text-ink">
               Viewing public demo shops
             </p>
-            <p className="text-xs text-ink-muted">
+            <p className="text-xs text-ink/70">
               Sign in or create a free merchant account to keep your own
               programs private.
             </p>
           </div>
           <Link
             href="/login"
-            className="pressable inline-flex shrink-0 items-center justify-center rounded-lg border border-ink bg-surface px-4 py-2 text-xs font-bold text-ink hover:bg-ink hover:text-white"
+            className="pressable inline-flex shrink-0 items-center justify-center border-2 border-ink bg-surface px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
           >
             Sign in
           </Link>
@@ -156,17 +155,19 @@ export function DashboardListClient() {
       {programs.map((program) => (
         <article
           key={program.id}
-          className="hover-lift surface-card flex flex-col rounded-2xl p-5"
+          className="flex flex-col border-2 border-ink bg-surface p-5 transition-transform duration-200 hover:-translate-y-0.5"
         >
           <div className="mb-4 flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-extrabold text-ink truncate">
+                <h2 className="font-poster text-xl leading-tight tracking-tight text-ink truncate">
                   {program.businessName}
                 </h2>
-                <Badge label={program.category} variant="neutral" />
+                <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-ink shrink-0">
+                  {program.category}
+                </span>
               </div>
-              <p className="mt-0.5 text-xs text-ink-muted truncate">
+              <p className="mt-1 text-xs text-ink/70 truncate">
                 {program.programType === "points"
                   ? `${program.rewardTitle} at ${program.targetPoints || 100} pts`
                   : program.programType === "punch"
@@ -179,7 +180,7 @@ export function DashboardListClient() {
               disabled={deletingId === program.id}
               onClick={() => handleDelete(program.id, program.businessName)}
               aria-label={`Delete ${program.businessName}`}
-              className="pressable rounded-lg p-2 text-ink-muted hover:bg-ink hover:text-white"
+              className="pressable border border-ink/20 p-2 text-ink/70 hover:border-ink hover:bg-ink hover:text-surface"
             >
               {deletingId === program.id ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -201,26 +202,26 @@ export function DashboardListClient() {
             />
           </Link>
 
-          <dl className="mb-4 grid grid-cols-3 gap-2 rounded-xl border border-line bg-surface-muted/50 p-3 text-center">
+          <dl className="mb-4 grid grid-cols-3 gap-2 border-2 border-ink/15 bg-background/60 p-3 text-center">
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">
+              <dt className="text-[10.5px] font-bold uppercase tracking-wider text-ink/60">
                 Members
               </dt>
-              <dd className="mt-0.5 text-lg font-extrabold text-ink tabular-nums">
+              <dd className="mt-0.5 font-poster text-xl text-ink tabular-nums">
                 {program.stats?.memberCount ?? 0}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">Stamps</dt>
-              <dd className="mt-0.5 text-lg font-extrabold text-ink tabular-nums">
+              <dt className="text-[10.5px] font-bold uppercase tracking-wider text-ink/60">Stamps</dt>
+              <dd className="mt-0.5 font-poster text-xl text-ink tabular-nums">
                 {program.stats?.totalStamps ?? 0}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">
+              <dt className="text-[10.5px] font-bold uppercase tracking-wider text-ink/60">
                 Redeemed
               </dt>
-              <dd className="mt-0.5 inline-flex items-center justify-center gap-1 text-lg font-extrabold text-success tabular-nums">
+              <dd className="mt-0.5 inline-flex items-center justify-center gap-1 font-poster text-xl text-brand tabular-nums">
                 <Gift className="h-3.5 w-3.5" />
                 {program.stats?.totalRedemptions ?? 0}
               </dd>
@@ -230,20 +231,20 @@ export function DashboardListClient() {
           <div className="mt-auto grid grid-cols-3 gap-2">
             <Link
               href={`/dashboard/${program.id}`}
-              className="pressable inline-flex items-center justify-center rounded-lg bg-ink px-3 py-2.5 text-xs font-bold text-white hover:bg-ink/85"
+              className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
             >
               Manage
             </Link>
             <Link
               href={`/dashboard/${program.id}/print`}
-              className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface-muted px-3 py-2.5 text-xs font-bold text-ink hover:bg-line/70"
+              className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-surface px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
             >
               <Printer className="h-3.5 w-3.5" />
               Print
             </Link>
             <Link
               href={`/dashboard/${program.id}/scan`}
-              className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-2.5 text-xs font-bold text-white hover:bg-brand-dark"
+              className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
             >
               <ScanLine className="h-3.5 w-3.5" />
               Scan

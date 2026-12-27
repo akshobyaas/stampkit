@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -70,17 +69,17 @@ export function AuthClient() {
   return (
     <div className="mx-auto w-full max-w-md space-y-6">
       <div className="text-center">
-        <h1 className="text-3xl font-extrabold tracking-[-0.025em] text-ink">
+        <h1 className="font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-[-0.03em] text-ink">
           {mode === "login" ? "Sign in to StampKit" : "Create merchant account"}
         </h1>
-        <p className="mt-2 text-sm text-ink-muted">
+        <p className="mt-2 text-sm text-ink/70">
           {mode === "login"
             ? "Access your saved loyalty cards, member lists, and print batches."
             : "Save private loyalty programs and keep your shop data separate."}
         </p>
       </div>
 
-      <Card padding={6} elevation="low">
+      <div className="border-2 border-ink bg-surface p-6">
         <div className="space-y-5">
           <SegmentedControl
             label="Account mode"
@@ -185,7 +184,7 @@ export function AuthClient() {
             </p>
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

@@ -4,17 +4,17 @@ import { Navbar } from "@/components/Navbar";
 
 export default function BuilderPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-ink">
       <Navbar />
       <main
         id="main-content"
-        className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8"
+        className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-8"
       >
-        <div className="mb-6">
-          <h1 className="text-2xl font-extrabold tracking-[-0.025em] text-ink sm:text-3xl">
+        <div className="mb-6 border-b-2 border-ink/15 pb-5">
+          <h1 className="font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-[-0.03em] text-ink">
             Card studio
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1.5 text-sm text-ink/70">
             Customize once to generate both the mobile QR pass and print-ready
             PDFs and PNGs.
           </p>
@@ -22,7 +22,7 @@ export default function BuilderPage() {
 
         <Suspense
           fallback={
-            <div className="rounded-2xl border border-line bg-surface p-12 text-center text-sm text-ink-muted">
+            <div className="border-2 border-ink bg-surface p-12 text-center text-sm font-semibold text-ink/70">
               Loading studio...
             </div>
           }

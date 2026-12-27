@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-ink">
       <Navbar />
       <main
         id="main-content"

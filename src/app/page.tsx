@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Stamp } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { HeroCardShowcase } from "@/components/HeroCardShowcase";
 import { PosterStarterBox } from "@/components/PosterStarterBox";
 import { CARD_TEMPLATES } from "@/lib/templates";
@@ -31,9 +31,7 @@ export default function HomePage() {
           href="/"
           className="pressable inline-flex items-center gap-2 font-bold text-ink"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-surface">
-            <Stamp className="h-3.5 w-3.5" />
-          </span>
+          <BrandMark className="h-7 w-7" />
           <span className="font-display text-base font-bold tracking-tight">
             StampKit
           </span>
@@ -63,7 +61,7 @@ export default function HomePage() {
           </Link>
           <Link
             href="/builder"
-            className="pressable border-2 border-ink bg-surface px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
+            className="pressable border border-ink bg-surface px-3.5 py-2 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
           >
             Create card
           </Link>
@@ -219,59 +217,72 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Interactive real card sample */}
-        <section className="mx-auto max-w-3xl px-4 pb-20">
-          <div className="mb-6 text-center">
-            <h2 className="font-poster text-2xl sm:text-3xl uppercase tracking-tight text-[#141615]">
+        {/* Interactive real card sample + real counter photo */}
+        <section className="mx-auto max-w-5xl px-4 pb-20">
+          <div className="mb-8 text-center">
+            <h2 className="font-poster text-2xl sm:text-3xl tracking-tight text-ink">
               Test a real card
             </h2>
-            <p className="mt-1.5 text-sm text-[#141615]/70">
-              Tap any slot to stamp it, then flip to see the QR back.
+            <p className="mt-1.5 text-sm text-ink/70">
+              Tap any slot to stamp it, then flip to see the QR back — next to
+              how printed cards sit on a real shop counter.
             </p>
           </div>
-          <div className="flex justify-center">
-            <HeroCardShowcase />
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7 flex justify-center">
+              <HeroCardShowcase />
+            </div>
+            <figure className="lg:col-span-5">
+              <img
+                src="/images/hero-counter.jpg"
+                alt="Printed loyalty stamp cards and a QR counter stand on a sunlit café bar"
+                className="w-full aspect-[4/3] object-cover border border-ink/20"
+              />
+              <figcaption className="mt-2 text-xs text-ink/65">
+                3.5&quot; × 2&quot; matte print sheets paired with a counter QR stand.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
         {/* Upfront calm pricing */}
         <section id="pricing" className="mx-auto max-w-3xl px-4 pb-16">
-          <hr className="mb-12 border-[#141615]/20" />
+          <hr className="mb-12 border-ink/20" />
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 text-center sm:text-left">
-            <div className="border-2 border-[#141615] bg-white p-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#141615]/70">
+            <div className="border border-ink/25 bg-surface p-6">
+              <div className="text-xs font-semibold text-ink/70">
                 Single shop
               </div>
-              <div className="mt-1 font-poster text-4xl text-[#141615]">₹0</div>
-              <p className="mt-2 text-xs leading-relaxed text-[#141615]/75">
+              <div className="mt-1 font-poster text-4xl text-ink">₹0</div>
+              <p className="mt-2 text-xs leading-relaxed text-ink/75">
                 All 12 templates, stamps, points, punch passes, A4 and Letter
                 PDF sheets, unique-QR batches, scanner, and CSV export.
               </p>
               <Link
                 href="/builder"
-                className="pressable mt-5 inline-flex w-full justify-center border-2 border-[#141615] bg-[#14533d] py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#141615]"
+                className="pressable mt-5 inline-flex w-full justify-center bg-brand py-2.5 text-xs font-bold text-surface hover:bg-ink"
               >
                 Start free
               </Link>
             </div>
 
-            <div className="border-2 border-[#141615] bg-white p-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#141615]/70">
+            <div className="border border-ink/25 bg-surface p-6">
+              <div className="text-xs font-semibold text-ink/70">
                 Hosted Pro (planned)
               </div>
-              <div className="mt-1 font-poster text-4xl text-[#141615]">
+              <div className="mt-1 font-poster text-4xl text-ink">
                 ₹499
-                <span className="ml-1 font-sans text-sm font-semibold text-[#141615]/70">
+                <span className="ml-1 font-sans text-sm font-semibold text-ink/70">
                   /mo
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#141615]/75">
+              <p className="mt-2 text-xs leading-relaxed text-ink/75">
                 Custom domain QR codes, managed Postgres backups, and multiple
                 staff accounts across shop locations.
               </p>
               <Link
                 href="/login"
-                className="pressable mt-5 inline-flex w-full justify-center border-2 border-[#141615] bg-white py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#141615] hover:bg-[#141615] hover:text-white"
+                className="pressable mt-5 inline-flex w-full justify-center border border-ink bg-surface py-2.5 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
               >
                 Create account
               </Link>
