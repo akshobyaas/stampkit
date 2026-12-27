@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CloseIcon, LogOutIcon, MenuIcon } from "@uv-foundry/icons-react";
-import { BrandMark } from "@/components/BrandMark";
 
 const NAV_LINKS = [
   { href: "/templates", label: "Templates" },
@@ -194,12 +193,16 @@ export function Navbar() {
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="pressable inline-flex items-center gap-2.5 text-ink shrink-0"
+          className="pressable inline-flex items-center shrink-0"
+          aria-label="StampKit Home"
         >
-          <BrandMark className="h-8 w-8" />
-          <span className="font-poster text-lg leading-none tracking-[-0.03em] text-ink">
-            StampKit
-          </span>
+          <img
+            src="/images/stampkit-wordmark.webp"
+            alt="StampKit"
+            width={112}
+            height={88}
+            className="h-11 sm:h-[56px] w-auto select-none"
+          />
         </Link>
 
         {/* Zone 2: Centered crisp rail */}
