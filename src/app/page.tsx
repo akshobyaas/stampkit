@@ -218,7 +218,7 @@ export default function HomePage() {
         </section>
 
         {/* Interactive real card sample + real counter photo */}
-        <section className="mx-auto max-w-5xl px-4 pb-20">
+        <section className="mx-auto max-w-5xl px-4 pb-16">
           <div className="mb-8 text-center">
             <h2 className="font-poster text-2xl sm:text-3xl tracking-tight text-ink">
               Test a real card
@@ -228,17 +228,19 @@ export default function HomePage() {
               how printed cards sit on a real shop counter.
             </p>
           </div>
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7 flex justify-center">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7 flex">
               <HeroCardShowcase />
             </div>
-            <figure className="lg:col-span-5">
-              <img
-                src="/images/hero-counter.jpg"
-                alt="Printed loyalty stamp cards and a QR counter stand on a sunlit café bar"
-                className="w-full aspect-[4/3] object-cover border border-ink/20"
-              />
-              <figcaption className="mt-2 text-xs text-ink/65">
+            <figure className="lg:col-span-5 flex flex-col border border-ink/20 bg-surface p-3">
+              <div className="relative flex-1 min-h-[260px] overflow-hidden">
+                <img
+                  src="/images/hero-counter.jpg"
+                  alt="Printed loyalty stamp cards and a QR counter stand on a sunlit café bar"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="pt-2.5 text-xs text-ink/70">
                 3.5&quot; × 2&quot; matte print sheets paired with a counter QR stand.
               </figcaption>
             </figure>
@@ -246,9 +248,9 @@ export default function HomePage() {
         </section>
 
         {/* Upfront calm pricing */}
-        <section id="pricing" className="mx-auto max-w-3xl px-4 pb-16">
+        <section id="pricing" className="mx-auto max-w-5xl px-4 pb-12">
           <hr className="mb-12 border-ink/20" />
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 text-center sm:text-left">
+          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 text-center sm:text-left">
             <div className="border border-ink/25 bg-surface p-6">
               <div className="text-xs font-semibold text-ink/70">
                 Single shop
@@ -289,46 +291,46 @@ export default function HomePage() {
             </div>
           </div>
 
-          <p className="mt-12 text-center text-xs font-medium text-[#141615]/70">
-            Built by <strong className="text-[#141615]">Akshobya</strong> ·{" "}
-            <Link href="/templates" className="underline hover:text-[#141615]">
+          <p className="mt-10 text-center text-xs font-medium text-ink/70">
+            Built by <strong className="text-ink">Akshobya</strong> ·{" "}
+            <Link href="/templates" className="underline hover:text-ink">
               Templates
             </Link>{" "}
             ·{" "}
-            <Link href="/dashboard" className="underline hover:text-[#141615]">
+            <Link href="/dashboard" className="underline hover:text-ink">
               Dashboard
             </Link>{" "}
             ·{" "}
-            <Link href="/login" className="underline hover:text-[#141615]">
+            <Link href="/login" className="underline hover:text-ink">
               Sign in
             </Link>
           </p>
         </section>
 
-        {/* Bottom peeking mascot row */}
+        {/* Bottom peeking mascot row anchored flush to bottom edge */}
         <section
           aria-hidden="true"
-          className="mx-auto flex max-w-5xl items-end justify-center gap-2 sm:gap-6 px-4 pt-2 overflow-hidden"
+          className="mx-auto flex max-w-5xl items-end justify-center gap-2 sm:gap-6 px-4 pt-2 overflow-hidden leading-none"
         >
           <img
             src="/images/mascot-card.png"
             alt=""
-            className="w-28 sm:w-44 md:w-48 translate-y-6 object-contain -rotate-3"
+            className="w-28 sm:w-44 md:w-52 translate-y-[26%] object-contain -rotate-3"
           />
           <img
             src="/images/mascot-scanner.png"
             alt=""
-            className="w-24 sm:w-36 md:w-40 translate-y-5 object-contain rotate-2"
+            className="w-24 sm:w-36 md:w-44 translate-y-[22%] object-contain rotate-2"
           />
           <img
             src="/images/mascot-stamp.png"
             alt=""
-            className="w-28 sm:w-44 md:w-48 translate-y-6 object-contain -rotate-1"
+            className="w-28 sm:w-44 md:w-52 translate-y-[26%] object-contain -rotate-1"
           />
           <img
             src="/images/mascot-printer.png"
             alt=""
-            className="hidden sm:block w-40 md:w-48 translate-y-6 object-contain rotate-3"
+            className="hidden sm:block w-40 md:w-52 translate-y-[26%] object-contain rotate-3"
           />
         </section>
       </main>

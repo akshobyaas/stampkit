@@ -32,8 +32,8 @@ export function HeroCardShowcase() {
   };
 
   return (
-    <div className="w-full max-w-xl">
-      <div className="border border-ink/25 bg-surface p-5 sm:p-6">
+    <div className="w-full h-full">
+      <div className="flex h-full flex-col justify-between border border-ink/25 bg-surface p-5 sm:p-6">
         {/* Industry switch */}
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Sample business templates">
