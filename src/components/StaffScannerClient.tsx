@@ -5,18 +5,18 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import jsQR from "jsqr";
 import {
-  ArrowLeft,
-  Camera,
-  CameraOff,
-  CheckCircle2,
-  ExternalLink,
-  Gift,
-  KeyRound,
-  Loader2,
-  Search,
-  Stamp,
-  X,
-} from "lucide-react";
+  ArrowLeftIcon,
+  BadgeCheckIcon,
+  CameraIcon,
+  CheckCircleIcon,
+  CloseIcon,
+  ExternalLinkIcon,
+  GiftIcon,
+  KeyIcon,
+  LoaderIcon,
+  SearchIcon,
+} from "@uv-foundry/icons-react";
+import { CameraOff } from "lucide-react";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { type CustomerCard, type PublicProgram } from "@/lib/types";
 import {
@@ -376,7 +376,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
   if (loading) {
     return (
       <div className="flex min-h-[45vh] items-center justify-center gap-2 text-sm font-semibold text-ink-muted">
-        <Loader2 className="h-5 w-5 animate-spin text-brand" />
+        <LoaderIcon corner="sharp" size={20} className="animate-spin text-brand" />
         Loading staff scanner...
       </div>
     );
@@ -390,7 +390,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
           href="/dashboard"
           className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeftIcon corner="sharp" size={14} />
           Back to Dashboard
         </Link>
       </div>
@@ -401,7 +401,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
     return (
       <div className="mx-auto max-w-sm rounded-3xl border border-line bg-surface p-8 text-center shadow-sm">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-          <KeyRound className="h-6 w-6" />
+          <KeyIcon corner="sharp" size={24} />
         </div>
         <h1 className="text-xl font-extrabold text-ink">Staff PIN Required</h1>
         <p className="mt-1 text-xs text-ink-muted">
@@ -457,7 +457,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
             href={`/dashboard/${program.id}`}
             className="mb-1 inline-flex items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeftIcon corner="sharp" size={14} />
             Back to {program.businessName}
           </Link>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
@@ -468,7 +468,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
           href={`/join/${program.slug}`}
           className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-bold text-ink hover:bg-surface-muted"
         >
-          <ExternalLink className="h-3.5 w-3.5" />
+          <ExternalLinkIcon corner="sharp" size={14} />
           Customer Join Page
         </Link>
       </div>
@@ -484,7 +484,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
               : "border-brand bg-surface text-brand"
           }`}
         >
-          <CheckCircle2 className="h-5 w-5 shrink-0" />
+          <CheckCircleIcon corner="sharp" size={20} className="shrink-0" />
           <span>{feedback.text}</span>
         </div>
       )}
@@ -521,7 +521,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
               className="rounded-xl border border-line p-2 text-ink-muted hover:bg-surface-muted hover:text-ink"
               title="Close card and scan next"
             >
-              <X className="h-4 w-4" />
+              <CloseIcon corner="sharp" size={16} />
             </button>
           </div>
 
@@ -536,7 +536,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
           {readyToRedeem ? (
             <div className="rounded-2xl border-2 border-brand bg-surface p-4 text-center space-y-3">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
-                <Gift className="h-3.5 w-3.5" />
+                <GiftIcon corner="sharp" size={14} />
                 Reward Unlocked!
               </div>
               <p className="text-sm font-bold text-ink">
@@ -549,9 +549,9 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-sm font-extrabold text-white hover:bg-ink disabled:opacity-60"
               >
                 {actionBusy ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <LoaderIcon corner="sharp" size={16} className="animate-spin" />
                 ) : (
-                  <Gift className="h-4 w-4" />
+                  <GiftIcon corner="sharp" size={16} />
                 )}
                 Redeem Reward &amp; Reset Card
               </button>
@@ -596,9 +596,9 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                 className="pressable inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-base font-extrabold text-white hover:bg-brand-dark disabled:opacity-60"
               >
                 {actionBusy ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
+                  <LoaderIcon corner="sharp" size={20} className="animate-spin" />
                 ) : (
-                  <Stamp className="h-5 w-5" />
+                  <BadgeCheckIcon corner="sharp" size={20} />
                 )}
                 {isPoints
                   ? `Add +${stampAmount} pts`
@@ -659,7 +659,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
             ) : (
               <div className="rounded-2xl border border-dashed border-line bg-paper-grid p-8 text-center">
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-                  <Camera className="h-6 w-6" />
+                  <CameraIcon corner="sharp" size={24} />
                 </div>
                 <h2 className="text-base font-extrabold text-ink">
                   Scan customer&apos;s QR code
@@ -673,7 +673,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   onClick={startCamera}
                   className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-brand-dark"
                 >
-                  <Camera className="h-4 w-4" />
+                  <CameraIcon corner="sharp" size={16} />
                   Start Camera Scanner
                 </button>
                 {cameraError && (
@@ -693,7 +693,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
               className="flex gap-2 pt-2"
             >
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+                <SearchIcon corner="sharp" size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
                 <input
                   type="text"
                   value={manualCode}

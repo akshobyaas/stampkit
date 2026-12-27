@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Share, Smartphone, X } from "lucide-react";
+import { CloseIcon, ShareIcon, SmartphoneIcon } from "@uv-foundry/icons-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -66,9 +66,9 @@ export function InstallPassPrompt({ businessName }: { businessName: string }) {
       <div className="flex items-start gap-3 min-w-0">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
           {isIosHint ? (
-            <Share className="h-4 w-4" />
+            <ShareIcon corner="sharp" size={16} />
           ) : (
-            <Smartphone className="h-4 w-4" />
+            <SmartphoneIcon corner="sharp" size={16} />
           )}
         </span>
         <div className="min-w-0">
@@ -103,7 +103,7 @@ export function InstallPassPrompt({ businessName }: { businessName: string }) {
         aria-label="Dismiss save prompt"
         className="pressable rounded-lg p-1 text-ink-muted hover:bg-surface-muted hover:text-ink"
       >
-        <X className="h-3.5 w-3.5" />
+        <CloseIcon corner="sharp" size={14} />
       </button>
     </div>
   );

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, Menu, X } from "lucide-react";
+import { CloseIcon, LogOutIcon, MenuIcon } from "@uv-foundry/icons-react";
 import { BrandMark } from "@/components/BrandMark";
 
 const NAV_LINKS = [
@@ -129,7 +129,7 @@ function MobileLinks({
             className="pressable inline-flex w-full items-center justify-center gap-2 border border-ink/25 bg-background py-2.5 text-sm font-bold text-ink"
           >
             <span>Sign out ({user.name.split(" ")[0]})</span>
-            <LogOut className="h-3.5 w-3.5" />
+            <LogOutIcon corner="sharp" size={14} />
           </button>
         ) : (
           <Link
@@ -230,7 +230,7 @@ export function Navbar() {
               <span className="max-w-[84px] truncate">
                 {user.name.split(" ")[0]}
               </span>
-              <LogOut className="h-3.5 w-3.5 text-ink/60" />
+              <LogOutIcon corner="sharp" size={14} className="text-ink/60" />
             </button>
           ) : (
             <Link
@@ -256,7 +256,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((o) => !o)}
             className="pressable inline-flex md:hidden h-9 w-9 items-center justify-center border border-ink/25 bg-surface text-ink"
           >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {menuOpen ? <CloseIcon corner="sharp" size={16} /> : <MenuIcon corner="sharp" size={16} />}
           </button>
         </nav>
       </div>

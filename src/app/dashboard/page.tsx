@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@uv-foundry/icons-react";
 import { DashboardListClient } from "@/components/DashboardListClient";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -32,7 +32,7 @@ export default function DashboardPage() {
             href="/builder"
             className="pressable inline-flex items-center gap-2 border-2 border-ink bg-brand px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
           >
-            <Plus className="h-4 w-4" />
+            <PlusIcon corner="sharp" size={16} />
             New card
           </Link>
         </div>

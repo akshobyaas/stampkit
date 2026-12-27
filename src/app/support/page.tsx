@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeftIcon } from "@uv-foundry/icons-react";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { SupportUpiCard } from "@/components/SupportUpiCard";
 
 export const metadata: Metadata = {
   title: "Support StampKit — Pay What You Feel",
   description:
-    "StampKit is free for independent shops right now. Support development with whatever feels right whenever you like.",
+    "StampKit is free for independent shops right now. Support development via UPI with whatever feels right whenever you like.",
 };
 
 export default function SupportPage() {
@@ -38,36 +40,21 @@ export default function SupportPage() {
             </p>
           </div>
 
-          <div className="border border-ink/20 bg-background p-5 space-y-3">
-            <h2 className="text-sm font-bold text-ink">
-              Want to chip in?
-            </h2>
-            <p className="text-xs leading-relaxed text-ink/75">
-              If StampKit helps bring regulars back to your counter, you can
-              support hosting and future updates with any amount you feel is
-              fair — once or whenever you like. Email for the UPI / payment link
-              and a quick thank-you note.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a
-                href="mailto:mailsfromstampkit@gmail.com?subject=Support%20StampKit"
-                className="pressable inline-flex items-center justify-center bg-brand px-5 py-2.5 text-xs font-bold text-surface hover:bg-ink"
-              >
-                Email for UPI / support link
-              </a>
-              <Link
-                href="/builder"
-                className="pressable inline-flex items-center justify-center border border-ink bg-surface px-5 py-2.5 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
-              >
-                Back to card studio
-              </Link>
-            </div>
-          </div>
+          <SupportUpiCard />
 
-          <p className="text-xs text-ink/65">
-            Thank you for using StampKit — built by{" "}
-            <strong className="text-ink">Akshobya</strong>.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p className="text-xs text-ink/65">
+              Thank you for using StampKit — built by{" "}
+              <strong className="text-ink">Akshobya</strong>.
+            </p>
+            <Link
+              href="/builder"
+              className="pressable inline-flex items-center justify-center gap-1.5 border border-ink bg-surface px-4 py-2 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
+            >
+              <ArrowLeftIcon corner="sharp" size={14} />
+              Back to card studio
+            </Link>
+          </div>
         </div>
       </main>
       <Footer />

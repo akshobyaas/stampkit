@@ -10,21 +10,21 @@ import {
 } from "@astryxdesign/core/SegmentedControl";
 import QRCode from "qrcode";
 import {
-  ArrowLeft,
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  FileSpreadsheet,
-  Gift,
-  Loader2,
-  Pencil,
-  Printer,
-  RotateCcw,
-  ScanLine,
-  Search,
-  Stamp,
-} from "lucide-react";
+  ArrowLeftIcon,
+  BadgeCheckIcon,
+  CheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  EditIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  GiftIcon,
+  LoaderIcon,
+  PrinterIcon,
+  RotateCcwIcon,
+  ScanIcon,
+  SearchIcon,
+} from "@uv-foundry/icons-react";
 import { LoyaltyCardFlip } from "@/components/LoyaltyCardPreview";
 import { ProgramAnalytics } from "@/components/ProgramAnalytics";
 import { QrCodeImage } from "@/components/QrCodeImage";
@@ -294,7 +294,7 @@ export function ProgramDashboardClient({
           href="/dashboard"
           className="pressable mt-4 inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-white"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeftIcon corner="sharp" size={14} />
           Back to dashboard
         </Link>
       </div>
@@ -310,7 +310,7 @@ export function ProgramDashboardClient({
             href="/dashboard"
             className="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink rounded"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeftIcon corner="sharp" size={14} />
             All programs
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -360,21 +360,21 @@ export function ProgramDashboardClient({
             href={`/builder?edit=${program.id}`}
             className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-bold text-ink hover:bg-surface-muted"
           >
-            <Pencil className="h-3.5 w-3.5" />
+            <EditIcon corner="sharp" size={14} />
             Edit design
           </Link>
           <Link
             href={`/dashboard/${program.id}/print`}
             className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-bold text-ink hover:bg-surface-muted"
           >
-            <Printer className="h-3.5 w-3.5" />
+            <PrinterIcon corner="sharp" size={14} />
             Print studio
           </Link>
           <Link
             href={`/dashboard/${program.id}/scan`}
             className="pressable inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-dark"
           >
-            <ScanLine className="h-3.5 w-3.5" />
+            <ScanIcon corner="sharp" size={14} />
             Open scanner
           </Link>
         </div>
@@ -442,7 +442,7 @@ export function ProgramDashboardClient({
               onClick={() => setSide((s) => (s === "front" ? "back" : "front"))}
               className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-muted"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcwIcon corner="sharp" size={14} />
               {side === "front" ? "View QR back" : "View front"}
             </button>
           </div>
@@ -490,9 +490,9 @@ export function ProgramDashboardClient({
                 className="pressable inline-flex items-center gap-1 rounded-md bg-surface px-2 py-1 text-[11px] font-bold text-ink border border-line hover:bg-ink hover:text-white"
               >
                 {copied ? (
-                  <Check className="h-3 w-3 text-success" />
+                  <CheckIcon corner="sharp" size={12} className="text-brand" />
                 ) : (
-                  <Copy className="h-3 w-3" />
+                  <CopyIcon corner="sharp" size={12} />
                 )}
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -503,14 +503,14 @@ export function ProgramDashboardClient({
                 onClick={downloadJoinQrPng}
                 className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-bold text-ink hover:bg-surface-muted"
               >
-                <Download className="h-3.5 w-3.5" />
+                <DownloadIcon corner="sharp" size={14} />
                 Download PNG
               </button>
               <Link
                 href={`/join/${program.slug}`}
                 className="pressable inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-bold text-white hover:bg-brand"
               >
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLinkIcon corner="sharp" size={14} />
                 Join page
               </Link>
             </div>
@@ -547,7 +547,7 @@ export function ProgramDashboardClient({
 
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <div className="relative flex-1 sm:w-56">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+                <SearchIcon corner="sharp" size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
                 <label htmlFor="member-search" className="sr-only">
                   Search members
                 </label>
@@ -572,7 +572,7 @@ export function ProgramDashboardClient({
                   }}
                   className="pressable inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-muted shrink-0"
                 >
-                  <FileSpreadsheet className="h-3.5 w-3.5" />
+                  <FileTextIcon corner="sharp" size={14} />
                   Export CSV
                 </button>
               )}
@@ -727,9 +727,9 @@ export function ProgramDashboardClient({
                                 className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-ink disabled:opacity-60"
                               >
                                 {busy ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
+                                  <LoaderIcon corner="sharp" size={12} className="animate-spin" />
                                 ) : (
-                                  <Gift className="h-3 w-3" />
+                                  <GiftIcon corner="sharp" size={12} />
                                 )}
                                 {program.programType === "punch" ? "Renew" : "Redeem"}
                               </button>
@@ -741,9 +741,9 @@ export function ProgramDashboardClient({
                                 className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand-dark disabled:opacity-60"
                               >
                                 {busy ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
+                                  <LoaderIcon corner="sharp" size={12} className="animate-spin" />
                                 ) : (
-                                  <Stamp className="h-3 w-3" />
+                                  <BadgeCheckIcon corner="sharp" size={12} />
                                 )}
                                 {program.programType === "points"
                                   ? `+${stepAmt}`

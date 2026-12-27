@@ -8,18 +8,17 @@ import {
   SegmentedControlItem,
 } from "@astryxdesign/core/SegmentedControl";
 import {
-  ArrowLeft,
-  Download,
-  FileImage,
-  FileSpreadsheet,
-  FileText,
-  Grid2X2,
-  Loader2,
-  Printer,
-  QrCode,
-  Scissors,
-  Trash2,
-} from "lucide-react";
+  ArrowLeftIcon,
+  DownloadIcon,
+  FileTextIcon,
+  GridIcon,
+  ImageIcon,
+  LoaderIcon,
+  PrinterIcon,
+  QrCodeIcon,
+  ScissorsIcon,
+  TrashIcon,
+} from "@uv-foundry/icons-react";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { QrCodeImage } from "@/components/QrCodeImage";
 import { PrintStudioSkeleton } from "@/components/Skeletons";
@@ -122,7 +121,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
           href="/dashboard"
           className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeftIcon corner="sharp" size={14} />
           Back to Dashboard
         </Link>
       </div>
@@ -263,7 +262,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             href={`/dashboard/${program.id}`}
             className="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeftIcon corner="sharp" size={14} />
             Back to {program.businessName}
           </Link>
           <h1 className="text-3xl font-extrabold tracking-tight text-ink">
@@ -304,7 +303,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-2 rounded-md bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand">
-              <Grid2X2 className="h-3.5 w-3.5" />
+              <GridIcon corner="sharp" size={14} />
               Print-and-cut sheet
             </div>
             <h2 className="text-2xl font-extrabold text-ink">
@@ -428,7 +427,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
 
               <label className="flex items-center justify-between rounded-xl border border-line bg-surface-muted/50 px-3.5 py-2.5 text-xs font-semibold text-ink cursor-pointer">
                 <span className="inline-flex items-center gap-1.5">
-                  <Scissors className="h-3.5 w-3.5 text-ink-muted" />
+                  <ScissorsIcon corner="sharp" size={14} className="text-ink-muted" />
                   Show hairline crop / cut marks
                 </span>
                 <input
@@ -448,9 +447,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                 className="pressable inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-60"
               >
                 {busyKey === "batch-create" ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <LoaderIcon corner="sharp" size={16} className="animate-spin" />
                 ) : (
-                  <QrCode className="h-4 w-4" />
+                  <QrCodeIcon corner="sharp" size={16} />
                 )}
                 Generate {totalBatchCards} Unique Cards (PDF)
               </button>
@@ -473,9 +472,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                 className="pressable inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-60"
               >
                 {busyKey === "sheet" ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <LoaderIcon corner="sharp" size={16} className="animate-spin" />
                 ) : (
-                  <Download className="h-4 w-4" />
+                  <DownloadIcon corner="sharp" size={16} />
                 )}
                 Download {paperSize.toUpperCase()} Sheet PDF ({cardsPerSheet}-up)
               </button>
@@ -599,9 +598,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                       className="pressable inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand disabled:opacity-60"
                     >
                       {busyKey === `${b.id}-pdf` ? (
-                        <Loader2 className="h-3 w-3 animate-spin" />
+                        <LoaderIcon corner="sharp" size={12} className="animate-spin" />
                       ) : (
-                        <Download className="h-3 w-3" />
+                        <DownloadIcon corner="sharp" size={12} />
                       )}
                       PDF
                     </button>
@@ -611,7 +610,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                       onClick={() => handleRedownloadBatch(b, "csv")}
                       className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-[11px] font-bold text-ink hover:bg-surface-muted disabled:opacity-60"
                     >
-                      <FileSpreadsheet className="h-3 w-3" />
+                      <FileTextIcon corner="sharp" size={12} />
                       CSV
                     </button>
                     {b.unclaimedCount > 0 && (
@@ -622,7 +621,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                         aria-label={`Remove unclaimed cards from ${b.label}`}
                         className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink-muted hover:border-ink hover:bg-ink hover:text-white"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <TrashIcon corner="sharp" size={12} />
                         Clean
                       </button>
                     )}
@@ -639,7 +638,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-2 rounded-md bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
-              <QrCode className="h-3.5 w-3.5" />
+              <QrCodeIcon corner="sharp" size={14} />
               Counter sign-up display
             </div>
             <h2 className="text-2xl font-extrabold text-ink">
@@ -700,9 +699,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
               className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-brand disabled:opacity-60 transition-colors"
             >
               {busyKey === "poster" ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <LoaderIcon corner="sharp" size={16} className="animate-spin" />
               ) : (
-                <Printer className="h-4 w-4" />
+                <PrinterIcon corner="sharp" size={16} />
               )}
               Download {posterFormat === "tent" ? "Table Tent" : `${posterFormat.toUpperCase()} Poster`} PDF
             </button>
@@ -772,7 +771,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
       <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8 shadow-xs">
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 rounded-md bg-surface-muted px-2.5 py-1 text-xs font-semibold text-ink">
-            <FileImage className="h-3.5 w-3.5" />
+            <ImageIcon corner="sharp" size={14} />
             Print-shop single card
           </div>
           <h2 className="mt-2 text-2xl font-extrabold text-ink">
@@ -821,9 +820,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface-muted px-4 py-3 text-xs font-bold text-ink hover:bg-line/70 disabled:opacity-60 transition-colors"
           >
             {busyKey === "png-front" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <LoaderIcon corner="sharp" size={16} className="animate-spin" />
             ) : (
-              <FileImage className="h-4 w-4" />
+              <ImageIcon corner="sharp" size={16} />
             )}
             Front PNG (300 DPI)
           </button>
@@ -841,9 +840,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface-muted px-4 py-3 text-xs font-bold text-ink hover:bg-line/70 disabled:opacity-60 transition-colors"
           >
             {busyKey === "png-back" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <LoaderIcon corner="sharp" size={16} className="animate-spin" />
             ) : (
-              <FileImage className="h-4 w-4" />
+              <ImageIcon corner="sharp" size={16} />
             )}
             Back PNG (300 DPI)
           </button>
@@ -861,9 +860,9 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-xs font-bold text-white hover:bg-brand disabled:opacity-60 transition-colors"
           >
             {busyKey === "single-pdf" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <LoaderIcon corner="sharp" size={16} className="animate-spin" />
             ) : (
-              <FileText className="h-4 w-4" />
+              <FileTextIcon corner="sharp" size={16} />
             )}
             Front + Back PDF
           </button>

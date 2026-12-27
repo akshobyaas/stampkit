@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRightIcon, LoaderIcon } from "@uv-foundry/icons-react";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { type PublicProgram } from "@/lib/types";
 
@@ -80,7 +80,7 @@ export function JoinClient({ slug }: { slug: string }) {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center gap-2 text-sm font-semibold text-ink-muted">
-        <Loader2 className="h-5 w-5 animate-spin text-brand" />
+        <LoaderIcon corner="sharp" size={20} className="animate-spin text-brand" />
         Loading loyalty card...
       </div>
     );
@@ -127,7 +127,7 @@ export function JoinClient({ slug }: { slug: string }) {
             className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-dark"
           >
             Open My Card
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRightIcon corner="sharp" size={14} />
           </Link>
         </div>
       )}
@@ -196,9 +196,9 @@ export function JoinClient({ slug }: { slug: string }) {
           style={{ backgroundColor: program.accentColor }}
         >
           {submitting ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <LoaderIcon corner="sharp" size={16} className="animate-spin" />
           ) : (
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRightIcon corner="sharp" size={16} />
           )}
           Create My Loyalty Card
         </button>

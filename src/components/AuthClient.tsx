@@ -8,7 +8,7 @@ import {
   SegmentedControlItem,
 } from "@astryxdesign/core/SegmentedControl";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { LogIn, UserPlus } from "lucide-react";
+import { LogInIcon, UserPlusIcon } from "@uv-foundry/icons-react";
 
 export function AuthClient() {
   const router = useRouter();
@@ -214,9 +214,9 @@ export function AuthClient() {
               isDisabled={demoBusy}
               icon={
                 mode === "login" ? (
-                  <LogIn className="h-4 w-4" />
+                  <LogInIcon corner="sharp" size={16} />
                 ) : (
-                  <UserPlus className="h-4 w-4" />
+                  <UserPlusIcon corner="sharp" size={16} />
                 )
               }
             />

@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  AtSign,
-  Gift,
-  Globe,
-  Loader2,
-  MapPin,
-  Phone,
-  RefreshCw,
-  Stamp,
-} from "lucide-react";
+  AtSignIcon,
+  GiftIcon,
+  GlobeIcon,
+  LoaderIcon,
+  MapPinIcon,
+  PhoneIcon,
+  RefreshIcon,
+} from "@uv-foundry/icons-react";
+import { BrandMark } from "@/components/BrandMark";
 import { InstallPassPrompt } from "@/components/InstallPassPrompt";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { QrCodeImage } from "@/components/QrCodeImage";
@@ -192,8 +192,10 @@ export function CustomerCardClient({ token }: { token: string }) {
           className="pressable inline-flex items-center gap-1 rounded-xl border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-muted"
           title="Refresh stamps"
         >
-          <RefreshCw
-            className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+          <RefreshIcon
+            corner="sharp"
+            size={14}
+            className={refreshing ? "animate-spin" : ""}
           />
           Sync
         </button>
@@ -266,7 +268,7 @@ export function CustomerCardClient({ token }: { token: string }) {
             className="pressable inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-extrabold text-white disabled:opacity-60"
             style={{ backgroundColor: program.accentColor }}
           >
-            {claiming && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            {claiming && <LoaderIcon corner="sharp" size={14} className="animate-spin" />}
             Claim my card
           </button>
         </form>
@@ -320,7 +322,7 @@ export function CustomerCardClient({ token }: { token: string }) {
         <p className="mt-3 text-xs font-semibold text-ink-muted">
           {rewardReady ? (
             <span className="inline-flex items-center gap-1 text-brand">
-              <Gift className="h-3.5 w-3.5" />
+              <GiftIcon corner="sharp" size={14} />
               {program.programType === "punch"
                 ? "Pass complete — show staff to renew."
                 : "Ready to redeem now!"}
@@ -390,25 +392,25 @@ export function CustomerCardClient({ token }: { token: string }) {
         <div className="font-bold text-ink">{program.businessName}</div>
         {program.address && (
           <div className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <MapPinIcon corner="sharp" size={14} className="shrink-0" />
             <span>{program.address}</span>
           </div>
         )}
         {program.phone && (
           <div className="flex items-center gap-2">
-            <Phone className="h-3.5 w-3.5 shrink-0" />
+            <PhoneIcon corner="sharp" size={14} className="shrink-0" />
             <span>{program.phone}</span>
           </div>
         )}
         {program.website && (
           <div className="flex items-center gap-2">
-            <Globe className="h-3.5 w-3.5 shrink-0" />
+            <GlobeIcon corner="sharp" size={14} className="shrink-0" />
             <span>{program.website}</span>
           </div>
         )}
         {program.instagram && (
           <div className="flex items-center gap-2">
-            <AtSign className="h-3.5 w-3.5 shrink-0" />
+            <AtSignIcon corner="sharp" size={14} className="shrink-0" />
             <span>{program.instagram}</span>
           </div>
         )}
@@ -424,7 +426,7 @@ export function CustomerCardClient({ token }: { token: string }) {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink"
         >
-          <Stamp className="h-3.5 w-3.5 text-brand" />
+          <BrandMark className="h-4 w-4" />
           Powered by StampKit
         </Link>
       </div>

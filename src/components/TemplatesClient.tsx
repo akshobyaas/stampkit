@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { RotateCcw, Search } from "lucide-react";
+import { RotateCcwIcon, SearchIcon } from "@uv-foundry/icons-react";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { BUSINESS_CATEGORIES, CARD_TEMPLATES } from "@/lib/templates";
 import { type BusinessCategory } from "@/lib/types";
@@ -36,7 +36,7 @@ export function TemplatesClient() {
           </p>
 
           <div className="relative w-full sm:w-80 shrink-0">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/55" />
+            <SearchIcon corner="sharp" size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/55" />
             <label htmlFor="template-search" className="sr-only">
               Search templates
             </label>
@@ -162,7 +162,7 @@ export function TemplatesClient() {
                       }
                       className="pressable inline-flex items-center gap-1 border-2 border-ink bg-surface px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
+                      <RotateCcwIcon corner="sharp" size={14} />
                       {isBack ? "Front" : "Back"}
                     </button>
                   </div>

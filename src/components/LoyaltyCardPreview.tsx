@@ -1,6 +1,6 @@
 "use client";
 
-import { Gift } from "lucide-react";
+import { GiftIcon } from "@uv-foundry/icons-react";
 import { type ProgramDesign } from "@/lib/types";
 import {
   getCardFontStack,
@@ -373,8 +373,9 @@ export function LoyaltyCardFace({
                 strokeWidth={2.4}
               />
             ) : isLast ? (
-              <Gift
-                className={compact ? "h-3 w-3" : "h-4 w-4"}
+              <GiftIcon
+                corner="sharp"
+                size={compact ? 12 : 16}
                 style={{ color: design.accentColor }}
               />
             ) : (

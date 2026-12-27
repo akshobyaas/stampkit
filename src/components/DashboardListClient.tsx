@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Gift,
-  Loader2,
-  Plus,
-  Printer,
-  ScanLine,
-  Trash2,
-} from "lucide-react";
+  GiftIcon,
+  LoaderIcon,
+  PlusIcon,
+  PrinterIcon,
+  ScanIcon,
+  TrashIcon,
+} from "@uv-foundry/icons-react";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { DashboardListSkeleton } from "@/components/Skeletons";
 import { type PublicProgram } from "@/lib/types";
@@ -122,7 +122,7 @@ export function DashboardListClient() {
           href="/builder"
           className="pressable mt-5 inline-flex items-center gap-2 border-2 border-ink bg-brand px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
         >
-          <Plus className="h-4 w-4" />
+          <PlusIcon corner="sharp" size={16} />
           Create a card
         </Link>
       </div>
@@ -183,9 +183,9 @@ export function DashboardListClient() {
               className="pressable border border-ink/20 p-2 text-ink/70 hover:border-ink hover:bg-ink hover:text-surface"
             >
               {deletingId === program.id ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <LoaderIcon corner="sharp" size={16} className="animate-spin" />
               ) : (
-                <Trash2 className="h-4 w-4" />
+                <TrashIcon corner="sharp" size={16} />
               )}
             </button>
           </div>
@@ -222,7 +222,7 @@ export function DashboardListClient() {
                 Redeemed
               </dt>
               <dd className="mt-0.5 inline-flex items-center justify-center gap-1 font-poster text-xl text-brand tabular-nums">
-                <Gift className="h-3.5 w-3.5" />
+                <GiftIcon corner="sharp" size={14} />
                 {program.stats?.totalRedemptions ?? 0}
               </dd>
             </div>
@@ -239,14 +239,14 @@ export function DashboardListClient() {
               href={`/dashboard/${program.id}/print`}
               className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-surface px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
             >
-              <Printer className="h-3.5 w-3.5" />
+              <PrinterIcon corner="sharp" size={14} />
               Print
             </Link>
             <Link
               href={`/dashboard/${program.id}/scan`}
               className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
             >
-              <ScanLine className="h-3.5 w-3.5" />
+              <ScanIcon corner="sharp" size={14} />
               Scan
             </Link>
           </div>

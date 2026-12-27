@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Stamp } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { JoinClient } from "@/components/JoinClient";
 
 async function JoinContent({
@@ -35,7 +35,7 @@ export default function JoinPage({
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink"
         >
-          <Stamp className="h-3.5 w-3.5 text-brand" />
+          <BrandMark className="h-4 w-4" />
           Powered by StampKit
         </Link>
       </div>
