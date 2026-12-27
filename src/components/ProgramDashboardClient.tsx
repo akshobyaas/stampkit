@@ -26,6 +26,7 @@ import {
   SearchIcon,
 } from "@uv-foundry/icons-react";
 import { LoyaltyCardFlip } from "@/components/LoyaltyCardPreview";
+import { NfcShareBox } from "@/components/NfcShareBox";
 import { ProgramAnalytics } from "@/components/ProgramAnalytics";
 import { QrCodeImage } from "@/components/QrCodeImage";
 import { ProgramHubSkeleton } from "@/components/Skeletons";
@@ -514,6 +515,11 @@ export function ProgramDashboardClient({
                 Join page
               </Link>
             </div>
+            <NfcShareBox
+              joinUrl={joinUrl}
+              businessName={program.businessName}
+              rewardTitle={program.rewardTitle}
+            />
           </div>
         </div>
       </div>

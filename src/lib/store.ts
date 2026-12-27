@@ -411,6 +411,37 @@ export function findCard(
   );
 }
 
+/** Finds a customer's card in a program by normalized phone digits (exact or last-10 match). */
+export function findCardByPhone(
+  db: DatabaseSchema,
+  programIdOrSlug: string,
+  phone: string
+): CustomerCard | undefined {
+  const program = findProgram(db, programIdOrSlug);
+  if (!program) return undefined;
+  const queryDigits = phone.replace(/\D/g, "");
+  if (queryDigits.length < 6) return undefined;
+  const queryTail = queryDigits.slice(-10);
+
+  const matches = db.cards.filter((c) => {
+    if (c.programId !== program.id) return false;
+    const cardDigits = (c.customerPhone || "").replace(/\D/g, "");
+    if (!cardDigits) return false;
+    return (
+      cardDigits === queryDigits ||
+      (cardDigits.length >= 10 && cardDigits.slice(-10) === queryTail) ||
+      (queryDigits.length >= 6 && cardDigits.endsWith(queryDigits))
+    );
+  });
+
+  if (matches.length === 0) return undefined;
+  return matches.sort(
+    (a, b) =>
+      b.lifetimeStamps - a.lifetimeStamps ||
+      b.updatedAt.localeCompare(a.updatedAt)
+  )[0];
+}
+
 export async function ensureDemoMerchant(): Promise<MerchantUser> {
   return withDbLock(async () => {
     const db = await readDb();

@@ -294,6 +294,10 @@ export function BuilderClient() {
           instagram: p.instagram,
           terms: p.terms,
           includeQrOnBack: p.includeQrOnBack,
+          googleReviewUrl: p.googleReviewUrl || "",
+          doubleStampDay: p.doubleStampDay || "",
+          referralBonus: Boolean(p.referralBonus),
+          expiryDate: p.expiryDate || "",
         };
         setDesign(loaded);
         setHasExistingPin(Boolean(p.hasStaffPin));
@@ -1274,6 +1278,75 @@ export function BuilderClient() {
                     maxLength={300}
                     className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15"
                   />
+                </div>
+
+                {/* Growth & Review Perks */}
+                <div className="rounded-xl border border-line bg-surface-muted/40 p-3.5 space-y-3">
+                  <div>
+                    <h3 className="text-xs font-bold text-ink">
+                      Growth &amp; retention perks (optional)
+                    </h3>
+                    <p className="text-[11px] text-ink-muted">
+                      Shown on the customer’s digital pass and join page.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold text-ink">
+                      Google Review link
+                    </label>
+                    <input
+                      type="url"
+                      value={design.googleReviewUrl || ""}
+                      onChange={(e) => update("googleReviewUrl", e.target.value)}
+                      placeholder="https://g.page/r/..."
+                      maxLength={240}
+                      className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="mb-1 block text-[11px] font-bold text-ink">
+                        2× stamp day
+                      </label>
+                      <select
+                        value={design.doubleStampDay || ""}
+                        onChange={(e) => update("doubleStampDay", e.target.value)}
+                        className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                      >
+                        <option value="">None</option>
+                        <option value="Mon">Monday</option>
+                        <option value="Tue">Tuesday</option>
+                        <option value="Wed">Wednesday</option>
+                        <option value="Thu">Thursday</option>
+                        <option value="Fri">Friday</option>
+                        <option value="Sat">Saturday</option>
+                        <option value="Sun">Sunday</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-bold text-ink">
+                        Expiry / festival end
+                      </label>
+                      <input
+                        type="date"
+                        value={design.expiryDate || ""}
+                        onChange={(e) => update("expiryDate", e.target.value)}
+                        className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <label className="flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(design.referralBonus)}
+                      onChange={(e) => update("referralBonus", e.target.checked)}
+                      className="h-4 w-4 accent-brand"
+                    />
+                    Enable “Refer a friend (+1 stamp)” WhatsApp button
+                  </label>
                 </div>
               </div>
             )}

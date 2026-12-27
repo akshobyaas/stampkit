@@ -88,6 +88,10 @@ export interface ProgramDesign {
   instagram: string;
   terms: string;
   includeQrOnBack: boolean;
+  googleReviewUrl?: string;
+  doubleStampDay?: string;
+  referralBonus?: boolean;
+  expiryDate?: string;
 }
 
 export interface CardTemplate {

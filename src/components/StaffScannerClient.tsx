@@ -31,6 +31,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
 
   const [program, setProgram] = useState<PublicProgram | null>(null);
   const [members, setMembers] = useState<CustomerCard[]>([]);
+  const [memberFilter, setMemberFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -448,6 +449,19 @@ export function StaffScannerClient({ programId }: { programId: string }) {
       ? [1, 2]
       : [1, 2, 3];
   const readyToRedeem = activeCard && activeCard.stamps >= programGoal;
+  const memberQuery = memberFilter.trim().toLowerCase();
+  const memberQueryDigits = memberQuery.replace(/\D/g, "");
+  const visibleMembers = memberQuery
+    ? members.filter((m) => {
+        const phoneDigits = (m.customerPhone || "").replace(/\D/g, "");
+        return (
+          m.customerName.toLowerCase().includes(memberQuery) ||
+          m.shortCode.toLowerCase().includes(memberQuery) ||
+          (memberQueryDigits.length >= 2 &&
+            phoneDigits.includes(memberQueryDigits))
+        );
+      })
+    : members;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -688,7 +702,18 @@ export function StaffScannerClient({ programId }: { programId: string }) {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                lookupCard(manualCode);
+                const q = manualCode.trim();
+                const qDigits = q.replace(/\D/g, "");
+                if (qDigits.length >= 4 && qDigits.length === q.length) {
+                  const phoneHit = members.find((m) =>
+                    (m.customerPhone || "").replace(/\D/g, "").endsWith(qDigits)
+                  );
+                  if (phoneHit) {
+                    lookupCard(phoneHit.token);
+                    return;
+                  }
+                }
+                lookupCard(q);
               }}
               className="flex gap-2 pt-2"
             >
@@ -698,7 +723,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   type="text"
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
-                  placeholder="Enter short code (e.g. ROA-7M4K) or paste card URL"
+                  placeholder="Short code (ROA-7M4K), phone last 4 digits, or card URL"
                   className="w-full rounded-xl border border-line bg-surface-muted/50 py-2.5 pl-9 pr-3 font-mono text-xs text-ink focus:border-brand focus:outline-none"
                 />
               </div>
@@ -712,43 +737,62 @@ export function StaffScannerClient({ programId }: { programId: string }) {
             </form>
           </div>
 
-          {/* Quick-tap members (great for testing without camera or busy counters) */}
+          {/* Quick-tap members (search by name, short code, or phone last 4 digits) */}
           {members.length > 0 && (
-            <div className="rounded-3xl border border-line bg-surface p-5 shadow-xs">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-muted">
-                Quick Select Member (No Camera Needed)
-              </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {members.slice(0, 6).map((m) => {
-                  const ready = m.stamps >= program.stampsRequired;
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => lookupCard(m.token)}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface-muted/40 px-3.5 py-2.5 text-left hover:border-brand hover:bg-brand/5 transition-colors"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-ink truncate">
-                          {m.customerName}
-                        </div>
-                        <div className="font-mono text-[10.5px] text-ink-muted">
-                          {m.shortCode}
-                        </div>
-                      </div>
-                      <span
-                        className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold shrink-0 ${
-                          ready
-                            ? "bg-brand text-white"
-                            : "bg-surface text-ink border border-line"
-                        }`}
-                      >
-                        {m.stamps}/{program.stampsRequired}
-                      </span>
-                    </button>
-                  );
-                })}
+            <div className="rounded-3xl border border-line bg-surface p-5 shadow-xs space-y-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
+                  Quick Select Member (No Camera Needed)
+                </p>
+                <input
+                  type="search"
+                  value={memberFilter}
+                  onChange={(e) => setMemberFilter(e.target.value)}
+                  placeholder="Filter by name or last 4 digits"
+                  className="w-full sm:w-56 rounded-lg border border-line bg-surface-muted/40 px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                />
               </div>
+              {visibleMembers.length === 0 ? (
+                <p className="text-xs text-ink-muted py-2">
+                  No members match &ldquo;{memberFilter}&rdquo;.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {visibleMembers.slice(0, 8).map((m) => {
+                    const ready = m.stamps >= program.stampsRequired;
+                    const phoneTail = (m.customerPhone || "")
+                      .replace(/\D/g, "")
+                      .slice(-4);
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => lookupCard(m.token)}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface-muted/40 px-3.5 py-2.5 text-left hover:border-brand hover:bg-brand/5 transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-ink truncate">
+                            {m.customerName}
+                          </div>
+                          <div className="font-mono text-[10.5px] text-ink-muted">
+                            {m.shortCode}
+                            {phoneTail ? ` · ••••${phoneTail}` : ""}
+                          </div>
+                        </div>
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold shrink-0 ${
+                            ready
+                              ? "bg-brand text-white"
+                              : "bg-surface text-ink border border-line"
+                          }`}
+                        >
+                          {m.stamps}/{program.stampsRequired}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
         </div>

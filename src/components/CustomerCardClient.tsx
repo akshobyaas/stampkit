@@ -10,6 +10,7 @@ import {
   MapPinIcon,
   PhoneIcon,
   RefreshIcon,
+  ShareIcon,
 } from "@uv-foundry/icons-react";
 import { BrandMark } from "@/components/BrandMark";
 import { InstallPassPrompt } from "@/components/InstallPassPrompt";
@@ -340,6 +341,65 @@ export function CustomerCardClient({ token }: { token: string }) {
             </span>
           )}
         </p>
+
+        {/* Promo badges */}
+        {(program.doubleStampDay || program.expiryDate) && (
+          <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+            {program.doubleStampDay && (
+              <span className="rounded-md border border-brand/30 bg-background px-2 py-0.5 text-[10.5px] font-bold text-brand">
+                {new Date().toLocaleDateString("en-US", { weekday: "short" }) ===
+                program.doubleStampDay
+                  ? "Today is 2× stamp day!"
+                  : `2× stamps every ${program.doubleStampDay}`}
+              </span>
+            )}
+            {program.expiryDate && (
+              <span className="rounded-md border border-line bg-background px-2 py-0.5 text-[10.5px] font-bold text-ink-muted">
+                Valid until {program.expiryDate}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* One-tap WhatsApp save + Referral + Google Review nudge */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-line/70 pt-4">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `My ${program.businessName} loyalty card (${card.shortCode}): ${scanUrl}`
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="pressable inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-muted/60 px-3 py-2 text-xs font-bold text-ink hover:border-ink"
+          >
+            <ShareIcon corner="sharp" size={14} />
+            Save to WhatsApp
+          </a>
+
+          {program.referralBonus && (
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `Try ${program.businessName}! Mention my code ${card.shortCode} when you join and we both get +1 stamp: ${getAppBaseUrl()}/join/${program.slug}`
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="pressable inline-flex items-center gap-1.5 rounded-xl border border-ink/25 bg-surface px-3 py-2 text-xs font-bold text-ink hover:border-ink"
+            >
+              Refer friend (+1)
+            </a>
+          )}
+
+          {program.googleReviewUrl &&
+            (rewardReady || card.rewardsRedeemed > 0) && (
+              <a
+                href={program.googleReviewUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="pressable inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white hover:bg-ink"
+              >
+                Leave a Google review
+              </a>
+            )}
+        </div>
       </div>
 
       {/* History */}

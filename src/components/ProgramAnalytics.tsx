@@ -34,6 +34,35 @@ export function ProgramAnalytics({
         ? Math.round((repeatCount / activeMembers.length) * 100)
         : 0;
 
+    const oneAwayCount =
+      program.programType === "points"
+        ? activeMembers.filter(
+            (c) => c.stamps > 0 && c.stamps < goal && goal - c.stamps <= 10
+          ).length
+        : activeMembers.filter((c) => c.stamps === goal - 1).length;
+
+    // Peak day & hour across real stamp/redeem events
+    const dayHourCounts = new Map<string, number>();
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    for (const ev of events) {
+      if (ev.type !== "stamp" && ev.type !== "redeem") continue;
+      const d = new Date(ev.createdAt);
+      const key = `${d.getDay()}-${d.getHours()}`;
+      dayHourCounts.set(key, (dayHourCounts.get(key) || 0) + 1);
+    }
+    let peakLabel = "—";
+    let peakMax = 0;
+    for (const [key, count] of dayHourCounts.entries()) {
+      if (count > peakMax) {
+        peakMax = count;
+        const [dayIdx, hrStr] = key.split("-");
+        const hr = Number(hrStr);
+        const hr12 = hr % 12 === 0 ? 12 : hr % 12;
+        const suffix = hr < 12 ? "AM" : "PM";
+        peakLabel = `${days[Number(dayIdx)]} · ${hr12} ${suffix}`;
+      }
+    }
+
     const avgProgress =
       activeMembers.length > 0
         ? Math.round(
@@ -113,6 +142,8 @@ export function ProgramAnalytics({
       activeCount: activeMembers.length,
       repeatCount,
       repeatRate,
+      oneAwayCount,
+      peakLabel,
       avgProgress,
       printedTotal: printedCards.length,
       claimedPrintCount,
@@ -122,7 +153,7 @@ export function ProgramAnalytics({
       total14DayStamps,
       total14DayRedeems,
     };
-  }, [cards, events, goal]);
+  }, [cards, events, goal, program.programType]);
 
   return (
     <section
@@ -246,6 +277,29 @@ export function ProgramAnalytics({
               <span className="text-[11px] text-ink-muted">
                 of {goal} {unitPlural}
               </span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-medium text-ink-muted">
+              {program.programType === "points"
+                ? "Almost at reward"
+                : "One stamp away"}
+            </dt>
+            <dd className="flex items-baseline gap-2">
+              <span className="text-xl font-extrabold text-brand tabular-nums">
+                {metrics.oneAwayCount}
+              </span>
+              <span className="text-[11px] text-ink-muted">
+                ready to nudge
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-medium text-ink-muted">
+              Most active time
+            </dt>
+            <dd className="text-base font-extrabold text-ink">
+              {metrics.peakLabel}
             </dd>
           </div>
           {metrics.claimRate !== null && (

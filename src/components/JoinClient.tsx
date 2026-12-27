@@ -19,6 +19,43 @@ export function JoinClient({ slug }: { slug: string }) {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const [recoverOpen, setRecoverOpen] = useState(false);
+  const [recoverPhone, setRecoverPhone] = useState("");
+  const [recoverBusy, setRecoverBusy] = useState(false);
+  const [recoverError, setRecoverError] = useState<string | null>(null);
+
+  const handleRecover = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!program) return;
+    setRecoverError(null);
+    setRecoverBusy(true);
+    try {
+      const res = await fetch("/api/cards/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          programId: program.id,
+          phone: recoverPhone.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setRecoverError(data?.error || "Card not found.");
+        return;
+      }
+      try {
+        localStorage.setItem(`stampkit_card_${program.id}`, data.token);
+      } catch {
+        // ignore storage errors
+      }
+      router.push(`/card/${data.token}`);
+    } catch {
+      setRecoverError("Network error. Please try again.");
+    } finally {
+      setRecoverBusy(false);
+    }
+  };
+
   useEffect(() => {
     fetch(`/api/programs/${encodeURIComponent(slug)}`, { cache: "no-store" })
       .then((res) => {
@@ -117,6 +154,26 @@ export function JoinClient({ slug }: { slug: string }) {
 
       <LoyaltyCardFace design={program} side="front" filledStamps={0} />
 
+      {(program.doubleStampDay || program.referralBonus || program.expiryDate) && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {program.doubleStampDay && (
+            <span className="border border-brand/40 bg-surface px-2.5 py-1 text-[11px] font-bold text-brand">
+              2× stamps on {program.doubleStampDay}
+            </span>
+          )}
+          {program.referralBonus && (
+            <span className="border border-ink/25 bg-surface px-2.5 py-1 text-[11px] font-bold text-ink">
+              Refer a friend: +1 stamp
+            </span>
+          )}
+          {program.expiryDate && (
+            <span className="border border-ink/25 bg-surface px-2.5 py-1 text-[11px] font-bold text-ink-muted">
+              Valid until {program.expiryDate}
+            </span>
+          )}
+        </div>
+      )}
+
       {existingToken && (
         <div className="rounded-2xl border-2 border-brand bg-surface p-4 flex items-center justify-between gap-3">
           <div className="text-xs font-semibold text-ink">
@@ -207,6 +264,44 @@ export function JoinClient({ slug }: { slug: string }) {
           No app download or password required. Just bookmark your card page!
         </p>
       </form>
+
+      {/* Lost card recovery by phone */}
+      <div className="rounded-2xl border border-line bg-surface p-4 text-center space-y-3">
+        <button
+          type="button"
+          onClick={() => setRecoverOpen((o) => !o)}
+          className="text-xs font-bold text-ink underline underline-offset-2 hover:text-brand"
+        >
+          {recoverOpen
+            ? "Hide card recovery"
+            : "Already have a card? Find it by phone number"}
+        </button>
+
+        {recoverOpen && (
+          <form onSubmit={handleRecover} className="space-y-2.5 text-left">
+            {recoverError && (
+              <p className="text-xs font-bold text-brand">{recoverError}</p>
+            )}
+            <div className="flex gap-2">
+              <input
+                type="tel"
+                required
+                value={recoverPhone}
+                onChange={(e) => setRecoverPhone(e.target.value)}
+                placeholder="Enter your phone number"
+                className="min-w-0 flex-1 rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={recoverBusy}
+                className="pressable shrink-0 rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-brand disabled:opacity-60"
+              >
+                {recoverBusy ? "Finding..." : "Open"}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

@@ -127,6 +127,30 @@ export const programDesignSchema = z.object({
   instagram: z.string().trim().max(50).default(""),
   terms: z.string().trim().max(300).default(""),
   includeQrOnBack: z.boolean().default(true),
+  googleReviewUrl: z
+    .string()
+    .trim()
+    .max(240, "Review URL is too long")
+    .refine(
+      (val) => val === "" || /^https?:\/\/.+/.test(val),
+      "Enter a valid https:// Google Review link"
+    )
+    .optional()
+    .default(""),
+  doubleStampDay: z
+    .enum(["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+    .optional()
+    .default(""),
+  referralBonus: z.boolean().optional().default(false),
+  expiryDate: z
+    .string()
+    .trim()
+    .refine(
+      (val) => val === "" || /^\d{4}-\d{2}-\d{2}$/.test(val),
+      "Use YYYY-MM-DD date format"
+    )
+    .optional()
+    .default(""),
   staffPin: z
     .string()
     .regex(/^\d{4}$/, "Staff PIN must be exactly 4 digits")
@@ -162,6 +186,11 @@ export const claimCardSchema = z.object({
   customerName: z.string().trim().min(1, "Your name is required").max(60),
   customerPhone: z.string().trim().max(30).optional().default(""),
   customerEmail: z.string().trim().max(100).optional().default(""),
+});
+
+export const lookupCardSchema = z.object({
+  programId: z.string().min(1),
+  phone: z.string().trim().min(4, "Enter at least 4 digits of your phone number").max(30),
 });
 
 export const registerSchema = z.object({
