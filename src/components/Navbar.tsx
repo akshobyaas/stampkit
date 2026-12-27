@@ -18,10 +18,10 @@ interface NavUser {
   name: string;
 }
 
-function NavLinks() {
+function CenterLinks() {
   const pathname = usePathname();
   return (
-    <div className="hidden sm:flex items-center gap-5">
+    <div className="hidden md:flex items-center gap-1 border border-ink/15 bg-surface px-1.5 py-1">
       {NAV_LINKS.map((item) => {
         const isAnchor = item.href.includes("#");
         const active =
@@ -32,12 +32,18 @@ function NavLinks() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`text-sm font-bold transition-colors ${
+            className={`pressable relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] font-bold transition-colors ${
               active
-                ? "text-brand underline decoration-2 underline-offset-4"
-                : "text-ink hover:text-brand"
+                ? "bg-background text-ink"
+                : "text-ink/70 hover:text-ink"
             }`}
           >
+            {active && (
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-brand shrink-0"
+                aria-hidden="true"
+              />
+            )}
             {item.label}
           </Link>
         );
@@ -46,14 +52,14 @@ function NavLinks() {
   );
 }
 
-function NavLinksFallback() {
+function CenterLinksFallback() {
   return (
-    <div className="hidden sm:flex items-center gap-5">
+    <div className="hidden md:flex items-center gap-1 border border-ink/15 bg-surface px-1.5 py-1">
       {NAV_LINKS.map((item) => (
         <Link
           key={item.href}
           href={item.href}
-          className="text-sm font-bold text-ink hover:text-brand"
+          className="px-3.5 py-1.5 text-[13px] font-bold text-ink/70 hover:text-ink"
         >
           {item.label}
         </Link>
@@ -62,10 +68,96 @@ function NavLinksFallback() {
   );
 }
 
-function AuthLink() {
+function MobileLinks({
+  user,
+  onNavigate,
+  onLogout,
+}: {
+  user: NavUser | null;
+  onNavigate: () => void;
+  onLogout: () => void;
+}) {
+  const pathname = usePathname();
+  return (
+    <div
+      id="mobile-nav-drawer"
+      className="md:hidden border-t border-ink/15 bg-surface px-4 pb-5 pt-2 shadow-[0_14px_30px_-18px_rgba(20,22,21,0.22)]"
+    >
+      <div className="flex flex-col divide-y divide-ink/10">
+        {NAV_LINKS.map((item) => {
+          const isAnchor = item.href.includes("#");
+          const active =
+            !isAnchor &&
+            (pathname === item.href || pathname?.startsWith(`${item.href}/`));
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onNavigate}
+              className={`flex items-center justify-between py-3.5 font-poster text-lg tracking-tight ${
+                active ? "text-brand" : "text-ink"
+              }`}
+            >
+              <span>{item.label}</span>
+              {active && (
+                <span
+                  className="h-2 w-2 rounded-full bg-brand"
+                  aria-hidden="true"
+                />
+              )}
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="mt-4 flex flex-col gap-2.5 pt-3 border-t border-ink/15">
+        <Link
+          href="/builder"
+          onClick={onNavigate}
+          className="pressable inline-flex w-full items-center justify-center bg-brand py-3 text-sm font-bold text-surface hover:bg-ink"
+        >
+          Create card
+        </Link>
+
+        {user ? (
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate();
+              onLogout();
+            }}
+            className="pressable inline-flex w-full items-center justify-center gap-2 border border-ink/25 bg-background py-2.5 text-sm font-bold text-ink"
+          >
+            <span>Sign out ({user.name.split(" ")[0]})</span>
+            <LogOut className="h-3.5 w-3.5" />
+          </button>
+        ) : (
+          <Link
+            href="/login"
+            onClick={onNavigate}
+            className="pressable inline-flex w-full items-center justify-center border border-ink/25 bg-surface py-2.5 text-sm font-bold text-ink hover:bg-background"
+          >
+            Sign in
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function Navbar() {
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState<NavUser | null>(null);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -89,73 +181,69 @@ function AuthLink() {
     router.refresh();
   };
 
-  if (!loaded) {
-    return (
-      <span
-        aria-hidden="true"
-        className="skeleton hidden sm:inline-block h-7 w-14 rounded-lg"
-      />
-    );
-  }
-
-  if (user) {
-    return (
-      <button
-        type="button"
-        onClick={handleLogout}
-        title={`Signed in as ${user.email}. Click to sign out.`}
-        className="pressable hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-ink/70 hover:text-ink"
-      >
-        <span className="max-w-[96px] truncate">
-          {user.name.split(" ")[0]}
-        </span>
-        <LogOut className="h-3.5 w-3.5" />
-      </button>
-    );
-  }
-
   return (
-    <Link
-      href="/login"
-      className="hidden sm:inline-flex items-center text-sm font-bold text-ink/70 hover:text-ink"
+    <header
+      className={`no-print sticky top-0 z-40 transition-colors duration-200 ${
+        scrolled || menuOpen
+          ? "bg-surface border-b border-ink/15 shadow-[0_6px_20px_-16px_rgba(20,22,21,0.22)]"
+          : "bg-background border-b border-transparent"
+      }`}
     >
-      Sign in
-    </Link>
-  );
-}
-
-export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <header className="no-print sticky top-0 z-40 bg-background border-b-2 border-ink/15">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+        {/* Zone 1: Brand lockup */}
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="pressable inline-flex items-center gap-2 font-bold text-ink shrink-0"
+          className="pressable inline-flex items-center gap-2.5 text-ink shrink-0"
         >
-          <BrandMark className="h-7 w-7" />
-          <span className="font-display text-base font-bold tracking-tight">
+          <BrandMark className="h-8 w-8" />
+          <span className="font-poster text-lg leading-none tracking-[-0.03em] text-ink">
             StampKit
           </span>
         </Link>
 
+        {/* Zone 2: Centered crisp rail */}
+        <Suspense fallback={<CenterLinksFallback />}>
+          <CenterLinks />
+        </Suspense>
+
+        {/* Zone 3: Auth + primary Milano Red CTA */}
         <nav
-          aria-label="Main navigation"
-          className="flex items-center gap-3 sm:gap-5"
+          aria-label="Account and actions"
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0"
         >
-          <Suspense fallback={<NavLinksFallback />}>
-            <NavLinks />
-          </Suspense>
-
-          <div className="h-4 w-px bg-ink/20 hidden sm:block" aria-hidden="true" />
-
-          <AuthLink />
+          {!loaded ? (
+            <span
+              aria-hidden="true"
+              className="skeleton hidden md:inline-block h-8 w-16 rounded-md"
+            />
+          ) : user ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              title={`Signed in as ${user.email}. Click to sign out.`}
+              className="pressable hidden md:inline-flex items-center gap-2 border border-ink/20 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-ink text-[11px] font-bold text-surface">
+                {user.name.trim().charAt(0).toUpperCase() || "M"}
+              </span>
+              <span className="max-w-[84px] truncate">
+                {user.name.split(" ")[0]}
+              </span>
+              <LogOut className="h-3.5 w-3.5 text-ink/60" />
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              className="hidden md:inline-flex items-center px-2.5 py-1.5 text-[13px] font-bold text-ink/75 hover:text-ink"
+            >
+              Sign in
+            </Link>
+          )}
 
           <Link
             href="/builder"
-            className="pressable border border-ink bg-surface px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-ink hover:bg-ink hover:text-surface shrink-0"
+            className="pressable inline-flex items-center justify-center bg-brand px-3.5 py-2 text-xs font-bold text-surface hover:bg-ink shrink-0"
           >
             Create card
           </Link>
@@ -166,7 +254,7 @@ export function Navbar() {
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((o) => !o)}
-            className="pressable inline-flex sm:hidden h-9 w-9 items-center justify-center border border-ink/30 bg-surface text-ink"
+            className="pressable inline-flex md:hidden h-9 w-9 items-center justify-center border border-ink/25 bg-surface text-ink"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -174,28 +262,13 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="sm:hidden border-t-2 border-ink/15 bg-surface px-4 py-3 space-y-1"
-        >
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="block py-2.5 text-sm font-bold text-ink border-b border-ink/10 last:border-0 hover:text-brand"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/login"
-            onClick={() => setMenuOpen(false)}
-            className="block py-2.5 text-sm font-bold text-ink/75 hover:text-brand"
-          >
-            Sign in
-          </Link>
-        </div>
+        <Suspense fallback={null}>
+          <MobileLinks
+            user={user}
+            onNavigate={() => setMenuOpen(false)}
+            onLogout={handleLogout}
+          />
+        </Suspense>
       )}
     </header>
   );
