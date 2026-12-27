@@ -10,6 +10,7 @@ export const programDesignSchema = z.object({
     .enum(["modern", "editorial", "bold", "mono", "poster"])
     .optional()
     .default("modern"),
+  cardSize: z.enum(["business", "cr80"]).optional().default("business"),
   customFontName: z
     .string()
     .trim()

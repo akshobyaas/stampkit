@@ -6,6 +6,7 @@ import { loadGoogleFontInBrowser } from "@/lib/googleFonts";
 import { type ProgramDesign } from "@/lib/types";
 import {
   getCardFontStack,
+  getCardSizeSpec,
   getProgramGoal,
   getStampGridDimensions,
   hexToRgba,
@@ -244,6 +245,7 @@ export function LoyaltyCardFace({
     design.stampShape === "scallop" || design.stampShape === "heart";
   const isOutlineShape = design.stampShape === "outline";
   const isBarber = design.pattern === "barber";
+  const sizeSpec = getCardSizeSpec(design.cardSize);
   const cardFontFamily = getCardFontStack(design.cardFont, design.customFontName);
   const effectiveBg = isBarber ? "#FFFFFF" : design.backgroundColor;
   const darkBg = !isLightColor(effectiveBg);
@@ -270,7 +272,7 @@ export function LoyaltyCardFace({
         SAFE ZONE
       </span>
       <span className="absolute bottom-[1.5%] right-[4%] rounded bg-ink px-1 py-0.5 font-mono text-[8px] font-bold text-white">
-        TRIM 3.5&quot; × 2&quot;
+        TRIM {sizeSpec.shortLabel}
       </span>
     </div>
   ) : null;
@@ -286,7 +288,7 @@ export function LoyaltyCardFace({
   if (side === "back") {
     return (
       <div
-        className={`relative w-full aspect-[7/4] overflow-hidden rounded-2xl border shadow-[0_12px_35px_-12px_rgba(23,21,19,0.22)] flex flex-col justify-between ${innerPad} ${className}`}
+        className={`relative w-full ${sizeSpec.aspectClass} overflow-hidden rounded-2xl border shadow-[0_12px_35px_-12px_rgba(23,21,19,0.22)] flex flex-col justify-between ${innerPad} ${className}`}
         style={{
           ...getPatternStyle(design),
           borderColor: hexToRgba(design.primaryColor, 0.14),
@@ -401,7 +403,7 @@ export function LoyaltyCardFace({
   // Front face
   return (
     <div
-      className={`relative w-full aspect-[7/4] overflow-hidden rounded-2xl border shadow-[0_14px_38px_-12px_rgba(23,21,19,0.24)] flex flex-col justify-between ${innerPad} ${className}`}
+      className={`relative w-full ${sizeSpec.aspectClass} overflow-hidden rounded-2xl border shadow-[0_14px_38px_-12px_rgba(23,21,19,0.24)] flex flex-col justify-between ${innerPad} ${className}`}
       style={{
         ...getPatternStyle(design),
         borderColor: hexToRgba(design.primaryColor, 0.16),
@@ -756,10 +758,11 @@ export function LoyaltyCardFlip({
   showPrintGuides = false,
   onStampClick,
 }: LoyaltyCardFlipProps) {
+  const sizeSpec = getCardSizeSpec(design.cardSize);
   return (
     <div className="perspective-1200 w-full">
       <div
-        className={`relative w-full aspect-[7/4] preserve-3d transition-transform duration-[450ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${side === "back" ? "rotate-y-180" : ""}`}
+        className={`relative w-full ${sizeSpec.aspectClass} preserve-3d transition-transform duration-[450ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${side === "back" ? "rotate-y-180" : ""}`}
       >
         <div className="absolute inset-0 backface-hidden">
           <LoyaltyCardFace

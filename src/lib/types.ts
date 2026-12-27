@@ -2,6 +2,8 @@ export type ProgramType = "stamp" | "points" | "punch";
 
 export type CardFontId = "modern" | "editorial" | "bold" | "mono" | "poster";
 
+export type CardSizeId = "business" | "cr80";
+
 export type StampIconId =
   | "coffee"
   | "star"
@@ -60,6 +62,7 @@ export type BusinessCategory =
 export interface ProgramDesign {
   programType?: ProgramType;
   cardFont?: CardFontId;
+  cardSize?: CardSizeId;
   customFontName?: string;
   businessName: string;
   tagline: string;

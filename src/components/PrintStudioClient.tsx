@@ -31,6 +31,7 @@ import {
   downloadSingleCardPng,
 } from "@/lib/exportPrint";
 import {
+  type CardSizeId,
   type CustomerCard,
   type PrintBatchSummary,
   type PublicProgram,
@@ -38,6 +39,7 @@ import {
 import {
   formatRelativeTime,
   getAppBaseUrl,
+  getCardSizeSpec,
   getStampGridDimensions,
 } from "@/lib/utils";
 
@@ -49,6 +51,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
   // Sheet options
   const [sheetMode, setSheetMode] = useState<"standard" | "batch">("batch");
   const [paperSize, setPaperSize] = useState<"letter" | "a4">("a4");
+  const [cardSize, setCardSize] = useState<CardSizeId>("business");
   const [sheetCount, setSheetCount] = useState<number>(1);
   const [batchLabel, setBatchLabel] = useState<string>("");
   const [includeBacks, setIncludeBacks] = useState(true);
@@ -80,6 +83,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
       .then(([progData, batchData]) => {
         if (!active) return;
         setProgram(progData.program);
+        if (progData.program?.cardSize === "cr80") setCardSize("cr80");
         setBatches(batchData.batches || []);
       })
       .catch(() => {
@@ -128,7 +132,10 @@ export function PrintStudioClient({ programId }: { programId: string }) {
     );
   }
 
-  const cardsPerSheet = paperSize === "letter" ? 10 : 8;
+  const sizeSpec = getCardSizeSpec(cardSize);
+  const sheetRows =
+    paperSize === "letter" ? sizeSpec.letterRows : sizeSpec.a4Rows;
+  const cardsPerSheet = 2 * sheetRows;
   const totalBatchCards = cardsPerSheet * sheetCount;
   const { cols: miniCols } = getStampGridDimensions(program.stampsRequired);
   const samplePrefix = (
@@ -165,6 +172,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
 
       await downloadBatchCardSheetPdf(program, createdCards, {
         paperSize,
+        cardSize,
         includeBacks,
         showCutMarks,
         batchLabel: createdBatch.label,
@@ -202,6 +210,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
       } else {
         await downloadBatchCardSheetPdf(program, data.cards, {
           paperSize: batch.paperSize,
+          cardSize,
           includeBacks,
           showCutMarks,
           batchLabel: batch.label,
@@ -343,13 +352,44 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             <div className="space-y-3 pt-1">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-ink">
+                  Card Size
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      ["business", 'Visiting (3.5" × 2")'],
+                      ["cr80", 'ATM / CR80 (3.37" × 2.125")'],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setCardSize(val)}
+                      className={`pressable rounded-xl border px-2.5 py-2 text-[11px] font-bold ${
+                        cardSize === val
+                          ? "border-brand bg-brand/5 text-brand"
+                          : "border-line text-ink-muted hover:text-ink"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1 text-[10.5px] text-ink-muted">
+                  {sizeSpec.label}: {sizeSpec.mmLabel} ({sizeSpec.widthPx} ×{" "}
+                  {sizeSpec.heightPx} px at 300 DPI)
+                </p>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-ink">
                   Paper Size
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      ["a4", "A4 (8 cards/sheet)"],
-                      ["letter", "US Letter (10 cards)"],
+                      ["a4", `A4 (${2 * sizeSpec.a4Rows} cards/sheet)`],
+                      ["letter", `US Letter (${2 * sizeSpec.letterRows} cards)`],
                     ] as const
                   ).map(([val, label]) => (
                     <button
@@ -463,6 +503,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                     () =>
                       downloadCardSheetPdf(program, joinUrl, {
                         paperSize,
+                        cardSize,
                         includeBacks,
                         showCutMarks,
                       }),
@@ -492,7 +533,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                 {Array.from({ length: cardsPerSheet }).map((_, i) => (
                   <div
                     key={i}
-                    className={`relative rounded-[3px] px-1.5 py-2 flex flex-col justify-between aspect-[7/4] ${
+                    className={`relative rounded-[3px] px-1.5 py-2 flex flex-col justify-between ${sizeSpec.aspectClass} ${
                       showCutMarks ? "border border-dashed border-ink/35" : "border border-transparent"
                     }`}
                     style={{
@@ -540,7 +581,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                 ))}
               </div>
               <p className="mt-2.5 text-center font-mono text-[9px] text-ink-muted">
-                Exact {cardsPerSheet}-up grid ({paperSize === "letter" ? "2 × 5" : "2 × 4"})
+                Exact {cardsPerSheet}-up grid (2 × {sheetRows}) · {sizeSpec.shortLabel}
                 {sheetMode === "batch" && sheetCount > 1
                   ? ` × ${sheetCount} sheets = ${totalBatchCards} unique cards`
                   : ""}
@@ -775,11 +816,12 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             Print-shop single card
           </div>
           <h2 className="mt-2 text-2xl font-extrabold text-ink">
-            Single Card PNG &amp; PDF (3.5&quot; × 2&quot;)
+            Single Card PNG &amp; PDF ({sizeSpec.shortLabel})
           </h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Individual 300 DPI files (1050 × 600 px) ready to upload to Vistaprint,
-            Moo, Canva, or any local print shop.
+            Individual 300 DPI files ({sizeSpec.widthPx} × {sizeSpec.heightPx}{" "}
+            px · {sizeSpec.mmLabel}) ready to upload to Vistaprint, Moo, Canva,
+            or any local print shop.
           </p>
         </div>
 
@@ -789,7 +831,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
               Front Face
             </div>
             <LoyaltyCardFace
-              design={program}
+              design={{ ...program, cardSize }}
               side="front"
               filledStamps={0}
             />
@@ -799,7 +841,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
               Back Face (with Join QR)
             </div>
             <LoyaltyCardFace
-              design={program}
+              design={{ ...program, cardSize }}
               side="back"
               qrValue={joinUrl}
             />
@@ -813,8 +855,8 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             onClick={() =>
               runExport(
                 "png-front",
-                () => downloadSingleCardPng(program, "front", joinUrl),
-                "Downloaded Front PNG (1050 × 600 px)."
+                () => downloadSingleCardPng(program, "front", joinUrl, cardSize),
+                `Downloaded Front PNG (${sizeSpec.widthPx} × ${sizeSpec.heightPx} px).`
               )
             }
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface-muted px-4 py-3 text-xs font-bold text-ink hover:bg-line/70 disabled:opacity-60 transition-colors"
@@ -833,8 +875,8 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             onClick={() =>
               runExport(
                 "png-back",
-                () => downloadSingleCardPng(program, "back", joinUrl),
-                "Downloaded Back PNG (1050 × 600 px)."
+                () => downloadSingleCardPng(program, "back", joinUrl, cardSize),
+                `Downloaded Back PNG (${sizeSpec.widthPx} × ${sizeSpec.heightPx} px).`
               )
             }
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface-muted px-4 py-3 text-xs font-bold text-ink hover:bg-line/70 disabled:opacity-60 transition-colors"
@@ -853,8 +895,8 @@ export function PrintStudioClient({ programId }: { programId: string }) {
             onClick={() =>
               runExport(
                 "single-pdf",
-                () => downloadSingleCardPdf(program, joinUrl),
-                "Downloaded 2-page 3.5\" × 2\" Print-Shop PDF."
+                () => downloadSingleCardPdf(program, joinUrl, cardSize),
+                `Downloaded 2-page ${sizeSpec.shortLabel} Print-Shop PDF.`
               )
             }
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-xs font-bold text-white hover:bg-brand disabled:opacity-60 transition-colors"

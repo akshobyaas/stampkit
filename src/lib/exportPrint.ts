@@ -5,6 +5,7 @@ import QRCode from "qrcode";
 import { STAMP_ICON_SVG_INNER } from "@/components/StampIcon";
 import { ensureGoogleFontLoaded } from "./googleFonts";
 import {
+  type CardSizeId,
   type CustomerCard,
   type ProgramDesign,
   type StampIconId,
@@ -12,6 +13,7 @@ import {
 import {
   getAppBaseUrl,
   getCanvasFontStack,
+  getCardSizeSpec,
   getProgramGoal,
   getStampGridDimensions,
   hexToRgba,
@@ -339,13 +341,17 @@ export async function renderCardFaceDataUrl(
     cardCode?: string;
     qrCaption?: string;
     forceQrOnBack?: boolean;
+    cardSize?: CardSizeId;
   }
 ): Promise<string> {
+  const spec = getCardSizeSpec(options?.cardSize || design.cardSize);
   const W = 1050;
   const H = 600;
+  const outW = spec.widthPx;
+  const outH = spec.heightPx;
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = outW;
+  canvas.height = outH;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas context unavailable");
 
@@ -359,12 +365,23 @@ export async function renderCardFaceDataUrl(
   const filledCount = options?.filledStamps ?? 0;
   const remaining = Math.max(0, goal - filledCount);
 
-  paintCardPattern(ctx, design, W, H);
+  // Paint full-bleed background pattern at exact output pixel dimensions
+  paintCardPattern(ctx, design, outW, outH);
 
   if (options?.border) {
     ctx.strokeStyle = hexToRgba(design.primaryColor, 0.16);
     ctx.lineWidth = 3;
-    ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+    ctx.strokeRect(1.5, 1.5, outW - 3, outH - 3);
+  }
+
+  // Uniform scale & vertical center for CR80 so circles and QR codes stay strictly square/round
+  if (spec.id === "cr80") {
+    const scale = Math.min(outW / W, outH / H);
+    const offsetX = (outW - W * scale) / 2;
+    const offsetY = (outH - H * scale) / 2;
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
   }
 
   if (side === "front") {
@@ -806,6 +823,10 @@ export async function renderCardFaceDataUrl(
     }
   }
 
+  if (spec.id === "cr80") {
+    ctx.restore();
+  }
+
   return canvas.toDataURL("image/png");
 }
 
@@ -821,67 +842,79 @@ function triggerDownload(dataUrl: string, filename: string) {
 export async function downloadSingleCardPng(
   design: ProgramDesign,
   side: "front" | "back",
-  qrUrl: string
+  qrUrl: string,
+  cardSize?: CardSizeId
 ) {
+  const spec = getCardSizeSpec(cardSize || design.cardSize);
   const dataUrl = await renderCardFaceDataUrl(design, side, qrUrl, {
     border: true,
+    cardSize: spec.id,
   });
   triggerDownload(
     dataUrl,
-    `${slugify(design.businessName)}-loyalty-card-${side}.png`
+    `${slugify(design.businessName)}-loyalty-card-${side}-${spec.fileSlug}.png`
   );
 }
 
 export async function downloadSingleCardPdf(
   design: ProgramDesign,
-  qrUrl: string
+  qrUrl: string,
+  cardSize?: CardSizeId
 ) {
-  const front = await renderCardFaceDataUrl(design, "front", qrUrl);
-  const back = await renderCardFaceDataUrl(design, "back", qrUrl);
+  const spec = getCardSizeSpec(cardSize || design.cardSize);
+  const front = await renderCardFaceDataUrl(design, "front", qrUrl, {
+    cardSize: spec.id,
+  });
+  const back = await renderCardFaceDataUrl(design, "back", qrUrl, {
+    cardSize: spec.id,
+  });
 
-  // Standard US business card: 3.5" x 2"
   const pdf = new jsPDF({
     orientation: "landscape",
     unit: "in",
-    format: [3.5, 2],
+    format: [spec.widthIn, spec.heightIn],
   });
 
-  pdf.addImage(front, "PNG", 0, 0, 3.5, 2);
-  pdf.addPage([3.5, 2], "landscape");
-  pdf.addImage(back, "PNG", 0, 0, 3.5, 2);
+  pdf.addImage(front, "PNG", 0, 0, spec.widthIn, spec.heightIn);
+  pdf.addPage([spec.widthIn, spec.heightIn], "landscape");
+  pdf.addImage(back, "PNG", 0, 0, spec.widthIn, spec.heightIn);
 
-  pdf.save(`${slugify(design.businessName)}-single-card-3.5x2.pdf`);
+  pdf.save(`${slugify(design.businessName)}-single-card-${spec.fileSlug}.pdf`);
 }
 
 export interface SheetExportOptions {
   paperSize: "letter" | "a4";
+  cardSize?: CardSizeId;
   includeBacks: boolean;
   showCutMarks: boolean;
 }
 
 /**
- * Generates a print-ready sheet of 3.5" x 2" cards (10-up on US Letter, 8-up on A4)
- * with hairline crop/cut marks and mirrored back columns for accurate duplex printing.
+ * Generates a print-ready sheet of 3.5" x 2" visiting cards or CR80 (3.37" x 2.125")
+ * ATM/wallet cards with hairline crop/cut marks and mirrored duplex back columns.
  */
 export async function downloadCardSheetPdf(
   design: ProgramDesign,
   qrUrl: string,
   options: SheetExportOptions
 ) {
-  const front = await renderCardFaceDataUrl(design, "front", qrUrl);
+  const spec = getCardSizeSpec(options.cardSize || design.cardSize);
+  const front = await renderCardFaceDataUrl(design, "front", qrUrl, {
+    cardSize: spec.id,
+  });
   const back = options.includeBacks
-    ? await renderCardFaceDataUrl(design, "back", qrUrl)
+    ? await renderCardFaceDataUrl(design, "back", qrUrl, { cardSize: spec.id })
     : null;
 
   const isLetter = options.paperSize === "letter";
   const pageW = isLetter ? 8.5 : 8.2677; // inches
   const pageH = isLetter ? 11.0 : 11.6929;
   const cols = 2;
-  const rows = isLetter ? 5 : 4;
-  const cardW = 3.5;
-  const cardH = 2.0;
-  const gapX = isLetter ? 0.25 : 0.25;
-  const gapY = isLetter ? 0.125 : 0.35;
+  const rows = isLetter ? spec.letterRows : spec.a4Rows;
+  const cardW = spec.widthIn;
+  const cardH = spec.heightIn;
+  const gapX = 0.25;
+  const gapY = isLetter ? (spec.id === "cr80" ? 0.22 : 0.125) : 0.28;
 
   const totalW = cols * cardW + (cols - 1) * gapX;
   const totalH = rows * cardH + (rows - 1) * gapY;
@@ -917,7 +950,7 @@ export async function downloadCardSheetPdf(
   pdf.setFontSize(8);
   pdf.setTextColor(120, 114, 106);
   pdf.text(
-    `${design.businessName} — Fronts (${cols * rows}-up, 3.5" × 2", print at 100% scale / Actual Size)`,
+    `${design.businessName} — Fronts (${cols * rows}-up, ${spec.shortLabel} / ${spec.mmLabel}, print at 100% scale / Actual Size)`,
     startX,
     Math.max(0.28, startY - 0.22)
   );
@@ -954,7 +987,7 @@ export async function downloadCardSheetPdf(
   }
 
   pdf.save(
-    `${slugify(design.businessName)}-cards-${options.paperSize}-${cols * rows}up.pdf`
+    `${slugify(design.businessName)}-cards-${spec.fileSlug}-${options.paperSize}-${cols * rows}up.pdf`
   );
 }
 
@@ -970,16 +1003,17 @@ export async function downloadBatchCardSheetPdf(
 ) {
   if (cards.length === 0) throw new Error("Batch has no cards");
 
+  const spec = getCardSizeSpec(options.cardSize || design.cardSize);
   const isLetter = options.paperSize === "letter";
   const pageW = isLetter ? 8.5 : 8.2677;
   const pageH = isLetter ? 11.0 : 11.6929;
   const cols = 2;
-  const rows = isLetter ? 5 : 4;
+  const rows = isLetter ? spec.letterRows : spec.a4Rows;
   const perSheet = cols * rows;
-  const cardW = 3.5;
-  const cardH = 2.0;
+  const cardW = spec.widthIn;
+  const cardH = spec.heightIn;
   const gapX = 0.25;
-  const gapY = isLetter ? 0.125 : 0.35;
+  const gapY = isLetter ? (spec.id === "cr80" ? 0.22 : 0.125) : 0.28;
 
   const totalW = cols * cardW + (cols - 1) * gapX;
   const totalH = rows * cardH + (rows - 1) * gapY;
@@ -1034,6 +1068,7 @@ export async function downloadBatchCardSheetPdf(
         await renderCardFaceDataUrl(design, "front", cardUrl, {
           filledStamps: card.stamps,
           cardCode: card.shortCode,
+          cardSize: spec.id,
         })
       );
       if (options.includeBacks) {
@@ -1042,6 +1077,7 @@ export async function downloadBatchCardSheetPdf(
             cardCode: card.shortCode,
             qrCaption: "SCAN TO CLAIM & TRACK",
             forceQrOnBack: true,
+            cardSize: spec.id,
           })
         );
       }
@@ -1080,7 +1116,7 @@ export async function downloadBatchCardSheetPdf(
 
   const labelSlug = slugify(options.batchLabel || "unique-batch");
   pdf.save(
-    `${slugify(design.businessName)}-${labelSlug}-${options.paperSize}-${cards.length}cards.pdf`
+    `${slugify(design.businessName)}-${labelSlug}-${spec.fileSlug}-${options.paperSize}-${cards.length}cards.pdf`
   );
 }
 

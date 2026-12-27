@@ -1,4 +1,4 @@
-import { type StampIconId } from "./types";
+import { type CardSizeId, type StampIconId } from "./types";
 
 export function slugify(input: string): string {
   const base = input
@@ -209,6 +209,54 @@ export function getCanvasFontStack(
     default:
       return '"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
   }
+}
+
+export interface CardSizeSpec {
+  id: CardSizeId;
+  label: string;
+  shortLabel: string;
+  mmLabel: string;
+  widthIn: number;
+  heightIn: number;
+  widthPx: number;
+  heightPx: number;
+  aspectClass: string;
+  a4Rows: number;
+  letterRows: number;
+  fileSlug: string;
+}
+
+export function getCardSizeSpec(size?: CardSizeId | null): CardSizeSpec {
+  if (size === "cr80") {
+    return {
+      id: "cr80",
+      label: "ATM / Wallet (CR80)",
+      shortLabel: '3.37" × 2.125"',
+      mmLabel: "85.6 × 53.98 mm",
+      widthIn: 3.37,
+      heightIn: 2.125,
+      widthPx: 1011,
+      heightPx: 638,
+      aspectClass: "aspect-[3370/2125]",
+      a4Rows: 4,
+      letterRows: 4,
+      fileSlug: "cr80-atm",
+    };
+  }
+  return {
+    id: "business",
+    label: "Visiting Card",
+    shortLabel: '3.5" × 2"',
+    mmLabel: "88.9 × 50.8 mm",
+    widthIn: 3.5,
+    heightIn: 2.0,
+    widthPx: 1050,
+    heightPx: 600,
+    aspectClass: "aspect-[7/4]",
+    a4Rows: 4,
+    letterRows: 5,
+    fileSlug: "3.5x2",
+  };
 }
 
 export const STAMP_ICON_OPTIONS: { id: StampIconId; label: string }[] = [

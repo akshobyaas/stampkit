@@ -44,6 +44,7 @@ import {
 import {
   getAppBaseUrl,
   getCardFontStack,
+  getCardSizeSpec,
   getProgramGoal,
   STAMP_ICON_OPTIONS,
 } from "@/lib/utils";
@@ -266,6 +267,7 @@ export function BuilderClient() {
         const loaded: ProgramDesign = {
           programType: p.programType || "stamp",
           cardFont: p.cardFont || "modern",
+          cardSize: p.cardSize || "business",
           customFontName: p.customFontName || "",
           businessName: p.businessName,
           tagline: p.tagline,
@@ -499,6 +501,7 @@ export function BuilderClient() {
   const qrPreviewUrl = `${getAppBaseUrl()}/join/${editingSlug}`;
   const programType = design.programType || "stamp";
   const previewGoal = getProgramGoal(design);
+  const previewSizeSpec = getCardSizeSpec(design.cardSize);
 
   const tabs: {
     id: TabId;
@@ -1280,6 +1283,37 @@ export function BuilderClient() {
                   />
                 </div>
 
+                {/* Card Print Size */}
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold text-ink">
+                    Physical card size
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ["business", 'Visiting (3.5" × 2")'],
+                        ["cr80", 'ATM / CR80 (3.37" × 2.125")'],
+                      ] as const
+                    ).map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => update("cardSize", val)}
+                        className={`pressable rounded-xl border px-2.5 py-2 text-[11px] font-bold ${
+                          (design.cardSize || "business") === val
+                            ? "border-brand bg-brand/5 text-brand"
+                            : "border-line text-ink-muted hover:text-ink"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-1 text-[10.5px] text-ink-muted">
+                    CR80 matches standard ATM/debit cards and PVC wallet sleeves.
+                  </p>
+                </div>
+
                 {/* Growth & Review Perks */}
                 <div className="rounded-xl border border-line bg-surface-muted/40 p-3.5 space-y-3">
                   <div>
@@ -1452,7 +1486,9 @@ export function BuilderClient() {
                 </span>
               </p>
               <p className="font-mono text-[11px] text-ink-muted">
-                3.5&quot; × 2&quot; · 1050 × 600 px (300 DPI)
+                {previewSizeSpec.shortLabel} · {previewSizeSpec.widthPx} ×{" "}
+                {previewSizeSpec.heightPx} px (300 DPI) ·{" "}
+                {previewSizeSpec.mmLabel}
               </p>
             </div>
 
