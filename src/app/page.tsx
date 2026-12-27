@@ -64,33 +64,42 @@ export default function HomePage() {
             <span data-gsap="hero-word" className="relative z-0 block px-4 mt-1">CARDS</span>
           </h1>
 
-          {/* 3 StampKit Mascots */}
+          {/* 3 StampKit Mascots — move cursor or click each one */}
           <div className="relative z-0 mx-auto mt-6 sm:mt-8 grid max-w-4xl grid-cols-3 items-end gap-2 sm:gap-6 px-4">
             <div data-gsap="hero-mascot-wrap-0" className="flex justify-center will-change-transform">
               <img
                 data-gsap="hero-mascot"
+                data-mascot-role="card"
+                title="Click me to hop!"
                 src="/images/mascot-card.webp"
                 alt="Smiling loyalty punch card mascot"
                 loading="eager"
-                className="mascot-bob w-full max-w-[225px] object-contain -rotate-3"
+                draggable={false}
+                className="w-full max-w-[225px] object-contain -rotate-3 cursor-pointer select-none"
               />
             </div>
             <div data-gsap="hero-mascot-wrap-1" className="flex justify-center will-change-transform">
               <img
                 data-gsap="hero-mascot"
+                data-mascot-role="stamp"
+                title="Click me to stamp!"
                 src="/images/mascot-stamp.webp"
                 alt="Winking wooden rubber stamp mascot"
                 loading="eager"
-                className="mascot-bob w-full max-w-[235px] object-contain"
+                draggable={false}
+                className="w-full max-w-[235px] object-contain cursor-pointer select-none"
               />
             </div>
             <div data-gsap="hero-mascot-wrap-2" className="flex justify-center will-change-transform">
               <img
                 data-gsap="hero-mascot"
+                data-mascot-role="scanner"
+                title="Click me to scan!"
                 src="/images/mascot-scanner.webp"
                 alt="Friendly modern smartphone QR scanner mascot"
                 loading="eager"
-                className="mascot-bob w-full max-w-[215px] object-contain rotate-3"
+                draggable={false}
+                className="w-full max-w-[215px] object-contain rotate-3 cursor-pointer select-none"
               />
             </div>
           </div>
@@ -144,13 +153,15 @@ export default function HomePage() {
         {/* Printer Mascot + Bold Feature List */}
         <section data-gsap="features-section" className="mx-auto max-w-4xl px-4 pb-20">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-            <div className="md:col-span-5 flex justify-center">
+            <div data-gsap="printer-mascot-wrap" className="md:col-span-5 flex justify-center will-change-transform">
               <img
-                data-gsap="printer-mascot"
+                data-mascot-role="printer"
+                title="Click me to print!"
                 src="/images/mascot-printer.webp"
                 alt="Cheerful red-orange mini card printer mascot with yellow loyalty card"
                 loading="lazy"
-                className="mascot-bob w-56 sm:w-64 object-contain -rotate-2 will-change-transform"
+                draggable={false}
+                className="w-56 sm:w-64 object-contain -rotate-2 cursor-pointer select-none"
               />
             </div>
 
@@ -177,14 +188,21 @@ export default function HomePage() {
         <section data-gsap="starter-section" className="relative mx-auto max-w-3xl px-4 pb-20">
           <div className="relative flex flex-col items-center justify-center">
             <PosterStarterBox />
-            <img
-              data-gsap="starter-mascot"
-              src="/images/mascot-scanner.webp"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="hidden md:block pointer-events-none absolute -right-10 bottom-2 w-40 object-contain rotate-6 will-change-transform"
-            />
+            <div
+              data-gsap="starter-mascot-wrap"
+              className="hidden md:block absolute -right-10 bottom-2 will-change-transform z-20"
+            >
+              <img
+                data-mascot-role="scanner"
+                title="Click me to scan!"
+                src="/images/mascot-scanner.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                draggable={false}
+                className="w-40 object-contain rotate-6 cursor-pointer select-none"
+              />
+            </div>
           </div>
         </section>
 
@@ -268,37 +286,52 @@ export default function HomePage() {
         {/* Bottom full mascot row */}
         <section
           data-gsap="bottom-mascots"
-          aria-hidden="true"
           className="mx-auto flex max-w-5xl items-end justify-center gap-3 sm:gap-8 px-4 pt-2 pb-4"
         >
-          <img
-            data-gsap="bottom-mascot"
-            src="/images/mascot-card.webp"
-            alt=""
-            loading="lazy"
-            className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-3"
-          />
-          <img
-            data-gsap="bottom-mascot"
-            src="/images/mascot-scanner.webp"
-            alt=""
-            loading="lazy"
-            className="mascot-bob w-20 sm:w-32 md:w-36 object-contain rotate-2"
-          />
-          <img
-            data-gsap="bottom-mascot"
-            src="/images/mascot-stamp.webp"
-            alt=""
-            loading="lazy"
-            className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-1"
-          />
-          <img
-            data-gsap="bottom-mascot"
-            src="/images/mascot-printer.webp"
-            alt=""
-            loading="lazy"
-            className="mascot-bob hidden sm:block w-36 md:w-44 object-contain rotate-3"
-          />
+          <div data-gsap="bottom-mascot-wrap">
+            <img
+              data-mascot-role="card"
+              title="Click me to hop!"
+              src="/images/mascot-card.webp"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="w-24 sm:w-40 md:w-44 object-contain -rotate-3 cursor-pointer select-none"
+            />
+          </div>
+          <div data-gsap="bottom-mascot-wrap">
+            <img
+              data-mascot-role="scanner"
+              title="Click me to scan!"
+              src="/images/mascot-scanner.webp"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="w-20 sm:w-32 md:w-36 object-contain rotate-2 cursor-pointer select-none"
+            />
+          </div>
+          <div data-gsap="bottom-mascot-wrap">
+            <img
+              data-mascot-role="stamp"
+              title="Click me to stamp!"
+              src="/images/mascot-stamp.webp"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="w-24 sm:w-40 md:w-44 object-contain -rotate-1 cursor-pointer select-none"
+            />
+          </div>
+          <div data-gsap="bottom-mascot-wrap" className="hidden sm:block">
+            <img
+              data-mascot-role="printer"
+              title="Click me to print!"
+              src="/images/mascot-printer.webp"
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="w-36 md:w-44 object-contain rotate-3 cursor-pointer select-none"
+            />
+          </div>
         </section>
       </main>
       </HomeMotion>
