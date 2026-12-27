@@ -274,29 +274,45 @@ function getUpstashConfig() {
   return null;
 }
 
-async function readUpstash(): Promise<DatabaseSchema | null> {
+async function readUpstash(): Promise<{
+  found: boolean;
+  db: DatabaseSchema | null;
+}> {
   const cfg = getUpstashConfig();
-  if (!cfg) return null;
+  if (!cfg) return { found: false, db: null };
   const res = await fetch(`${cfg.url}/get/${REDIS_KEY}`, {
     headers: { Authorization: `Bearer ${cfg.token}` },
     cache: "no-store",
   });
-  if (!res.ok) return null;
-  const data = (await res.json()) as { result?: string | null };
-  if (!data.result) return null;
-  return JSON.parse(data.result) as DatabaseSchema;
+  if (!res.ok) {
+    throw new Error(`Upstash GET failed with HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as { result?: unknown };
+  if (data.result === null || data.result === undefined) {
+    return { found: false, db: null };
+  }
+  let parsed: unknown = data.result;
+  // Defensively unwrap double-encoded JSON strings written by older versions
+  for (let i = 0; i < 3 && typeof parsed === "string"; i++) {
+    parsed = JSON.parse(parsed);
+  }
+  if (parsed && typeof parsed === "object" && Array.isArray((parsed as DatabaseSchema).programs)) {
+    return { found: true, db: parsed as DatabaseSchema };
+  }
+  return { found: false, db: null };
 }
 
 async function writeUpstash(db: DatabaseSchema): Promise<boolean> {
   const cfg = getUpstashConfig();
   if (!cfg) return false;
-  const res = await fetch(`${cfg.url}/set/${REDIS_KEY}`, {
+  // Official Upstash REST command array format — zero double-JSON encoding bugs
+  const res = await fetch(cfg.url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${cfg.token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(JSON.stringify(db)),
+    body: JSON.stringify(["SET", REDIS_KEY, JSON.stringify(db)]),
     cache: "no-store",
   });
   return res.ok;
@@ -306,15 +322,16 @@ export async function readDb(): Promise<DatabaseSchema> {
   const upstash = getUpstashConfig();
   if (upstash) {
     try {
-      const existing = await readUpstash();
-      if (existing && Array.isArray(existing.programs)) {
+      const { found, db: existing } = await readUpstash();
+      if (found && existing) {
         return existing;
       }
+      // Key genuinely does not exist yet — seed once
       const seeded = createSeedData();
       await writeUpstash(seeded);
       return seeded;
     } catch {
-      // fall through to local/memory
+      // fall through to local/memory if transient network issue
     }
   }
 
