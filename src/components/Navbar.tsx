@@ -15,6 +15,7 @@ interface NavUser {
   id: string;
   email: string;
   name: string;
+  isAdmin?: boolean;
 }
 
 function CenterLinks() {
@@ -110,6 +111,16 @@ function MobileLinks({
       </div>
 
       <div className="mt-4 flex flex-col gap-2.5 pt-3 border-t border-ink/15">
+        {user?.isAdmin && (
+          <Link
+            href="/admin"
+            onClick={onNavigate}
+            className="pressable inline-flex w-full items-center justify-center border border-brand/40 bg-background py-2.5 text-sm font-bold text-brand hover:border-brand"
+          >
+            Admin dashboard
+          </Link>
+        )}
+
         <Link
           href="/builder"
           onClick={onNavigate}
@@ -144,8 +155,17 @@ function MobileLinks({
   );
 }
 
+function NavUserSync({ onRouteChange }: { onRouteChange: (path: string | null) => void }) {
+  const pathname = usePathname();
+  useEffect(() => {
+    onRouteChange(pathname);
+  }, [pathname, onRouteChange]);
+  return null;
+}
+
 export function Navbar() {
   const router = useRouter();
+  const [routeKey, setRouteKey] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState<NavUser | null>(null);
@@ -172,7 +192,7 @@ export function Navbar() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [routeKey]);
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -188,6 +208,9 @@ export function Navbar() {
           : "bg-background border-b border-transparent"
       }`}
     >
+      <Suspense fallback={null}>
+        <NavUserSync onRouteChange={setRouteKey} />
+      </Suspense>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
         {/* Zone 1: Brand lockup */}
         <Link
@@ -221,20 +244,30 @@ export function Navbar() {
               className="skeleton hidden md:inline-block h-8 w-16 rounded-md"
             />
           ) : user ? (
-            <button
-              type="button"
-              onClick={handleLogout}
-              title={`Signed in as ${user.email}. Click to sign out.`}
-              className="pressable hidden md:inline-flex items-center gap-2 border border-ink/20 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
-            >
-              <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-ink text-[11px] font-bold text-surface">
-                {user.name.trim().charAt(0).toUpperCase() || "M"}
-              </span>
-              <span className="max-w-[84px] truncate">
-                {user.name.split(" ")[0]}
-              </span>
-              <LogOutIcon corner="sharp" size={14} className="text-ink/60" />
-            </button>
+            <>
+              {user.isAdmin && (
+                <Link
+                  href="/admin"
+                  className="hidden md:inline-flex items-center border border-brand/40 bg-surface px-2.5 py-1.5 text-xs font-bold text-brand hover:border-brand hover:bg-background"
+                >
+                  Admin
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={handleLogout}
+                title={`Signed in as ${user.email}. Click to sign out.`}
+                className="pressable hidden md:inline-flex items-center gap-2 border border-ink/20 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-ink text-[11px] font-bold text-surface">
+                  {user.name.trim().charAt(0).toUpperCase() || "M"}
+                </span>
+                <span className="max-w-[84px] truncate">
+                  {user.name.split(" ")[0]}
+                </span>
+                <LogOutIcon corner="sharp" size={14} className="text-ink/60" />
+              </button>
+            </>
           ) : (
             <Link
               href="/login"
