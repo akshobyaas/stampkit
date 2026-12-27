@@ -24,14 +24,14 @@ const FEATURE_LIST = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#e1e7e7] text-[#141615] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-background text-ink overflow-x-clip">
       {/* Minimal poster header */}
       <header className="no-print mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-8">
         <Link
           href="/"
-          className="pressable inline-flex items-center gap-2 font-bold text-[#141615]"
+          className="pressable inline-flex items-center gap-2 font-bold text-ink"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#14533d] text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-surface">
             <Stamp className="h-3.5 w-3.5" />
           </span>
           <span className="font-display text-base font-bold tracking-tight">
@@ -45,25 +45,25 @@ export default function HomePage() {
         >
           <Link
             href="/templates"
-            className="text-xs sm:text-sm font-bold text-[#141615] hover:text-[#14533d]"
+            className="text-xs sm:text-sm font-bold text-ink hover:text-brand"
           >
             Templates
           </Link>
           <Link
             href="/dashboard"
-            className="text-xs sm:text-sm font-bold text-[#141615] hover:text-[#14533d]"
+            className="text-xs sm:text-sm font-bold text-ink hover:text-brand"
           >
             Dashboard
           </Link>
           <Link
             href="#pricing"
-            className="hidden sm:inline text-sm font-bold text-[#141615] hover:text-[#14533d]"
+            className="hidden sm:inline text-sm font-bold text-ink hover:text-brand"
           >
             Pricing
           </Link>
           <Link
             href="/builder"
-            className="pressable border-2 border-[#141615] bg-white px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#141615] hover:bg-[#141615] hover:text-white"
+            className="pressable border-2 border-ink bg-surface px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
           >
             Create card
           </Link>
@@ -74,37 +74,37 @@ export default function HomePage() {
         {/* Giant stacked poster hero + tilted ticker tape + 3 mascots */}
         <section className="relative pt-4 pb-16 sm:pt-8 sm:pb-20">
           <div className="mx-auto max-w-4xl px-4 text-center">
-            <div className="mb-1 flex items-center justify-between text-[11px] sm:text-xs font-bold text-[#141615]/70">
+            <div className="mb-1 flex items-center justify-between text-[11px] sm:text-xs font-bold text-ink/70">
               <span>Scan on phones</span>
               <span>Print on paper</span>
             </div>
           </div>
 
-          <h1 className="relative text-center font-poster text-[clamp(3.8rem,13.5vw,9.8rem)] uppercase leading-[0.86] tracking-[-0.045em] text-[#141615] select-none">
+          <h1 className="relative text-center font-poster text-[clamp(3.8rem,13.5vw,9.8rem)] uppercase leading-[0.86] tracking-[-0.045em] text-ink select-none">
             <span className="relative z-0 block px-4">LOYALTY</span>
 
-            {/* Diagonal ticker ribbon locked cleanly between LOYALTY and CARDS */}
+            {/* Diagonal ticker ribbon overlaid across the tight seam */}
             <span
-              className="relative z-10 my-1 sm:my-2 -mx-6 block rotate-[-2.2deg] border-y-2 border-[#141615] bg-white py-2 sm:py-2.5 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
+              className="pointer-events-none absolute inset-x-0 top-[48%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-surface py-1.5 sm:py-2 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
               aria-hidden="true"
             >
-              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-poster text-[11px] sm:text-xs uppercase tracking-[0.09em] text-[#141615]">
+              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-poster text-[11px] sm:text-xs uppercase tracking-[0.09em] text-ink">
                 {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
                   (word, idx) => (
                     <span key={idx} className="inline-flex items-center gap-8">
                       <span>{word}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#14533d]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                     </span>
                   )
                 )}
               </span>
             </span>
 
-            <span className="relative z-0 block px-4">CARDS</span>
+            <span className="relative z-0 block px-4 mt-1">CARDS</span>
           </h1>
 
           {/* 3 StampKit Mascots */}
-          <div className="relative z-0 mx-auto mt-8 sm:mt-12 grid max-w-4xl grid-cols-3 items-end gap-2 sm:gap-6 px-4">
+          <div className="relative z-0 mx-auto mt-6 sm:mt-8 grid max-w-4xl grid-cols-3 items-end gap-2 sm:gap-6 px-4">
             <div className="flex justify-center">
               <img
                 src="/images/mascot-card.png"

@@ -21,17 +21,17 @@ export function PosterStarterBox() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative z-10 mx-auto w-full max-w-md border-2 border-[#141615] bg-white p-6 sm:p-8 text-center"
+      className="relative z-10 mx-auto w-full max-w-md border-2 border-ink bg-surface p-6 sm:p-8 text-center"
     >
-      <p className="text-[11px] font-semibold text-[#141615]/70">
+      <p className="text-[11px] font-semibold text-ink/70">
         Free to start · No app required
       </p>
-      <h2 className="mt-1.5 font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-tight text-[#141615]">
+      <h2 className="mt-1.5 font-poster text-3xl sm:text-4xl uppercase leading-[0.95] tracking-tight text-ink">
         Build your
         <br />
         loyalty card
       </h2>
-      <p className="mt-2.5 text-xs leading-relaxed text-[#141615]/70">
+      <p className="mt-2.5 text-xs leading-relaxed text-ink/70">
         Type your shop name and pick a card type to open the studio with your
         first draft ready to print or scan.
       </p>
@@ -47,7 +47,7 @@ export function PosterStarterBox() {
           onChange={(e) => setBusinessName(e.target.value)}
           placeholder="YOUR SHOP NAME"
           maxLength={60}
-          className="w-full border-2 border-[#141615] bg-white px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#141615] placeholder:text-[#141615]/45 focus:border-[#14533d] focus:outline-none"
+          className="w-full border-2 border-ink bg-surface px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none"
         />
 
         <div
@@ -69,10 +69,10 @@ export function PosterStarterBox() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCardType(id)}
-                className={`pressable border-2 border-[#141615] py-2 text-[11px] font-bold uppercase tracking-wider ${
+                className={`pressable border-2 border-ink py-2 text-[11px] font-bold uppercase tracking-wider ${
                   active
-                    ? "bg-[#14533d] text-white"
-                    : "bg-white text-[#141615] hover:bg-[#e1e7e7] active:bg-[#14533d] active:text-white"
+                    ? "bg-brand text-surface"
+                    : "bg-surface text-ink hover:bg-background active:bg-brand active:text-surface"
                 }`}
               >
                 {label}
@@ -83,7 +83,7 @@ export function PosterStarterBox() {
 
         <button
           type="submit"
-          className="pressable w-full border-2 border-[#141615] bg-[#141615] py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#14533d]"
+          className="pressable w-full border-2 border-ink bg-ink py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-surface hover:bg-brand"
         >
           Open card studio
         </button>

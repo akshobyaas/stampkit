@@ -89,7 +89,12 @@ function AuthLink() {
   };
 
   if (!loaded) {
-    return <span className="h-8 w-16" aria-hidden="true" />;
+    return (
+      <span
+        aria-hidden="true"
+        className="skeleton h-8 w-16 rounded-lg inline-block"
+      />
+    );
   }
 
   if (user) {

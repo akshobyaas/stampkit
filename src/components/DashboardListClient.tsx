@@ -19,16 +19,43 @@ export function DashboardListClient() {
   const [programs, setPrograms] = useState<PublicProgram[]>([]);
   const [signedIn, setSignedIn] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const loadPrograms = () => {
+    fetch("/api/programs", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        setPrograms(data.programs || []);
+        setSignedIn(Boolean(data.signedIn));
+        setError(null);
+      })
+      .catch(() => {
+        setError("Could not load loyalty programs. Please check your connection and retry.");
+      })
+      .finally(() => setLoading(false));
+  };
 
   useEffect(() => {
     let active = true;
     fetch("/api/programs", { cache: "no-store" })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (active) {
           setPrograms(data.programs || []);
           setSignedIn(Boolean(data.signedIn));
+          setError(null);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setError("Could not load loyalty programs. Please check your connection and retry.");
         }
       })
       .finally(() => {
@@ -56,6 +83,31 @@ export function DashboardListClient() {
 
   if (loading) {
     return <DashboardListSkeleton />;
+  }
+
+  if (error) {
+    return (
+      <div
+        role="alert"
+        className="rounded-2xl border-2 border-ink bg-surface p-8 text-center space-y-3"
+      >
+        <p className="text-base font-extrabold text-ink">
+          Unable to load programs
+        </p>
+        <p className="text-sm text-ink-muted">{error}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setLoading(true);
+            setError(null);
+            loadPrograms();
+          }}
+          className="pressable inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-ink"
+        >
+          Try again
+        </button>
+      </div>
+    );
   }
 
   if (programs.length === 0) {
