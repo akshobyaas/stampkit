@@ -52,8 +52,8 @@ export default function PrivacyPage() {
               StampKit sets only one <strong>essential</strong>{" "}
               <code className="font-mono text-xs">HttpOnly</code> session cookie
               to keep merchants signed in. StampKit does not set advertising
-              advertising cookies, third-party trackers, or analytics scripts by
-              default, so no cookie consent banner is required.
+              cookies, third-party trackers, or analytics scripts by default, so
+              no cookie consent banner is required.
             </p>
           </section>
 
