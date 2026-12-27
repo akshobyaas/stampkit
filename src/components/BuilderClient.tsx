@@ -119,6 +119,7 @@ export function BuilderClient() {
   const [staffPin, setStaffPin] = useState("");
   const [hasExistingPin, setHasExistingPin] = useState(false);
   const [clearPin, setClearPin] = useState(false);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(Boolean(editId));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -380,8 +381,37 @@ export function BuilderClient() {
     reader.readAsDataURL(file);
   };
 
+  // Check merchant session so guests know sign-in is required to publish
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : { user: null }))
+      .then((data) => {
+        if (active) setSignedIn(Boolean(data.user));
+      })
+      .catch(() => {
+        if (active) setSignedIn(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const redirectToSignInWithDraft = () => {
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(design));
+    } catch {
+      // ignore storage errors
+    }
+    router.push("/login?next=/builder");
+  };
+
   const handleSave = async () => {
     setError(null);
+    if (!editId && signedIn === false) {
+      redirectToSignInWithDraft();
+      return;
+    }
     if (!design.businessName.trim()) {
       setError("Please enter a business name.");
       setTab("brand");
@@ -414,6 +444,10 @@ export function BuilderClient() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
+      if (res.status === 401 && !editId) {
+        redirectToSignInWithDraft();
+        return;
+      }
       if (!res.ok) {
         setError(data?.error || "Failed to save loyalty card.");
         return;
@@ -1183,13 +1217,22 @@ export function BuilderClient() {
               ) : (
                 <Save className="h-4 w-4" />
               )}
-              {editId ? "Save changes" : "Publish program"}
+              {editId
+                ? "Save changes"
+                : signedIn === false
+                  ? "Sign in to publish"
+                  : "Publish program"}
             </button>
-            {!editId && draftSavedAt && (
+            {!editId && signedIn === false ? (
+              <p className="text-center text-[11px] font-medium text-ink/70">
+                Your draft stays saved in this browser so you can publish right
+                after signing in.
+              </p>
+            ) : !editId && draftSavedAt ? (
               <p className="text-center text-[10.5px] font-medium text-ink-muted">
                 Auto-saved draft at {draftSavedAt}
               </p>
-            )}
+            ) : null}
           </div>
         </div>
       </div>

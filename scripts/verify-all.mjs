@@ -175,6 +175,13 @@ try {
   });
 
   await test("Private merchant isolation (GET list, cards/events redaction, 403 mutations)", async () => {
+    // Signed-out POST /api/programs must return 401
+    const guestPost = await req("/api/programs", {
+      method: "POST",
+      body: baseDesign({ businessName: "Unauthed Attempt" }),
+    });
+    assert.equal(guestPost.status, 401);
+
     const pA = await req("/api/programs", {
       method: "POST",
       body: baseDesign({ businessName: "Alice Secret Cafe" }),
@@ -287,6 +294,7 @@ try {
   await test("Points card earn/cap/redeem & Punch pass check-in/renew", async () => {
     const pts = await req("/api/programs", {
       method: "POST",
+      jar: jarA,
       body: baseDesign({
         businessName: "QA Points",
         programType: "points",
@@ -341,6 +349,7 @@ try {
     // Punch pass
     const punch = await req("/api/programs", {
       method: "POST",
+      jar: jarA,
       body: baseDesign({
         businessName: "QA Punch",
         programType: "punch",
@@ -365,6 +374,7 @@ try {
   await test("Concurrency stress: 20 simultaneous +1 stamps produce exact count 20", async () => {
     const prog = await req("/api/programs", {
       method: "POST",
+      jar: jarA,
       body: baseDesign({
         businessName: "QA Stress Test",
         programType: "points",

@@ -16,6 +16,12 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const session = await getServerSession();
+    if (!session) {
+      return NextResponse.json(
+        { error: "Sign in to publish your loyalty program." },
+        { status: 401 }
+      );
+    }
     const body = await req.json();
     const parsed = programDesignSchema.safeParse(body);
     if (!parsed.success) {
@@ -30,7 +36,7 @@ export async function POST(req: Request) {
 
     const created = await createProgram({
       ...parsed.data,
-      ownerId: session?.userId ?? null,
+      ownerId: session.userId,
     });
     const db = await readDb();
     return NextResponse.json(

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
 import {
   SegmentedControl,
@@ -12,6 +12,13 @@ import { LogIn, UserPlus } from "lucide-react";
 
 export function AuthClient() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get("next") || "";
+  const safeNext =
+    nextParam.startsWith("/") && !nextParam.startsWith("//")
+      ? nextParam
+      : "/dashboard";
+  const fromBuilder = safeNext.startsWith("/builder");
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -39,7 +46,7 @@ export function AuthClient() {
         setError(data?.error || "Could not complete request.");
         return;
       }
-      router.push("/dashboard");
+      router.push(safeNext);
       router.refresh();
     } catch {
       setError("Network error. Please try again.");
@@ -57,7 +64,7 @@ export function AuthClient() {
         setError("Could not start demo session.");
         return;
       }
-      router.push("/dashboard");
+      router.push(safeNext);
       router.refresh();
     } catch {
       setError("Network error. Please try again.");
@@ -81,6 +88,12 @@ export function AuthClient() {
 
       <div className="border-2 border-ink bg-surface p-6">
         <div className="space-y-5">
+          {fromBuilder && (
+            <div className="border border-brand bg-background px-3.5 py-2.5 text-xs font-semibold text-ink">
+              Sign in or create a free account to publish your draft card. It
+              stays saved right where you left off.
+            </div>
+          )}
           <SegmentedControl
             label="Account mode"
             value={mode}
