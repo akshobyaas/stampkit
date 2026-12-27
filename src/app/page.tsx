@@ -307,30 +307,30 @@ export default function HomePage() {
           </p>
         </section>
 
-        {/* Bottom peeking mascot row anchored flush to bottom edge */}
+        {/* Bottom full mascot row */}
         <section
           aria-hidden="true"
-          className="mx-auto flex max-w-5xl items-end justify-center gap-2 sm:gap-6 px-4 pt-2 overflow-hidden leading-none"
+          className="mx-auto flex max-w-5xl items-end justify-center gap-3 sm:gap-8 px-4 pt-2 pb-10"
         >
           <img
             src="/images/mascot-card.png"
             alt=""
-            className="w-28 sm:w-44 md:w-52 translate-y-[26%] object-contain -rotate-3"
+            className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-3"
           />
           <img
             src="/images/mascot-scanner.png"
             alt=""
-            className="w-24 sm:w-36 md:w-44 translate-y-[22%] object-contain rotate-2"
+            className="mascot-bob w-20 sm:w-32 md:w-36 object-contain rotate-2"
           />
           <img
             src="/images/mascot-stamp.png"
             alt=""
-            className="w-28 sm:w-44 md:w-52 translate-y-[26%] object-contain -rotate-1"
+            className="mascot-bob w-24 sm:w-40 md:w-44 object-contain -rotate-1"
           />
           <img
             src="/images/mascot-printer.png"
             alt=""
-            className="hidden sm:block w-40 md:w-52 translate-y-[26%] object-contain rotate-3"
+            className="mascot-bob hidden sm:block w-36 md:w-44 object-contain rotate-3"
           />
         </section>
       </main>
