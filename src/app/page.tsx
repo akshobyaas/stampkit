@@ -80,7 +80,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <h1 className="relative text-center font-poster text-[clamp(3.6rem,13vw,9.2rem)] uppercase leading-[0.88] tracking-[-0.03em] text-[#141615] select-none">
+          <h1 className="relative text-center font-poster text-[clamp(3.8rem,13.5vw,9.8rem)] uppercase leading-[0.86] tracking-[-0.045em] text-[#141615] select-none">
             <span className="relative z-0 block px-4">LOYALTY</span>
 
             {/* Diagonal ticker ribbon locked cleanly between LOYALTY and CARDS */}
@@ -124,7 +124,7 @@ export default function HomePage() {
             <div className="flex justify-center">
               <img
                 src="/images/mascot-scanner.png"
-                alt="Friendly retro phone QR scanner mascot"
+                alt="Friendly modern smartphone QR scanner mascot"
                 loading="eager"
                 className="mascot-bob w-full max-w-[215px] object-contain rotate-3"
               />
@@ -242,7 +242,7 @@ export default function HomePage() {
               <div className="text-xs font-bold uppercase tracking-wider text-[#141615]/70">
                 Single shop
               </div>
-              <div className="mt-1 font-poster text-4xl text-[#141615]">$0</div>
+              <div className="mt-1 font-poster text-4xl text-[#141615]">₹0</div>
               <p className="mt-2 text-xs leading-relaxed text-[#141615]/75">
                 All 12 templates, stamps, points, punch passes, A4 and Letter
                 PDF sheets, unique-QR batches, scanner, and CSV export.
@@ -260,7 +260,7 @@ export default function HomePage() {
                 Hosted Pro (planned)
               </div>
               <div className="mt-1 font-poster text-4xl text-[#141615]">
-                $12
+                ₹499
                 <span className="ml-1 font-sans text-sm font-semibold text-[#141615]/70">
                   /mo
                 </span>
@@ -279,7 +279,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-12 text-center text-xs font-medium text-[#141615]/70">
-            Built by <strong className="text-[#141615]">Akshobhya</strong> ·{" "}
+            Built by <strong className="text-[#141615]">Akshobya</strong> ·{" "}
             <Link href="/templates" className="underline hover:text-[#141615]">
               Templates
             </Link>{" "}
