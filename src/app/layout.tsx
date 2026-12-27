@@ -9,6 +9,7 @@ import {
   Plus_Jakarta_Sans,
   Space_Grotesk,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { AstryxProvider } from "@/components/AstryxProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -98,6 +99,7 @@ export default function RootLayout({
           </a>
           {children}
         </AstryxProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -51,9 +51,12 @@ export default function PrivacyPage() {
             <p>
               StampKit sets only one <strong>essential</strong>{" "}
               <code className="font-mono text-xs">HttpOnly</code> session cookie
-              to keep merchants signed in. StampKit does not set advertising
-              cookies, third-party trackers, or analytics scripts by default, so
-              no cookie consent banner is required.
+              to keep merchants signed in. StampKit uses{" "}
+              <strong>Vercel Web Analytics</strong> to count aggregate,
+              cookieless page views without storing personal identifiers or
+              tracking visitors across websites. Because no advertising or
+              non-essential cookies are used, no cookie consent banner is
+              required.
             </p>
           </section>
 
