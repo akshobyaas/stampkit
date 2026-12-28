@@ -224,8 +224,14 @@ export function Navbar() {
         {/* Zone 1: Brand lockup */}
         <Link
           href="/"
-          onClick={() => setMenuOpen(false)}
-          className="pressable inline-flex items-center shrink-0"
+          onClick={(e) => {
+            setMenuOpen(false);
+            if (routeKey === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="pressable inline-flex items-center shrink-0 transition-transform duration-150 hover:scale-[1.03] active:scale-90 active:-rotate-3"
           aria-label="StampKit Home"
         >
           <img
