@@ -80,11 +80,11 @@ export function NfcShareBox({
   return (
     <div className="mt-3 w-full rounded-xl border border-line bg-surface-muted/50 p-3 text-left space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-ink">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink">
           <SmartphoneIcon corner="sharp" size={13} className="text-brand" />
           Tap-to-join NFC &amp; WhatsApp
         </span>
-        <span className="font-mono text-[9.5px] font-bold text-ink-muted">
+        <span className="font-mono text-xs font-bold text-ink-muted">
           Optional
         </span>
       </div>
@@ -93,7 +93,7 @@ export function NfcShareBox({
         <button
           type="button"
           onClick={handleCopyNfc}
-          className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-bold text-ink hover:border-ink"
+          className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
         >
           {nfcCopied ? (
             <CheckIcon corner="sharp" size={12} className="text-brand" />
@@ -108,7 +108,7 @@ export function NfcShareBox({
             type="button"
             disabled={writing}
             onClick={handleWriteNfc}
-            className="pressable inline-flex items-center gap-1 rounded-lg border border-brand bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-ink hover:border-ink disabled:opacity-60"
+            className="pressable inline-flex items-center gap-1 rounded-lg border border-brand bg-brand px-2.5 py-1.5 text-xs font-bold text-white hover:bg-ink hover:border-ink disabled:opacity-60"
           >
             <SmartphoneIcon corner="sharp" size={12} />
             {writing ? "Tap tag now..." : "Write NFC tag"}
@@ -119,14 +119,14 @@ export function NfcShareBox({
           href={waHref}
           target="_blank"
           rel="noreferrer"
-          className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-bold text-ink hover:border-ink"
+          className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
         >
           <ShareIcon corner="sharp" size={12} />
           WhatsApp
         </a>
       </div>
 
-      <p className="text-[10.5px] leading-snug text-ink-muted">
+      <p className="text-xs leading-snug text-ink-muted">
         {status ||
           (nfcSupported
             ? "Tap Write NFC tag to program any ₹15–₹30 NTAG213/215 counter sticker."

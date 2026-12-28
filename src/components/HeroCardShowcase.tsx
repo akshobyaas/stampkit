@@ -60,7 +60,7 @@ export function HeroCardShowcase() {
               );
             })}
           </div>
-          <span className="hidden sm:inline font-mono text-[11px] font-medium text-ink-muted">
+          <span className="hidden sm:inline font-mono text-xs font-medium text-ink-muted">
             3.5&quot; × 2&quot;
           </span>
         </div>

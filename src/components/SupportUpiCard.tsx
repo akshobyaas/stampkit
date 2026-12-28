@@ -75,7 +75,7 @@ export function SupportUpiCard() {
             Chip in with UPI
           </h2>
         </div>
-        <span className="font-mono text-[11px] font-bold text-ink/60">
+        <span className="font-mono text-xs font-bold text-ink/60">
           Zero fees · Direct to builder
         </span>
       </div>
@@ -121,7 +121,7 @@ export function SupportUpiCard() {
             lightColor="#FFFFFF"
             alt={`UPI QR code for ${UPI_ID}${selectedAmount ? ` (${selectedAmount} INR)` : ""}`}
           />
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink/65">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink/65">
             <QrCodeIcon corner="sharp" size={12} />
             {selectedAmount ? `Scan to pay ₹${selectedAmount}` : "Scan with any UPI app"}
           </span>
@@ -129,7 +129,7 @@ export function SupportUpiCard() {
 
         <div className="space-y-4 min-w-0">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-ink/60">
+            <p className="text-xs font-bold uppercase tracking-wider text-ink/60">
               UPI ID
             </p>
             <div className="mt-1.5 flex items-center gap-2">
@@ -180,7 +180,7 @@ export function SupportUpiCard() {
             </a>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-ink/60">
+          <p className="text-xs leading-relaxed text-ink/60">
             Works with Google Pay, PhonePe, Paytm, BHIM, and any UPI app.
             Completely optional — StampKit stays free either way.
           </p>

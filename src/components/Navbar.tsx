@@ -273,7 +273,7 @@ export function Navbar() {
                 title={`Account settings (${user.email})`}
                 className="pressable hidden md:inline-flex items-center gap-2 border border-ink/20 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink"
               >
-                <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-ink text-[11px] font-bold text-surface">
+                <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-ink text-xs font-bold text-surface">
                   {user.name.trim().charAt(0).toUpperCase() || "M"}
                 </span>
                 <span className="max-w-[84px] truncate">

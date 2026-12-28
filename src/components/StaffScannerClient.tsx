@@ -516,7 +516,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   {activeCard.shortCode}
                 </span>
                 {activeCard.isClaimed === false && (
-                  <span className="rounded-md border border-ink/25 bg-surface px-2 py-0.5 text-[11px] font-bold text-ink">
+                  <span className="rounded-md border border-ink/25 bg-surface px-2 py-0.5 text-xs font-bold text-ink">
                     Printed · Unclaimed
                   </span>
                 )}
@@ -774,13 +774,13 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                           <div className="text-xs font-bold text-ink truncate">
                             {m.customerName}
                           </div>
-                          <div className="font-mono text-[10.5px] text-ink-muted">
+                          <div className="font-mono text-xs text-ink-muted">
                             {m.shortCode}
                             {phoneTail ? ` · ••••${phoneTail}` : ""}
                           </div>
                         </div>
                         <span
-                          className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold shrink-0 ${
+                          className={`rounded-full px-2 py-0.5 font-mono text-xs font-bold shrink-0 ${
                             ready
                               ? "bg-brand text-white"
                               : "bg-surface text-ink border border-line"

@@ -23,7 +23,7 @@ export function PosterStarterBox() {
       onSubmit={handleSubmit}
       className="relative z-10 mx-auto w-full max-w-md border-2 border-ink border-t-[6px] border-t-brand bg-surface p-6 sm:p-8 text-center"
     >
-      <p className="text-[11px] font-bold text-brand">
+      <p className="text-xs font-bold text-brand">
         Free to start · No app required
       </p>
       <h2 className="mt-2 font-poster text-2xl sm:text-3xl leading-[1.32] tracking-tight text-ink">

@@ -163,10 +163,10 @@ export function DashboardListClient() {
                 <h2 className="font-poster text-xl leading-tight tracking-tight text-ink truncate">
                   {program.businessName}
                 </h2>
-                <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-ink shrink-0">
+                <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-xs font-bold uppercase text-ink shrink-0">
                   {program.category}
                 </span>
-                <span className="border border-brand/30 bg-surface px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-brand shrink-0">
+                <span className="border border-brand/30 bg-surface px-2 py-0.5 font-mono text-xs font-bold uppercase text-brand shrink-0">
                   {program.cardMode === "print" ? "Printable" : "Digital QR"}
                 </span>
               </div>
@@ -207,7 +207,7 @@ export function DashboardListClient() {
 
           <dl className="mb-4 grid grid-cols-3 gap-2 border-2 border-ink/15 bg-background/60 p-3 text-center">
             <div>
-              <dt className="text-[10.5px] font-bold uppercase tracking-wider text-ink/60">
+              <dt className="text-xs font-bold uppercase tracking-wider text-ink/60">
                 Members
               </dt>
               <dd className="mt-0.5 font-poster text-xl text-ink tabular-nums">
@@ -215,13 +215,13 @@ export function DashboardListClient() {
               </dd>
             </div>
             <div>
-              <dt className="text-[10.5px] font-bold uppercase tracking-wider text-ink/60">Stamps</dt>
+              <dt className="text-xs font-bold uppercase tracking-wider text-ink/60">Stamps</dt>
               <dd className="mt-0.5 font-poster text-xl text-ink tabular-nums">
                 {program.stats?.totalStamps ?? 0}
               </dd>
             </div>
             <div>
-              <dt className="text-[10.5px] font-bold uppercase tracking-wider text-ink/60">
+              <dt className="text-xs font-bold uppercase tracking-wider text-ink/60">
                 Redeemed
               </dt>
               <dd className="mt-0.5 inline-flex items-center justify-center gap-1 font-poster text-xl text-brand tabular-nums">
@@ -235,13 +235,13 @@ export function DashboardListClient() {
             <div className="mt-auto grid grid-cols-2 gap-2">
               <Link
                 href={`/dashboard/${program.id}`}
-                className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
+                className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
               >
                 Manage
               </Link>
               <Link
                 href={`/dashboard/${program.id}/print`}
-                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
+                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
               >
                 <PrinterIcon corner="sharp" size={14} />
                 Print PDF
@@ -251,20 +251,20 @@ export function DashboardListClient() {
             <div className="mt-auto grid grid-cols-3 gap-2">
               <Link
                 href={`/dashboard/${program.id}`}
-                className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
+                className="pressable inline-flex items-center justify-center border-2 border-ink bg-ink px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-brand"
               >
                 Manage
               </Link>
               <Link
                 href={`/dashboard/${program.id}/print`}
-                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-surface px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
+                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-surface px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
               >
                 <PrinterIcon corner="sharp" size={14} />
                 Poster
               </Link>
               <Link
                 href={`/dashboard/${program.id}/scan`}
-                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
+                className="pressable inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
               >
                 <ScanIcon corner="sharp" size={14} />
                 Scan

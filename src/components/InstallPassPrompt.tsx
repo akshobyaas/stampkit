@@ -76,11 +76,11 @@ export function InstallPassPrompt({ businessName }: { businessName: string }) {
             Save {businessName} to your phone
           </p>
           {deferredPrompt ? (
-            <p className="mt-0.5 text-[11px] text-ink-muted">
+            <p className="mt-0.5 text-xs text-ink-muted">
               Add this pass to your home screen for instant counter scanning.
             </p>
           ) : (
-            <p className="mt-0.5 text-[11px] text-ink-muted">
+            <p className="mt-0.5 text-xs text-ink-muted">
               Tap <strong>Share</strong> then <strong>Add to Home Screen</strong>{" "}
               to keep your pass one tap away.
             </p>
@@ -89,7 +89,7 @@ export function InstallPassPrompt({ businessName }: { businessName: string }) {
             <button
               type="button"
               onClick={handleInstall}
-              className="pressable mt-2 inline-flex items-center rounded-lg bg-brand px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand-dark"
+              className="pressable mt-2 inline-flex items-center rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-dark"
             >
               Add to home screen
             </button>

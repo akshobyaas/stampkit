@@ -60,7 +60,7 @@ export function TemplatesClient() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(cat)}
-                className={`pressable border px-2.5 py-1.5 text-[11px] font-bold ${
+                className={`pressable border px-2.5 py-1.5 text-xs font-bold ${
                   active
                     ? "border-ink bg-ink text-surface"
                     : "border-ink/25 bg-surface text-ink hover:border-ink hover:bg-background"
@@ -128,11 +128,11 @@ export function TemplatesClient() {
                       <h2 className="font-poster text-lg leading-tight tracking-tight text-ink">
                         {tpl.name}
                       </h2>
-                      <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-ink/60">
+                      <p className="mt-0.5 text-xs font-bold uppercase tracking-wider text-ink/60">
                         {tpl.category}
                       </p>
                     </div>
-                    <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-[10.5px] font-bold text-ink shrink-0">
+                    <span className="border border-ink/25 bg-background px-2 py-0.5 font-mono text-xs font-bold text-ink shrink-0">
                       {tpl.design.programType === "points"
                         ? `${tpl.design.targetPoints || 100} pts`
                         : tpl.design.programType === "punch"
@@ -148,7 +148,7 @@ export function TemplatesClient() {
                   <div className="mt-4 flex items-center gap-2 pt-3 border-t border-ink/15">
                     <Link
                       href={`/builder?template=${tpl.id}`}
-                      className="pressable flex-1 inline-flex items-center justify-center border-2 border-ink bg-brand px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
+                      className="pressable flex-1 inline-flex items-center justify-center border-2 border-ink bg-brand px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-surface hover:bg-ink"
                     >
                       Use template
                     </Link>
@@ -160,7 +160,7 @@ export function TemplatesClient() {
                           ? `Show front of ${tpl.name}`
                           : `Show QR back of ${tpl.name}`
                       }
-                      className="pressable inline-flex items-center gap-1 border-2 border-ink bg-surface px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
+                      className="pressable inline-flex items-center gap-1 border-2 border-ink bg-surface px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-ink hover:bg-ink hover:text-surface"
                     >
                       <RotateCcwIcon corner="sharp" size={14} />
                       {isBack ? "Front" : "Back"}

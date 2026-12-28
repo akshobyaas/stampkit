@@ -425,7 +425,7 @@ export function AuthClient() {
               isDisabled={busy}
               onClick={handleDemo}
             />
-            <p className="text-center font-mono text-[11px] text-ink-muted">
+            <p className="text-center font-mono text-xs text-ink-muted">
               demo@stampkit.app / stampkit123
             </p>
           </div>

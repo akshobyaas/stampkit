@@ -178,7 +178,7 @@ export function CustomerCardClient({ token }: { token: string }) {
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+          <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
             {isUnclaimed
               ? `Printed card · ${card.shortCode}`
               : `Digital Pass · ${card.customerName}`}
@@ -346,7 +346,7 @@ export function CustomerCardClient({ token }: { token: string }) {
         {(program.doubleStampDay || program.expiryDate) && (
           <div className="mt-3 flex flex-wrap justify-center gap-1.5">
             {program.doubleStampDay && (
-              <span className="rounded-md border border-brand/30 bg-background px-2 py-0.5 text-[10.5px] font-bold text-brand">
+              <span className="rounded-md border border-brand/30 bg-background px-2 py-0.5 text-xs font-bold text-brand">
                 {new Date().toLocaleDateString("en-US", { weekday: "short" }) ===
                 program.doubleStampDay
                   ? "Today is 2× stamp day!"
@@ -354,7 +354,7 @@ export function CustomerCardClient({ token }: { token: string }) {
               </span>
             )}
             {program.expiryDate && (
-              <span className="rounded-md border border-line bg-background px-2 py-0.5 text-[10.5px] font-bold text-ink-muted">
+              <span className="rounded-md border border-line bg-background px-2 py-0.5 text-xs font-bold text-ink-muted">
                 Valid until {program.expiryDate}
               </span>
             )}
@@ -419,7 +419,7 @@ export function CustomerCardClient({ token }: { token: string }) {
                 </span>
                 <div className="flex items-center gap-2 shrink-0">
                   <span
-                    className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                    className={`rounded-full px-2 py-0.5 font-mono text-xs font-bold ${
                       ev.type === "redeem"
                         ? "bg-brand text-white"
                         : ev.type === "stamp"
@@ -437,7 +437,7 @@ export function CustomerCardClient({ token }: { token: string }) {
                           ? "CLAIM"
                           : "JOIN"}
                   </span>
-                  <span className="text-[10px] text-ink-muted">
+                  <span className="text-xs text-ink-muted">
                     {formatRelativeTime(ev.createdAt)}
                   </span>
                 </div>
@@ -475,7 +475,7 @@ export function CustomerCardClient({ token }: { token: string }) {
           </div>
         )}
         {program.terms && (
-          <p className="pt-2 border-t border-line/60 text-[11px] leading-relaxed opacity-80">
+          <p className="pt-2 border-t border-line/60 text-xs leading-relaxed opacity-80">
             {program.terms}
           </p>
         )}

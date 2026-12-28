@@ -5,7 +5,7 @@ import { CopyrightYear } from "@/components/CopyrightYear";
 export function Footer() {
   return (
     <footer className="no-print mx-auto w-full max-w-5xl px-4 py-8 text-center">
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-ink/70">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm font-medium text-ink/70">
         <span>
           &copy;{" "}
           <Suspense fallback={<span>2026</span>}>

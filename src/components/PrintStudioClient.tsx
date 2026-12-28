@@ -380,7 +380,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                       key={val}
                       type="button"
                       onClick={() => setCardSize(val)}
-                      className={`pressable rounded-xl border px-2.5 py-2 text-[11px] font-bold ${
+                      className={`pressable rounded-xl border px-2.5 py-2 text-xs font-bold ${
                         cardSize === val
                           ? "border-brand bg-brand/5 text-brand"
                           : "border-line text-ink-muted hover:text-ink"
@@ -390,7 +390,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                     </button>
                   ))}
                 </div>
-                <p className="mt-1 text-[10.5px] text-ink-muted">
+                <p className="mt-1 text-xs text-ink-muted">
                   {sizeSpec.label}: {sizeSpec.mmLabel} ({sizeSpec.widthPx} ×{" "}
                   {sizeSpec.heightPx} px at 300 DPI)
                 </p>
@@ -540,7 +540,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
           {/* Visual sheet preview (exact 8-up A4 / 10-up Letter layout) */}
           <div className="lg:col-span-7 rounded-2xl border border-line bg-paper-grid p-6 flex justify-center">
             <div className="w-full max-w-sm rounded-md border border-line bg-white p-4 shadow-md">
-              <div className="mb-2 flex items-center justify-between font-mono text-[9px] text-ink-muted">
+              <div className="mb-2 flex items-center justify-between font-mono text-xs text-ink-muted">
                 <span>{paperSize.toUpperCase()} FRONT SHEET</span>
                 <span>{cardsPerSheet}-UP · 100% SCALE</span>
               </div>
@@ -595,7 +595,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                   </div>
                 ))}
               </div>
-              <p className="mt-2.5 text-center font-mono text-[9px] text-ink-muted">
+              <p className="mt-2.5 text-center font-mono text-xs text-ink-muted">
                 Exact {cardsPerSheet}-up grid (2 × {sheetRows}) · {sizeSpec.shortLabel}
                 {sheetMode === "batch" && sheetCount > 1
                   ? ` × ${sheetCount} sheets = ${totalBatchCards} unique cards`
@@ -623,14 +623,14 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                       <span className="text-sm font-bold text-ink truncate">
                         {b.label}
                       </span>
-                      <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[10.5px] font-semibold text-ink-muted border border-line">
+                      <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-xs font-semibold text-ink-muted border border-line">
                         {b.paperSize.toUpperCase()} · {b.count} cards
                       </span>
-                      <span className="text-[11px] text-ink-muted">
+                      <span className="text-xs text-ink-muted">
                         {formatRelativeTime(b.createdAt)}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2.5 text-[11px] text-ink-muted">
+                    <div className="flex items-center gap-2.5 text-xs text-ink-muted">
                       <div className="h-1.5 w-24 overflow-hidden rounded-full bg-line">
                         <div
                           className="h-full rounded-full bg-success"
@@ -651,7 +651,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                       type="button"
                       disabled={busyKey !== null}
                       onClick={() => handleRedownloadBatch(b, "pdf")}
-                      className="pressable inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand disabled:opacity-60"
+                      className="pressable inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white hover:bg-brand disabled:opacity-60"
                     >
                       {busyKey === `${b.id}-pdf` ? (
                         <LoaderIcon corner="sharp" size={12} className="animate-spin" />
@@ -664,7 +664,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                       type="button"
                       disabled={busyKey !== null}
                       onClick={() => handleRedownloadBatch(b, "csv")}
-                      className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-[11px] font-bold text-ink hover:bg-surface-muted disabled:opacity-60"
+                      className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-muted disabled:opacity-60"
                     >
                       <FileTextIcon corner="sharp" size={12} />
                       CSV
@@ -675,7 +675,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                         disabled={busyKey !== null}
                         onClick={() => handleDeleteUnclaimed(b)}
                         aria-label={`Remove unclaimed cards from ${b.label}`}
-                        className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink-muted hover:border-ink hover:bg-ink hover:text-white"
+                        className="pressable inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink-muted hover:border-ink hover:bg-ink hover:text-white"
                       >
                         <TrashIcon corner="sharp" size={12} />
                         Clean
@@ -735,7 +735,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-ink-muted">
+              <p className="text-xs text-ink-muted">
                 {posterFormat === "tent"
                   ? "Prints two panels on A4 with a dashed center fold line for free-standing table tents."
                   : `High-resolution ${posterFormat.toUpperCase()} poster linking directly to /join/${program.slug}.`}
@@ -787,7 +787,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                 >
                   {program.businessName}
                 </div>
-                <div className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                <div className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
                   Loyalty Rewards Club
                 </div>
                 <div
@@ -797,7 +797,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                   {program.rewardTitle}
                 </div>
                 <div
-                  className="mt-1 text-[11px]"
+                  className="mt-1 text-xs"
                   style={{ color: program.primaryColor }}
                 >
                   Collect {program.stampsRequired} stamps to unlock
@@ -815,7 +815,7 @@ export function PrintStudioClient({ programId }: { programId: string }) {
                 </div>
 
                 <div
-                  className="rounded-full px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white"
+                  className="rounded-full px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white"
                   style={{ backgroundColor: program.accentColor }}
                 >
                   Scan to join free

@@ -34,7 +34,7 @@ export default function HomePage() {
         {/* Giant stacked poster hero + tilted ticker tape + 3 mascots */}
         <section data-gsap="hero-section" className="relative pt-4 pb-16 sm:pt-8 sm:pb-20">
           <div className="mx-auto max-w-4xl px-4 text-center">
-            <div className="mb-1 flex items-center justify-between text-[11px] sm:text-xs font-bold text-ink/70">
+            <div className="mb-1 flex items-center justify-between text-xs sm:text-sm font-bold text-ink/70">
               <span>Scan on phones</span>
               <span>Print on paper</span>
             </div>
@@ -49,7 +49,7 @@ export default function HomePage() {
               className="pointer-events-none absolute inset-x-0 top-[49%] -translate-y-1/2 z-10 -mx-6 block rotate-[-2.2deg] border-y-2 border-ink bg-brand py-2 sm:py-2.5 overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,0,0,0.28)]"
               aria-hidden="true"
             >
-              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-sans font-bold text-[11px] sm:text-xs uppercase tracking-[0.12em] text-surface">
+              <span className="animate-ticker flex w-max items-center gap-8 whitespace-nowrap font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.12em] text-surface">
                 {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
                   (word, idx) => (
                     <span key={idx} className="inline-flex items-center gap-8">
@@ -124,7 +124,7 @@ export default function HomePage() {
             claims it online.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-[#141615]">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm font-bold text-[#141615]">
             <Link
               href="/templates"
               className="underline underline-offset-4 hover:text-brand"
@@ -166,7 +166,7 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-7 text-center md:text-left">
-              <p className="mb-3 text-xs font-bold text-brand">
+              <p className="mb-3 text-sm font-bold text-brand">
                 Included out of the box
               </p>
               <ul data-gsap="features-list" className="space-y-3 sm:space-y-3.5">
@@ -234,7 +234,7 @@ export default function HomePage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figcaption className="pt-2.5 text-xs text-ink/70">
+              <figcaption className="pt-2.5 text-sm text-ink/70">
                 3.5&quot; × 2&quot; matte print sheets paired with a counter QR stand.
               </figcaption>
             </figure>
@@ -246,13 +246,13 @@ export default function HomePage() {
           <hr className="mb-12 border-ink/20" />
           <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 text-center sm:text-left">
             <div className="border border-ink/25 border-t-4 border-t-brand bg-surface p-6 flex flex-col">
-              <div className="text-xs font-bold text-brand">
+              <div className="text-sm font-bold text-brand">
                 All features · Free for now
               </div>
               <div className="mt-1 font-poster text-4xl leading-[1.15] text-brand">
                 ₹0
               </div>
-              <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/75">
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/75">
                 All 19 templates, custom Google Fonts, stamps, points, punch passes, A4 and Letter
                 PDF sheets, unique-QR batches, scanner, and CSV export. Cards
                 include a small &ldquo;Made with StampKit&rdquo; credit on the
@@ -260,27 +260,27 @@ export default function HomePage() {
               </p>
               <Link
                 href="/builder"
-                className="pressable mt-5 inline-flex w-full justify-center bg-brand py-2.5 text-xs font-bold text-surface hover:bg-ink"
+                className="pressable mt-5 inline-flex w-full justify-center bg-brand py-2.5 text-sm font-bold text-surface hover:bg-ink"
               >
                 Start free
               </Link>
             </div>
 
             <div className="border border-ink/25 bg-surface p-6 flex flex-col">
-              <div className="text-xs font-semibold text-ink/70">
+              <div className="text-sm font-semibold text-ink/70">
                 Support StampKit
               </div>
               <div className="mt-1 font-poster text-2xl sm:text-3xl leading-[1.22] text-ink">
                 Pay what you feel
               </div>
-              <p className="mt-2 flex-1 text-xs leading-relaxed text-ink/75">
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/75">
                 No subscription required right now. If StampKit helps bring
                 regulars back to your shop, chip in whatever feels right
                 anytime to support hosting and new features.
               </p>
               <Link
                 href="/support"
-                className="pressable mt-5 inline-flex w-full justify-center border border-ink bg-surface py-2.5 text-xs font-bold text-ink hover:bg-ink hover:text-surface"
+                className="pressable mt-5 inline-flex w-full justify-center border border-ink bg-surface py-2.5 text-sm font-bold text-ink hover:bg-ink hover:text-surface"
               >
                 Support the project
               </Link>

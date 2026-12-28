@@ -221,7 +221,7 @@ export function AdminDashboardClient() {
             key={label as string}
             className="border-2 border-ink/20 bg-surface p-4 text-center"
           >
-            <dt className="text-[11px] font-bold uppercase tracking-wider text-ink/60">
+            <dt className="text-xs font-bold uppercase tracking-wider text-ink/60">
               {label}
             </dt>
             <dd className="mt-1 font-poster text-2xl text-ink tabular-nums">
@@ -239,7 +239,7 @@ export function AdminDashboardClient() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b-2 border-ink/15 text-[11px] font-bold uppercase tracking-wider text-ink/60">
+              <tr className="border-b-2 border-ink/15 text-xs font-bold uppercase tracking-wider text-ink/60">
                 <th className="py-2 pr-4">Name</th>
                 <th className="py-2 pr-4">Email</th>
                 <th className="py-2 pr-4">Shops</th>
@@ -252,7 +252,7 @@ export function AdminDashboardClient() {
                   <td className="py-3 pr-4 font-bold text-ink">
                     {u.name}
                     {u.isDemo && (
-                      <span className="ml-2 border border-ink/25 bg-background px-1.5 py-0.5 font-mono text-[10px] text-ink/70">
+                      <span className="ml-2 border border-ink/25 bg-background px-1.5 py-0.5 font-mono text-xs text-ink/70">
                         DEMO
                       </span>
                     )}
@@ -279,7 +279,7 @@ export function AdminDashboardClient() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b-2 border-ink/15 text-[11px] font-bold uppercase tracking-wider text-ink/60">
+              <tr className="border-b-2 border-ink/15 text-xs font-bold uppercase tracking-wider text-ink/60">
                 <th className="py-2 pr-4">Shop</th>
                 <th className="py-2 pr-4">Owner</th>
                 <th className="py-2 pr-4">Mode</th>
@@ -293,13 +293,13 @@ export function AdminDashboardClient() {
                 <tr key={p.id}>
                   <td className="py-3 pr-4">
                     <div className="font-bold text-ink">{p.businessName}</div>
-                    <div className="text-[10.5px] text-ink/60">{p.category}</div>
+                    <div className="text-xs text-ink/60">{p.category}</div>
                   </td>
                   <td className="py-3 pr-4 font-mono text-ink/80">
                     {p.ownerEmail}
                   </td>
                   <td className="py-3 pr-4">
-                    <span className="border border-brand/30 bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-brand">
+                    <span className="border border-brand/30 bg-background px-2 py-0.5 font-mono text-xs font-bold uppercase text-brand">
                       {p.cardMode === "print" ? "Printable" : "Digital QR"}
                     </span>
                   </td>

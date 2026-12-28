@@ -415,7 +415,7 @@ export function ProgramDashboardClient({
             {totals.members}
           </dd>
           {totals.unclaimed > 0 && (
-            <dd className="text-[11px] font-medium text-ink-muted">
+            <dd className="text-xs font-medium text-ink-muted">
               +{totals.unclaimed} printed unclaimed
             </dd>
           )}
@@ -476,7 +476,7 @@ export function ProgramDashboardClient({
           {program.cardMode === "print" ? (
             <div className="flex h-full w-full flex-col justify-between gap-5 py-2">
               <div className="space-y-2">
-                <span className="inline-block border border-brand/30 bg-background px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-brand">
+                <span className="inline-block border border-brand/30 bg-background px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-brand">
                   Printable cards mode
                 </span>
                 <h2 className="text-lg font-extrabold text-ink">
@@ -496,7 +496,7 @@ export function ProgramDashboardClient({
                 </Link>
                 <Link
                   href={`/builder?edit=${program.id}`}
-                  className="block text-[11px] font-semibold text-ink-muted underline underline-offset-2 hover:text-ink"
+                  className="block text-xs font-semibold text-ink-muted underline underline-offset-2 hover:text-ink"
                 >
                   Want phone QR scanning instead? Switch mode in Card Studio
                 </Link>
@@ -525,13 +525,13 @@ export function ProgramDashboardClient({
 
               <div className="w-full space-y-2">
                 <div className="flex items-center gap-2 rounded-lg border border-line bg-surface-muted px-3 py-2">
-                  <span className="flex-1 truncate font-mono text-[11px] text-ink">
+                  <span className="flex-1 truncate font-mono text-xs text-ink">
                     {joinUrl}
                   </span>
                   <button
                     type="button"
                     onClick={copyJoinUrl}
-                    className="pressable inline-flex items-center gap-1 rounded-md bg-surface px-2 py-1 text-[11px] font-bold text-ink border border-line hover:bg-ink hover:text-white"
+                    className="pressable inline-flex items-center gap-1 rounded-md bg-surface px-2 py-1 text-xs font-bold text-ink border border-line hover:bg-ink hover:text-white"
                   >
                     {copied ? (
                       <CheckIcon corner="sharp" size={12} className="text-brand" />
@@ -565,7 +565,7 @@ export function ProgramDashboardClient({
                 />
                 <Link
                   href={`/builder?edit=${program.id}`}
-                  className="block pt-1 text-[10.5px] font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+                  className="block pt-1 text-xs font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
                 >
                   Prefer paper stamp cards? Switch mode in Card Studio
                 </Link>
@@ -667,7 +667,7 @@ export function ProgramDashboardClient({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-line text-[11px] font-semibold text-ink-muted">
+                  <tr className="border-b border-line text-xs font-semibold text-ink-muted">
                     <th scope="col" className="pb-2.5 pr-3">
                       Customer
                     </th>
@@ -700,17 +700,17 @@ export function ProgramDashboardClient({
                           <div className="flex flex-wrap items-center gap-1.5 font-bold text-ink">
                             <span>{card.customerName}</span>
                             {card.source === "print" && (
-                              <span className="rounded bg-surface-muted px-1.5 py-0.5 text-[9.5px] font-semibold text-ink-muted">
+                              <span className="rounded bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-ink-muted">
                                 Print
                               </span>
                             )}
                             {card.isClaimed === false && (
-                              <span className="rounded border border-ink/25 bg-surface px-1.5 py-0.5 text-[9.5px] font-bold text-ink">
+                              <span className="rounded border border-ink/25 bg-surface px-1.5 py-0.5 text-xs font-bold text-ink">
                                 Unclaimed
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-ink-muted">
+                          <div className="text-xs text-ink-muted">
                             {card.isClaimed === false
                               ? "Awaiting customer scan"
                               : card.customerPhone ||
@@ -764,7 +764,7 @@ export function ProgramDashboardClient({
                           <div className="inline-flex items-center gap-1.5">
                             <Link
                               href={`/card/${card.token}`}
-                              className="pressable rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:bg-surface-muted"
+                              className="pressable rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-surface-muted"
                             >
                               Pass
                             </Link>
@@ -772,7 +772,7 @@ export function ProgramDashboardClient({
                             {program.hasStaffPin ? (
                               <Link
                                 href={`/dashboard/${program.id}/scan?code=${encodeURIComponent(card.shortCode)}`}
-                                className="pressable rounded-lg bg-ink px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand"
+                                className="pressable rounded-lg bg-ink px-2.5 py-1.5 text-xs font-bold text-white hover:bg-brand"
                               >
                                 Scan
                               </Link>
@@ -781,7 +781,7 @@ export function ProgramDashboardClient({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleQuickRedeem(card)}
-                                className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-ink disabled:opacity-60"
+                                className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-xs font-bold text-white hover:bg-ink disabled:opacity-60"
                               >
                                 {busy ? (
                                   <LoaderIcon corner="sharp" size={12} className="animate-spin" />
@@ -795,7 +795,7 @@ export function ProgramDashboardClient({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleQuickStamp(card, stepAmt)}
-                                className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand-dark disabled:opacity-60"
+                                className="pressable inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1.5 text-xs font-bold text-white hover:bg-brand-dark disabled:opacity-60"
                               >
                                 {busy ? (
                                   <LoaderIcon corner="sharp" size={12} className="animate-spin" />
@@ -837,13 +837,13 @@ export function ProgramDashboardClient({
                     <div className="text-xs font-bold text-ink truncate">
                       {ev.customerName}
                     </div>
-                    <div className="text-[11px] text-ink-muted truncate">
+                    <div className="text-xs text-ink-muted truncate">
                       {ev.note || ev.type}
                     </div>
                   </div>
                   <div className="text-right shrink-0">
                     <span
-                      className={`inline-block rounded-md px-2 py-0.5 font-mono text-[10px] font-bold ${
+                      className={`inline-block rounded-md px-2 py-0.5 font-mono text-xs font-bold ${
                         ev.type === "redeem"
                           ? "bg-success/12 text-success"
                           : ev.type === "stamp"
@@ -861,7 +861,7 @@ export function ProgramDashboardClient({
                             ? "Claim"
                             : "Join"}
                     </span>
-                    <div className="mt-0.5 text-[10px] text-ink-muted">
+                    <div className="mt-0.5 text-xs text-ink-muted">
                       {formatRelativeTime(ev.createdAt)}
                     </div>
                   </div>

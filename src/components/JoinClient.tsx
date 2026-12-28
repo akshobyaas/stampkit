@@ -157,17 +157,17 @@ export function JoinClient({ slug }: { slug: string }) {
       {(program.doubleStampDay || program.referralBonus || program.expiryDate) && (
         <div className="flex flex-wrap justify-center gap-2">
           {program.doubleStampDay && (
-            <span className="border border-brand/40 bg-surface px-2.5 py-1 text-[11px] font-bold text-brand">
+            <span className="border border-brand/40 bg-surface px-2.5 py-1 text-xs font-bold text-brand">
               2× stamps on {program.doubleStampDay}
             </span>
           )}
           {program.referralBonus && (
-            <span className="border border-ink/25 bg-surface px-2.5 py-1 text-[11px] font-bold text-ink">
+            <span className="border border-ink/25 bg-surface px-2.5 py-1 text-xs font-bold text-ink">
               Refer a friend: +1 stamp
             </span>
           )}
           {program.expiryDate && (
-            <span className="border border-ink/25 bg-surface px-2.5 py-1 text-[11px] font-bold text-ink-muted">
+            <span className="border border-ink/25 bg-surface px-2.5 py-1 text-xs font-bold text-ink-muted">
               Valid until {program.expiryDate}
             </span>
           )}
@@ -260,7 +260,7 @@ export function JoinClient({ slug }: { slug: string }) {
           Create My Loyalty Card
         </button>
 
-        <p className="text-center text-[11px] text-ink-muted">
+        <p className="text-center text-xs text-ink-muted">
           No app download or password required. Just bookmark your card page!
         </p>
       </form>

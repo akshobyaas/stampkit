@@ -540,7 +540,7 @@ export function BuilderClient() {
         <div className="border-2 border-ink bg-surface overflow-hidden">
           {/* Clear 1-mode choice so shopkeepers never juggle both */}
           <div className="border-b-2 border-ink bg-background p-3 space-y-1.5">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink/70">
+            <p className="text-xs font-bold uppercase tracking-wider text-ink/70">
               How will this shop run stamps?
             </p>
             <div className="grid grid-cols-2 gap-2" role="group" aria-label="Card delivery mode">
@@ -563,7 +563,7 @@ export function BuilderClient() {
                 <div className="text-xs font-bold leading-tight">
                   Digital QR / NFC
                 </div>
-                <div className="mt-0.5 text-[10px] text-ink/65">
+                <div className="mt-0.5 text-xs text-ink/65">
                   One counter poster · on phone
                 </div>
               </button>
@@ -587,7 +587,7 @@ export function BuilderClient() {
                 <div className="text-xs font-bold leading-tight">
                   Printable Cards
                 </div>
-                <div className="mt-0.5 text-[10px] text-ink/65">
+                <div className="mt-0.5 text-xs text-ink/65">
                   Paper sheets · hand-stamped
                 </div>
               </button>
@@ -606,7 +606,7 @@ export function BuilderClient() {
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`pressable inline-flex items-center justify-center gap-1 px-1.5 py-2.5 text-[11px] font-bold whitespace-nowrap ${
+                  className={`pressable inline-flex items-center justify-center gap-1 px-1.5 py-2.5 text-xs font-bold whitespace-nowrap ${
                     active
                       ? "bg-surface text-ink border-2 border-b-0 border-ink -mb-[2px]"
                       : "text-ink/65 hover:text-ink"
@@ -621,7 +621,7 @@ export function BuilderClient() {
 
           <div className="p-5 sm:p-6 space-y-5 max-h-[68vh] overflow-y-auto">
             {draftRestored && !editId && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface-muted/70 px-3 py-2 text-[11px] font-semibold text-ink-muted">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface-muted/70 px-3 py-2 text-xs font-semibold text-ink-muted">
                 <span>Draft restored from this browser.</span>
                 <button
                   type="button"
@@ -692,7 +692,7 @@ export function BuilderClient() {
                         <div className="text-xs font-bold text-ink truncate">
                           {tpl.name}
                         </div>
-                        <div className="text-[10.5px] text-ink-muted truncate">
+                        <div className="text-xs text-ink-muted truncate">
                           {tpl.design.programType === "points"
                             ? "Points card"
                             : tpl.design.programType === "punch"
@@ -771,7 +771,7 @@ export function BuilderClient() {
                           >
                             Aa
                           </div>
-                          <div className="mt-1 text-[9.5px] font-semibold opacity-80">
+                          <div className="mt-1 text-xs font-semibold opacity-80">
                             {f.label}
                           </div>
                         </button>
@@ -782,14 +782,14 @@ export function BuilderClient() {
                   {/* Curated Google Fonts */}
                   <div className="rounded-xl border border-line bg-surface-muted/40 p-3 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-ink">
+                      <span className="text-xs font-bold text-ink">
                         Google Fonts (free)
                       </span>
                       <a
                         href="https://fonts.google.com"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[10.5px] font-semibold text-brand hover:underline"
+                        className="text-xs font-semibold text-brand hover:underline"
                       >
                         Browse fonts
                       </a>
@@ -809,7 +809,7 @@ export function BuilderClient() {
                               setFontInput(gf.family);
                               update("customFontName", gf.family);
                             }}
-                            className={`pressable rounded-lg border px-2 py-1 text-[10.5px] font-semibold ${
+                            className={`pressable rounded-lg border px-2 py-1 text-xs font-semibold ${
                               isActive
                                 ? "border-brand bg-brand text-white"
                                 : "border-line bg-surface text-ink hover:border-ink"
@@ -852,7 +852,7 @@ export function BuilderClient() {
                           loadGoogleFontInBrowser(safe);
                           update("customFontName", safe);
                         }}
-                        className="pressable shrink-0 rounded-lg border border-ink bg-ink px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand hover:border-brand"
+                        className="pressable shrink-0 rounded-lg border border-ink bg-ink px-2.5 py-1.5 text-xs font-bold text-white hover:bg-brand hover:border-brand"
                       >
                         Apply
                       </button>
@@ -863,7 +863,7 @@ export function BuilderClient() {
                             setFontInput("");
                             update("customFontName", "");
                           }}
-                          className="pressable shrink-0 rounded-lg border border-line bg-surface px-2 py-1.5 text-[11px] font-semibold text-ink-muted hover:text-ink"
+                          className="pressable shrink-0 rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold text-ink-muted hover:text-ink"
                         >
                           Clear
                         </button>
@@ -957,7 +957,7 @@ export function BuilderClient() {
                             style={{ backgroundColor: p.backgroundColor }}
                           />
                         </div>
-                        <span className="text-[9.5px] font-semibold text-ink-muted truncate max-w-full">
+                        <span className="text-xs font-semibold text-ink-muted truncate max-w-full">
                           {p.name.split(" ")[0]}
                         </span>
                       </button>
@@ -981,7 +981,7 @@ export function BuilderClient() {
                     >
                       <span>{label}</span>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[10px] text-ink-muted uppercase">
+                        <span className="font-mono text-xs text-ink-muted uppercase">
                           {design[key]}
                         </span>
                         <input
@@ -1006,7 +1006,7 @@ export function BuilderClient() {
                         key={p.id}
                         type="button"
                         onClick={() => update("pattern", p.id)}
-                        className={`pressable rounded-xl border px-2 py-2 text-[11px] font-semibold ${
+                        className={`pressable rounded-xl border px-2 py-2 text-xs font-semibold ${
                           design.pattern === p.id
                             ? "border-brand bg-brand/5 text-brand"
                             : "border-line text-ink-muted hover:text-ink hover:bg-surface-muted"
@@ -1048,7 +1048,7 @@ export function BuilderClient() {
                           >
                             {t.label}
                           </div>
-                          <div className="mt-0.5 text-[10px] text-ink-muted">
+                          <div className="mt-0.5 text-xs text-ink-muted">
                             {t.desc}
                           </div>
                         </button>
@@ -1140,7 +1140,7 @@ export function BuilderClient() {
                       }}
                       className="w-full accent-brand"
                     />
-                    <div className="flex justify-between font-mono text-[10px] text-ink-muted">
+                    <div className="flex justify-between font-mono text-xs text-ink-muted">
                       <span>4</span>
                       <span>9</span>
                       <span>15</span>
@@ -1194,7 +1194,7 @@ export function BuilderClient() {
                           key={s.id}
                           type="button"
                           onClick={() => update("stampShape", s.id)}
-                          className={`pressable rounded-xl border px-2 py-2 text-[11px] font-semibold ${
+                          className={`pressable rounded-xl border px-2 py-2 text-xs font-semibold ${
                             design.stampShape === s.id
                               ? "border-brand bg-brand/5 text-brand"
                               : "border-line text-ink-muted hover:text-ink hover:bg-surface-muted"
@@ -1250,7 +1250,7 @@ export function BuilderClient() {
                     <div className="text-xs font-bold text-ink">
                       Include QR code on card back
                     </div>
-                    <p className="mt-0.5 text-[11px] text-ink-muted">
+                    <p className="mt-0.5 text-xs text-ink-muted">
                       Lets customers scan a paper card straight into their
                       mobile pass.
                     </p>
@@ -1366,7 +1366,7 @@ export function BuilderClient() {
                         key={val}
                         type="button"
                         onClick={() => update("cardSize", val)}
-                        className={`pressable rounded-xl border px-2.5 py-2 text-[11px] font-bold ${
+                        className={`pressable rounded-xl border px-2.5 py-2 text-xs font-bold ${
                           (design.cardSize || "business") === val
                             ? "border-brand bg-brand/5 text-brand"
                             : "border-line text-ink-muted hover:text-ink"
@@ -1376,7 +1376,7 @@ export function BuilderClient() {
                       </button>
                     ))}
                   </div>
-                  <p className="mt-1 text-[10.5px] text-ink-muted">
+                  <p className="mt-1 text-xs text-ink-muted">
                     CR80 matches standard ATM/debit cards and PVC wallet sleeves.
                   </p>
                 </div>
@@ -1388,13 +1388,13 @@ export function BuilderClient() {
                     <h3 className="text-xs font-bold text-ink">
                       Growth &amp; retention perks (optional)
                     </h3>
-                    <p className="text-[11px] text-ink-muted">
+                    <p className="text-xs text-ink-muted">
                       Shown on the customer’s digital pass and join page.
                     </p>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold text-ink">
+                    <label className="mb-1 block text-xs font-bold text-ink">
                       Google Review link
                     </label>
                     <input
@@ -1409,7 +1409,7 @@ export function BuilderClient() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="mb-1 block text-[11px] font-bold text-ink">
+                      <label className="mb-1 block text-xs font-bold text-ink">
                         2× stamp day
                       </label>
                       <select
@@ -1428,7 +1428,7 @@ export function BuilderClient() {
                       </select>
                     </div>
                     <div>
-                      <label className="mb-1 block text-[11px] font-bold text-ink">
+                      <label className="mb-1 block text-xs font-bold text-ink">
                         Expiry / festival end
                       </label>
                       <input
@@ -1526,12 +1526,12 @@ export function BuilderClient() {
                   : "Publish program"}
             </button>
             {!editId && signedIn === false ? (
-              <p className="text-center text-[11px] font-medium text-ink/70">
+              <p className="text-center text-xs font-medium text-ink/70">
                 Your draft stays saved in this browser so you can publish right
                 after signing in.
               </p>
             ) : !editId && draftSavedAt ? (
-              <p className="text-center text-[10.5px] font-medium text-ink-muted">
+              <p className="text-center text-xs font-medium text-ink-muted">
                 Auto-saved draft at {draftSavedAt}
               </p>
             ) : null}
@@ -1546,7 +1546,7 @@ export function BuilderClient() {
             <div>
               <p className="font-poster text-base uppercase tracking-tight text-ink">
                 Live preview
-                <span className="ml-2 border border-ink/25 bg-background px-2 py-0.5 font-sans text-[10.5px] font-bold text-ink capitalize">
+                <span className="ml-2 border border-ink/25 bg-background px-2 py-0.5 font-sans text-xs font-bold text-ink capitalize">
                   {programType === "punch"
                     ? "Punch pass"
                     : programType === "points"
@@ -1554,7 +1554,7 @@ export function BuilderClient() {
                       : "Stamp card"}
                 </span>
               </p>
-              <p className="font-mono text-[11px] text-ink-muted">
+              <p className="font-mono text-xs text-ink-muted">
                 {previewSizeSpec.shortLabel} · {previewSizeSpec.widthPx} ×{" "}
                 {previewSizeSpec.heightPx} px (300 DPI) ·{" "}
                 {previewSizeSpec.mmLabel}

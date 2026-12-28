@@ -173,7 +173,7 @@ export function ProgramAnalytics({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-ink-muted">
+        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-ink-muted">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-xs bg-brand" />
             {program.programType === "points"
@@ -237,7 +237,7 @@ export function ProgramAnalytics({
               );
             })}
           </div>
-          <div className="mt-1.5 flex items-center justify-between px-1 font-mono text-[10px] text-ink-muted">
+          <div className="mt-1.5 flex items-center justify-between px-1 font-mono text-xs text-ink-muted">
             {metrics.buckets.map((b, idx) => (
               <span
                 key={b.key}
@@ -254,33 +254,33 @@ export function ProgramAnalytics({
         {/* Paired Retention Rates */}
         <dl className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 border-t border-line pt-4 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
           <div>
-            <dt className="text-[11px] font-medium text-ink-muted">
+            <dt className="text-xs font-medium text-ink-muted">
               Repeat member rate
             </dt>
             <dd className="flex items-baseline gap-2">
               <span className="text-xl font-extrabold text-ink tabular-nums">
                 {metrics.repeatRate}%
               </span>
-              <span className="text-[11px] text-ink-muted">
+              <span className="text-xs text-ink-muted">
                 {metrics.repeatCount} of {metrics.activeCount}
               </span>
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-ink-muted">
+            <dt className="text-xs font-medium text-ink-muted">
               Avg progress to reward
             </dt>
             <dd className="flex items-baseline gap-2">
               <span className="text-xl font-extrabold text-ink tabular-nums">
                 {metrics.avgProgress}%
               </span>
-              <span className="text-[11px] text-ink-muted">
+              <span className="text-xs text-ink-muted">
                 of {goal} {unitPlural}
               </span>
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-ink-muted">
+            <dt className="text-xs font-medium text-ink-muted">
               {program.programType === "points"
                 ? "Almost at reward"
                 : "One stamp away"}
@@ -289,13 +289,13 @@ export function ProgramAnalytics({
               <span className="text-xl font-extrabold text-brand tabular-nums">
                 {metrics.oneAwayCount}
               </span>
-              <span className="text-[11px] text-ink-muted">
+              <span className="text-xs text-ink-muted">
                 ready to nudge
               </span>
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-ink-muted">
+            <dt className="text-xs font-medium text-ink-muted">
               Most active time
             </dt>
             <dd className="text-base font-extrabold text-ink">
@@ -304,14 +304,14 @@ export function ProgramAnalytics({
           </div>
           {metrics.claimRate !== null && (
             <div className="col-span-2 lg:col-span-1">
-              <dt className="text-[11px] font-medium text-ink-muted">
+              <dt className="text-xs font-medium text-ink-muted">
                 Printed batch claim rate
               </dt>
               <dd className="flex items-baseline gap-2">
                 <span className="text-xl font-extrabold text-success tabular-nums">
                   {metrics.claimRate}%
                 </span>
-                <span className="text-[11px] text-ink-muted">
+                <span className="text-xs text-ink-muted">
                   {metrics.claimedPrintCount} of {metrics.printedTotal} cards
                 </span>
               </dd>
