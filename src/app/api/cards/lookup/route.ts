@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import { findCardByPhone, readDb } from "@/lib/store";
 import { lookupCardSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const rl = checkRateLimit(`lookup:${ip}`, 20, 5 * 60_000);
+    const rl = await checkRateLimitAsync(`lookup:${ip}`, 20, 5 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many lookups. Wait ${rl.retryAfterSeconds}s.` },

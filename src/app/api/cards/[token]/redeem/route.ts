@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { canManageProgram, getServerSession } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import {
   findCard,
   findProgram,
@@ -39,7 +39,7 @@ export async function POST(
     }
 
     // Rate-limit redeem/PIN attempts per program + IP to stop 4-digit PIN brute-forcing
-    const rl = checkRateLimit(`redeem:${program.id}:${ip}`, 25, 5 * 60_000);
+    const rl = await checkRateLimitAsync(`redeem:${program.id}:${ip}`, 25, 5 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many redeem attempts. Wait ${rl.retryAfterSeconds}s.` },

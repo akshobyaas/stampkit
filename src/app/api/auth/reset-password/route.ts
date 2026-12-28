@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendSecurityNoticeEmail } from "@/lib/mailer";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import {
   consumeOtpChallenge,
   findUserByEmail,
@@ -11,7 +11,7 @@ import { resetPasswordSchema } from "@/lib/validation";
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const rl = checkRateLimit(`reset-ip:${ip}`, 12, 10 * 60_000);
+    const rl = await checkRateLimitAsync(`reset-ip:${ip}`, 12, 10 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many attempts. Wait ${rl.retryAfterSeconds}s.` },

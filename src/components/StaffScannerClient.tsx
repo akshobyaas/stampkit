@@ -15,8 +15,8 @@ import {
   KeyIcon,
   LoaderIcon,
   SearchIcon,
+  VideoOffIcon,
 } from "@uv-foundry/icons-react";
-import { CameraOff } from "lucide-react";
 import { LoyaltyCardFace } from "@/components/LoyaltyCardPreview";
 import { type CustomerCard, type PublicProgram } from "@/lib/types";
 import {
@@ -666,7 +666,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   onClick={stopCamera}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface-muted py-2.5 text-xs font-bold text-ink hover:bg-line/70"
                 >
-                  <CameraOff className="h-4 w-4" />
+                  <VideoOffIcon corner="sharp" size={16} />
                   Stop Camera
                 </button>
               </div>

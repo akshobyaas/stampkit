@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { canManageProgram, getServerSession } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import {
   findCard,
   findCardByToken,
@@ -14,7 +14,7 @@ export async function GET(
   context: { params: Promise<{ token: string }> }
 ) {
   const ip = getClientIp(req);
-  const rl = checkRateLimit(`card-get:${ip}`, 120, 60_000);
+  const rl = await checkRateLimitAsync(`card-get:${ip}`, 120, 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
       { error: `Too many requests. Wait ${rl.retryAfterSeconds}s.` },

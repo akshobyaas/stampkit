@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession, verifyPassword } from "@/lib/auth";
 import { sendSecurityNoticeEmail } from "@/lib/mailer";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitAsync } from "@/lib/rateLimit";
 import { findUserById, updateMerchantPassword } from "@/lib/store";
 import { changePasswordSchema } from "@/lib/validation";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Sign in required." }, { status: 401 });
     }
 
-    const rl = checkRateLimit(`chg-pw:${session.userId}`, 10, 10 * 60_000);
+    const rl = await checkRateLimitAsync(`chg-pw:${session.userId}`, 10, 10 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many attempts. Wait ${rl.retryAfterSeconds}s.` },

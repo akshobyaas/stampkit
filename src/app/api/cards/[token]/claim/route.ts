@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import { claimCustomerCard, toPublicProgram } from "@/lib/store";
 import { claimCardSchema } from "@/lib/validation";
 
@@ -9,7 +9,7 @@ export async function POST(
 ) {
   try {
     const ip = getClientIp(req);
-    const rl = checkRateLimit(`claim:${ip}`, 20, 5 * 60_000);
+    const rl = await checkRateLimitAsync(`claim:${ip}`, 20, 5 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many claim attempts. Wait ${rl.retryAfterSeconds}s.` },

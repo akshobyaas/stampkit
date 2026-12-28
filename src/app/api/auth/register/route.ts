@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { attachSessionCookie, toPublicUser } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import { sendWelcomeEmail } from "@/lib/mailer";
 import { createMerchantUser } from "@/lib/store";
 import { registerSchema } from "@/lib/validation";
@@ -8,7 +8,7 @@ import { registerSchema } from "@/lib/validation";
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const rl = checkRateLimit(`register:${ip}`, 15, 10 * 60_000);
+    const rl = await checkRateLimitAsync(`register:${ip}`, 15, 10 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many accounts created from this network. Try again in ${rl.retryAfterSeconds}s.` },

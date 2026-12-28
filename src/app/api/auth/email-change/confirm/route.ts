@@ -5,7 +5,7 @@ import {
   toPublicUser,
 } from "@/lib/auth";
 import { sendSecurityNoticeEmail } from "@/lib/mailer";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitAsync } from "@/lib/rateLimit";
 import {
   consumeOtpChallenge,
   findUserById,
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Sign in required." }, { status: 401 });
     }
 
-    const rl = checkRateLimit(`email-chg-confirm:${session.userId}`, 10, 10 * 60_000);
+    const rl = await checkRateLimitAsync(`email-chg-confirm:${session.userId}`, 10, 10 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many attempts. Wait ${rl.retryAfterSeconds}s.` },

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isMailConfigured, sendOtpEmail } from "@/lib/mailer";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import { createOtpChallenge, findUserByEmail } from "@/lib/store";
 import { forgotPasswordSchema } from "@/lib/validation";
 
@@ -10,7 +10,7 @@ const GENERIC_OK_MSG =
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const ipRl = checkRateLimit(`forgot-ip:${ip}`, 8, 10 * 60_000);
+    const ipRl = await checkRateLimitAsync(`forgot-ip:${ip}`, 8, 10 * 60_000);
     if (!ipRl.allowed) {
       return NextResponse.json(
         { error: `Too many reset requests. Wait ${ipRl.retryAfterSeconds}s.` },
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     }
 
     const normEmail = parsed.data.email.trim().toLowerCase();
-    const emailRl = checkRateLimit(`forgot-email:${normEmail}`, 3, 10 * 60_000);
+    const emailRl = await checkRateLimitAsync(`forgot-email:${normEmail}`, 3, 10 * 60_000);
     if (!emailRl.allowed) {
       return NextResponse.json(
         { error: `Please wait ${emailRl.retryAfterSeconds}s before requesting another code.` },

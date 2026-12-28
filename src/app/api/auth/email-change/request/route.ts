@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession, verifyPassword } from "@/lib/auth";
 import { isMailConfigured, sendOtpEmail } from "@/lib/mailer";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitAsync } from "@/lib/rateLimit";
 import { createOtpChallenge, findUserByEmail, findUserById } from "@/lib/store";
 import { requestEmailChangeSchema } from "@/lib/validation";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Sign in required." }, { status: 401 });
     }
 
-    const rl = checkRateLimit(`email-chg-req:${session.userId}`, 5, 10 * 60_000);
+    const rl = await checkRateLimitAsync(`email-chg-req:${session.userId}`, 5, 10 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many requests. Wait ${rl.retryAfterSeconds}s.` },

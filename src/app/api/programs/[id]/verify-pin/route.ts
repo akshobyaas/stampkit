@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import { findProgram, readDb, verifyStaffPin } from "@/lib/store";
 
 export async function POST(
@@ -9,7 +9,7 @@ export async function POST(
   try {
     const { id } = await context.params;
     const ip = getClientIp(req);
-    const rl = checkRateLimit(`pin:${id}:${ip}`, 15, 5 * 60_000);
+    const rl = await checkRateLimitAsync(`pin:${id}:${ip}`, 15, 5 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many PIN attempts. Wait ${rl.retryAfterSeconds}s.` },

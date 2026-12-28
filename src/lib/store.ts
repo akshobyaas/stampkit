@@ -20,6 +20,7 @@ import { generateId, generateShortCode, generateToken, slugify } from "./utils";
 
 const DB_FILE = path.join(process.cwd(), ".data", "stampkit-db.json");
 const REDIS_KEY = "stampkit:db:v1";
+const REDIS_LOCK_KEY = "stampkit:lock:v1";
 const MAX_EVENTS = 2000;
 
 declare global {
@@ -28,25 +29,85 @@ declare global {
   var __stampkitLastWriteMtime: number | undefined;
 }
 
+const RELEASE_LOCK_LUA =
+  'if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) else return 0 end';
+
+async function acquireRedisLock(
+  cfg: { url: string; token: string },
+  owner: string
+): Promise<boolean> {
+  // Retry briefly (~1.5s max) so simultaneous scans on two Vercel instances serialize cleanly.
+  for (let attempt = 0; attempt < 15; attempt++) {
+    try {
+      const res = await fetch(cfg.url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(["SET", REDIS_LOCK_KEY, owner, "NX", "PX", "4000"]),
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { result?: string | null };
+        if (data.result === "OK") return true;
+      }
+    } catch {
+      return false;
+    }
+    await new Promise((r) => setTimeout(r, 40 + attempt * 10));
+  }
+  throw new Error("Database is busy right now. Please try again.");
+}
+
+async function releaseRedisLock(
+  cfg: { url: string; token: string },
+  owner: string
+): Promise<void> {
+  try {
+    await fetch(cfg.url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(["EVAL", RELEASE_LOCK_LUA, "1", REDIS_LOCK_KEY, owner]),
+      cache: "no-store",
+    });
+  } catch {
+    // Lock auto-expires after 4s PX if release fails
+  }
+}
+
 /**
- * Serializes all read-modify-write DB mutations within this Node process so
- * concurrent QR scans never race or lose updates.
+ * Serializes all read-modify-write DB mutations within this process and, when
+ * Upstash Redis is configured, across serverless instances via a short PX lock.
+ * shortcut: single Redis JSON blob, split into per-entity keys past ~500 shops.
  */
 async function withDbLock<T>(fn: () => Promise<T>): Promise<T> {
   const previous = globalThis.__stampkitDbLock ?? Promise.resolve();
-  let release!: () => void;
+  let releaseLocal!: () => void;
   const current = new Promise<void>((resolve) => {
-    release = resolve;
+    releaseLocal = resolve;
   });
   globalThis.__stampkitDbLock = previous.then(
     () => current,
     () => current
   );
   await previous.catch(() => {});
+  const cfg = getUpstashConfig();
+  const lockOwner = cfg ? crypto.randomBytes(12).toString("hex") : "";
+  let holdsRedisLock = false;
   try {
+    if (cfg) {
+      holdsRedisLock = await acquireRedisLock(cfg, lockOwner);
+    }
     return await fn();
   } finally {
-    release();
+    if (cfg && holdsRedisLock) {
+      await releaseRedisLock(cfg, lockOwner);
+    }
+    releaseLocal();
   }
 }
 
@@ -54,9 +115,10 @@ function capEvents(events: StampEvent[]): StampEvent[] {
   return events.length > MAX_EVENTS ? events.slice(0, MAX_EVENTS) : events;
 }
 
-function hashPin(pin: string): string {
-  const salt = "stampkit-pin-v1";
-  return crypto.createHash("sha256").update(`${salt}:${pin}`).digest("hex");
+export function hashPin(pin: string): string {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(pin, salt, 32).toString("hex");
+  return `${salt}:${derived}`;
 }
 
 export function verifyStaffPin(
@@ -65,8 +127,22 @@ export function verifyStaffPin(
 ): boolean {
   if (!program.staffPinHash) return true;
   if (!inputPin || !/^\d{4}$/.test(inputPin)) return false;
-  const candidate = hashPin(inputPin);
-  const a = Buffer.from(candidate, "hex");
+
+  if (program.staffPinHash.includes(":")) {
+    const [salt, keyHex] = program.staffPinHash.split(":");
+    if (!salt || !keyHex) return false;
+    const derived = crypto.scryptSync(inputPin, salt, 32);
+    const stored = Buffer.from(keyHex, "hex");
+    if (derived.length !== stored.length) return false;
+    return crypto.timingSafeEqual(derived, stored);
+  }
+
+  // Legacy unsalted-per-shop SHA-256 format kept so existing PINs continue working
+  const legacy = crypto
+    .createHash("sha256")
+    .update(`stampkit-pin-v1:${inputPin}`)
+    .digest("hex");
+  const a = Buffer.from(legacy, "hex");
   const b = Buffer.from(program.staffPinHash, "hex");
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
@@ -298,15 +374,20 @@ async function readUpstash(): Promise<{
   for (let i = 0; i < 3 && typeof parsed === "string"; i++) {
     parsed = JSON.parse(parsed);
   }
-  if (parsed && typeof parsed === "object" && Array.isArray((parsed as DatabaseSchema).programs)) {
+  if (
+    parsed &&
+    typeof parsed === "object" &&
+    Array.isArray((parsed as DatabaseSchema).programs)
+  ) {
     return { found: true, db: parsed as DatabaseSchema };
   }
-  return { found: false, db: null };
+  // Never report "not found" on a corrupted payload or readDb() would wipe live data
+  throw new Error("Upstash returned malformed database payload");
 }
 
-async function writeUpstash(db: DatabaseSchema): Promise<boolean> {
+async function writeUpstash(db: DatabaseSchema): Promise<void> {
   const cfg = getUpstashConfig();
-  if (!cfg) return false;
+  if (!cfg) return;
   // Official Upstash REST command array format — zero double-JSON encoding bugs
   const res = await fetch(cfg.url, {
     method: "POST",
@@ -317,24 +398,24 @@ async function writeUpstash(db: DatabaseSchema): Promise<boolean> {
     body: JSON.stringify(["SET", REDIS_KEY, JSON.stringify(db)]),
     cache: "no-store",
   });
-  return res.ok;
+  if (!res.ok) {
+    throw new Error(`Upstash SET failed with HTTP ${res.status}`);
+  }
 }
 
 export async function readDb(): Promise<DatabaseSchema> {
   const upstash = getUpstashConfig();
   if (upstash) {
-    try {
-      const { found, db: existing } = await readUpstash();
-      if (found && existing) {
-        return existing;
-      }
-      // Key genuinely does not exist yet — seed once
-      const seeded = createSeedData();
-      await writeUpstash(seeded);
-      return seeded;
-    } catch {
-      // fall through to local/memory if transient network issue
+    const { found, db: existing } = await readUpstash();
+    if (found && existing) {
+      globalThis.__stampkitMemoryDb = existing;
+      return existing;
     }
+    // Key genuinely returned null — seed once
+    const seeded = createSeedData();
+    await writeUpstash(seeded);
+    globalThis.__stampkitMemoryDb = seeded;
+    return seeded;
   }
 
   // Fast path: once loaded in this process, serve directly from memory to prevent
@@ -371,17 +452,16 @@ export async function writeDb(db: DatabaseSchema): Promise<void> {
     ...db,
     events: capEvents(db.events || []),
   };
-  globalThis.__stampkitMemoryDb = boundedDb;
 
   const upstash = getUpstashConfig();
   if (upstash) {
-    try {
-      const ok = await writeUpstash(boundedDb);
-      if (ok) return;
-    } catch {
-      // fall through
-    }
+    // Throw on failure so APIs return 500 instead of silently dropping writes
+    await writeUpstash(boundedDb);
+    globalThis.__stampkitMemoryDb = boundedDb;
+    return;
   }
+
+  globalThis.__stampkitMemoryDb = boundedDb;
 
   const dir = path.dirname(DB_FILE);
   const tmpFile = `${DB_FILE}.${process.pid}.${Date.now()}.${Math.random()

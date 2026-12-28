@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { canManageProgram, getServerSession } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rateLimit";
 import {
   addStampsToCard,
   findCard,
@@ -39,7 +39,7 @@ export async function POST(
     }
 
     // Rate-limit PIN/stamp attempts per program + IP to stop 4-digit PIN brute-forcing
-    const rl = checkRateLimit(`stamp:${program.id}:${ip}`, 40, 5 * 60_000);
+    const rl = await checkRateLimitAsync(`stamp:${program.id}:${ip}`, 40, 5 * 60_000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: `Too many stamp attempts. Wait ${rl.retryAfterSeconds}s.` },
