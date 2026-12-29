@@ -48,6 +48,9 @@ const APP_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
+  verification: {
+    google: "UqJAREQaP3-dib2dUJM6hdJ7pXGbLR9VEKS7EKrmxSc",
+  },
   title: {
     default: "StampKit — Digital QR & Printable Loyalty Cards",
     template: "%s",
