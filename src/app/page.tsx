@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 import { Footer } from "@/components/Footer";
 import { HeroCardShowcase } from "@/components/HeroCardShowcase";
 import { HomeMotion } from "@/components/HomeMotion";
@@ -73,9 +78,12 @@ export default function HomePage() {
                 title="Click me to hop!"
                 src="/images/mascot-card.webp"
                 alt="Smiling loyalty punch card mascot"
+                width={520}
+                height={520}
                 loading="eager"
+                fetchPriority="high"
                 draggable={false}
-                className="w-full max-w-[225px] object-contain -rotate-3 cursor-pointer select-none"
+                className="w-full max-w-[225px] h-auto object-contain -rotate-3 cursor-pointer select-none"
               />
             </div>
             <div data-gsap="hero-mascot-wrap-1" className="flex justify-center will-change-transform">
@@ -85,9 +93,12 @@ export default function HomePage() {
                 title="Click me to stamp!"
                 src="/images/mascot-stamp.webp"
                 alt="Winking wooden rubber stamp mascot"
+                width={520}
+                height={520}
                 loading="eager"
+                fetchPriority="high"
                 draggable={false}
-                className="w-full max-w-[235px] object-contain cursor-pointer select-none"
+                className="w-full max-w-[235px] h-auto object-contain cursor-pointer select-none"
               />
             </div>
             <div data-gsap="hero-mascot-wrap-2" className="flex justify-center will-change-transform">
@@ -97,9 +108,12 @@ export default function HomePage() {
                 title="Click me to scan!"
                 src="/images/mascot-scanner.webp"
                 alt="Friendly modern smartphone QR scanner mascot"
+                width={520}
+                height={520}
                 loading="eager"
+                fetchPriority="high"
                 draggable={false}
-                className="w-full max-w-[215px] object-contain rotate-3 cursor-pointer select-none"
+                className="w-full max-w-[215px] h-auto object-contain rotate-3 cursor-pointer select-none"
               />
             </div>
           </div>
@@ -159,9 +173,11 @@ export default function HomePage() {
                 title="Click me to print!"
                 src="/images/mascot-printer.webp"
                 alt="Cheerful red-orange mini card printer mascot with yellow loyalty card"
+                width={560}
+                height={560}
                 loading="lazy"
                 draggable={false}
-                className="w-56 sm:w-64 object-contain -rotate-2 cursor-pointer select-none"
+                className="w-56 sm:w-64 h-auto object-contain -rotate-2 cursor-pointer select-none"
               />
             </div>
 
@@ -202,9 +218,11 @@ export default function HomePage() {
                 src="/images/mascot-scanner.webp"
                 alt=""
                 aria-hidden="true"
+                width={520}
+                height={520}
                 loading="lazy"
                 draggable={false}
-                className="w-40 object-contain rotate-6 cursor-pointer select-none"
+                className="w-40 h-auto object-contain rotate-6 cursor-pointer select-none"
               />
             </div>
           </div>
@@ -230,6 +248,8 @@ export default function HomePage() {
                 <img
                   src="/images/hero-counter.webp"
                   alt="Printed loyalty stamp cards and a QR counter stand on a sunlit café bar"
+                  width={960}
+                  height={640}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
@@ -300,9 +320,12 @@ export default function HomePage() {
               title="Click me to hop!"
               src="/images/mascot-card.webp"
               alt=""
+              aria-hidden="true"
+              width={520}
+              height={520}
               loading="lazy"
               draggable={false}
-              className="w-24 sm:w-40 md:w-44 object-contain -rotate-3 cursor-pointer select-none"
+              className="w-24 sm:w-40 md:w-44 h-auto object-contain -rotate-3 cursor-pointer select-none"
             />
           </div>
           <div data-gsap="bottom-mascot-wrap">
@@ -311,9 +334,12 @@ export default function HomePage() {
               title="Click me to scan!"
               src="/images/mascot-scanner.webp"
               alt=""
+              aria-hidden="true"
+              width={520}
+              height={520}
               loading="lazy"
               draggable={false}
-              className="w-20 sm:w-32 md:w-36 object-contain rotate-2 cursor-pointer select-none"
+              className="w-20 sm:w-32 md:w-36 h-auto object-contain rotate-2 cursor-pointer select-none"
             />
           </div>
           <div data-gsap="bottom-mascot-wrap">
@@ -322,9 +348,12 @@ export default function HomePage() {
               title="Click me to stamp!"
               src="/images/mascot-stamp.webp"
               alt=""
+              aria-hidden="true"
+              width={520}
+              height={520}
               loading="lazy"
               draggable={false}
-              className="w-24 sm:w-40 md:w-44 object-contain -rotate-1 cursor-pointer select-none"
+              className="w-24 sm:w-40 md:w-44 h-auto object-contain -rotate-1 cursor-pointer select-none"
             />
           </div>
           <div data-gsap="bottom-mascot-wrap" className="hidden sm:block">
@@ -333,9 +362,12 @@ export default function HomePage() {
               title="Click me to print!"
               src="/images/mascot-printer.webp"
               alt=""
+              aria-hidden="true"
+              width={560}
+              height={560}
               loading="lazy"
               draggable={false}
-              className="w-36 md:w-44 object-contain rotate-3 cursor-pointer select-none"
+              className="w-36 md:w-44 h-auto object-contain rotate-3 cursor-pointer select-none"
             />
           </div>
         </section>

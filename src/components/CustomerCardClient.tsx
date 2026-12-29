@@ -245,7 +245,7 @@ export function CustomerCardClient({ token }: { token: string }) {
                 onChange={(e) => setClaimName(e.target.value)}
                 placeholder="Your name *"
                 maxLength={60}
-                className="w-full rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none"
+                className="w-full rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
               />
             </div>
             <div>
@@ -259,7 +259,7 @@ export function CustomerCardClient({ token }: { token: string }) {
                 onChange={(e) => setClaimPhone(e.target.value)}
                 placeholder="Phone (optional)"
                 maxLength={30}
-                className="w-full rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none"
+                className="w-full rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
               />
             </div>
           </div>

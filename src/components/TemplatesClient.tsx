@@ -46,7 +46,7 @@ export function TemplatesClient() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by business or reward"
-              className="w-full border-2 border-ink bg-surface py-2 pl-9 pr-3 text-xs font-semibold text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none"
+              className="w-full border-2 border-ink bg-surface py-2 pl-9 pr-3 text-xs font-semibold text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
             />
           </div>
         </div>

@@ -289,7 +289,7 @@ export function JoinClient({ slug }: { slug: string }) {
                 value={recoverPhone}
                 onChange={(e) => setRecoverPhone(e.target.value)}
                 placeholder="Enter your 10-digit phone number"
-                className="min-w-0 flex-1 rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-line bg-surface-muted/40 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
               />
               <button
                 type="submit"

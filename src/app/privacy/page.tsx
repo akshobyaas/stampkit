@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — StampKit",
+  alternates: { canonical: "/privacy" },
   description:
     "Draft privacy policy explaining what data StampKit stores for merchants and loyalty card customers.",
 };

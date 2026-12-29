@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Terms of Use — StampKit",
+  alternates: { canonical: "/terms" },
   description:
     "Draft terms of use for merchants and visitors using StampKit digital and printable loyalty cards.",
 };

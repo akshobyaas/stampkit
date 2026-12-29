@@ -418,7 +418,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
               setPinInput(e.target.value.replace(/\D/g, "").slice(0, 4))
             }
             placeholder="••••"
-            className="w-full rounded-xl border border-line bg-surface-muted px-4 py-3 text-center font-mono text-2xl tracking-[0.5em] text-ink focus:border-brand focus:outline-none"
+            className="w-full rounded-xl border border-line bg-surface-muted px-4 py-3 text-center font-mono text-2xl tracking-[0.5em] text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
             autoFocus
           />
           {pinError && (
@@ -600,7 +600,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Optional note (e.g., Iced latte)"
                 maxLength={100}
-                className="w-full rounded-xl border border-line bg-surface-muted/50 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none"
+                className="w-full rounded-xl border border-line bg-surface-muted/50 px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
               />
 
               <button
@@ -724,7 +724,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
                   placeholder="Short code (ROA-7M4K), phone last 4 digits, or card URL"
-                  className="w-full rounded-xl border border-line bg-surface-muted/50 py-2.5 pl-9 pr-3 font-mono text-xs text-ink focus:border-brand focus:outline-none"
+                  className="w-full rounded-xl border border-line bg-surface-muted/50 py-2.5 pl-9 pr-3 font-mono text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                 />
               </div>
               <button
@@ -749,7 +749,7 @@ export function StaffScannerClient({ programId }: { programId: string }) {
                   value={memberFilter}
                   onChange={(e) => setMemberFilter(e.target.value)}
                   placeholder="Filter by name or last 4 digits"
-                  className="w-full sm:w-56 rounded-lg border border-line bg-surface-muted/40 px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                  className="w-full sm:w-56 rounded-lg border border-line bg-surface-muted/40 px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                 />
               </div>
               {visibleMembers.length === 0 ? (

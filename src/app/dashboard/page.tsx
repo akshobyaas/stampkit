@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Merchant Dashboard — StampKit",
   description:
     "Manage loyalty programs, track member stamps and redemptions, export A4/Letter sheets, and open the staff QR scanner.",
+  robots: { index: false, follow: false },
 };
 
 export default function DashboardPage() {

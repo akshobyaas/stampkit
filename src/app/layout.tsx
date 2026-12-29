@@ -56,17 +56,27 @@ export const metadata: Metadata = {
     "Create loyalty stamp, points, and punch cards for your shop. Scan via QR codes with no app needed and export 300 DPI A4/Letter print sheets.",
   openGraph: {
     type: "website",
+    locale: "en_IN",
     siteName: "StampKit",
     title: "StampKit — Digital QR & Printable Loyalty Cards",
     description:
       "Design one loyalty card, scan it on every phone by QR, and print 300 DPI A4 or Letter cut sheets.",
     url: APP_URL,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "StampKit — Digital QR & Printable Loyalty Cards",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "StampKit — Digital QR & Printable Loyalty Cards",
     description:
       "Design one loyalty card, scan it on every phone by QR, and print 300 DPI A4 or Letter cut sheets.",
+    images: ["/opengraph-image"],
   },
   appleWebApp: {
     capable: true,

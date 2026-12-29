@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { ImageResponse } from "next/og";
 
+export const alt = "StampKit — Digital QR & Printable Loyalty Cards";
 export const size = {
   width: 1200,
   height: 630,

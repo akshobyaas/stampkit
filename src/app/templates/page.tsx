@@ -6,6 +6,7 @@ import { CARD_TEMPLATES } from "@/lib/templates";
 
 export const metadata: Metadata = {
   title: "Loyalty Card Templates — StampKit",
+  alternates: { canonical: "/templates" },
   description:
     "Browse 12 customizable stamp, points, and punch-pass loyalty card templates ready for mobile QR scanning and 300 DPI printing.",
 };

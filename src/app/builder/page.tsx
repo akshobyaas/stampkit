@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Card Studio — StampKit",
+  alternates: { canonical: "/builder" },
   description:
     "Customize colors, logo, fonts, stamps, points, or punch rules once to generate both your QR pass and printable PDF sheets.",
 };

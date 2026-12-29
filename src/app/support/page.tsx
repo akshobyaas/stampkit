@@ -7,6 +7,7 @@ import { SupportUpiCard } from "@/components/SupportUpiCard";
 
 export const metadata: Metadata = {
   title: "Support StampKit — Pay What You Feel",
+  alternates: { canonical: "/support" },
   description:
     "StampKit is free for independent shops right now. Support development via UPI with whatever feels right whenever you like.",
 };

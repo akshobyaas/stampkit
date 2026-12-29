@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Account Settings — StampKit",
   description:
     "Manage your StampKit login email, password, and security settings.",
+  robots: { index: false, follow: false },
 };
 
 export default function AccountPage() {

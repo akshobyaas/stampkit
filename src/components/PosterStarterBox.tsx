@@ -47,7 +47,7 @@ export function PosterStarterBox() {
           onChange={(e) => setBusinessName(e.target.value)}
           placeholder="Your shop name"
           maxLength={60}
-          className="w-full border border-ink/35 bg-surface px-4 py-3 text-center text-sm font-semibold text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none"
+          className="w-full border border-ink/35 bg-surface px-4 py-3 text-center text-sm font-semibold text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
         />
 
         <div

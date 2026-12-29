@@ -614,7 +614,7 @@ export function ProgramDashboardClient({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search name or code"
-                  className="w-full rounded-lg border border-line bg-surface-muted/40 py-1.5 pl-8 pr-3 text-xs text-ink focus:border-brand focus:outline-none"
+                  className="w-full rounded-lg border border-line bg-surface-muted/40 py-1.5 pl-8 pr-3 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                 />
               </div>
               {cards.length > 0 && (

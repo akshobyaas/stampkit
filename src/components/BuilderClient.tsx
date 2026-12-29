@@ -838,7 +838,7 @@ export function BuilderClient() {
                         }}
                         placeholder="Type any Google Font (e.g. Lobster)"
                         maxLength={60}
-                        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                       />
                       <button
                         type="button"
@@ -1075,7 +1075,7 @@ export function BuilderClient() {
                               Math.max(1, Math.min(100, Number(e.target.value) || 1))
                             )
                           }
-                          className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-mono font-bold text-ink focus:border-brand focus:outline-none"
+                          className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-mono font-bold text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                         />
                       </div>
                       <div>
@@ -1088,7 +1088,7 @@ export function BuilderClient() {
                           value={design.unitLabel || "$1"}
                           onChange={(e) => update("unitLabel", e.target.value)}
                           placeholder="$1"
-                          className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-ink focus:border-brand focus:outline-none"
+                          className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                         />
                       </div>
                     </div>
@@ -1403,7 +1403,7 @@ export function BuilderClient() {
                       onChange={(e) => update("googleReviewUrl", e.target.value)}
                       placeholder="https://g.page/r/..."
                       maxLength={240}
-                      className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                      className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                     />
                   </div>
 
@@ -1415,7 +1415,7 @@ export function BuilderClient() {
                       <select
                         value={design.doubleStampDay || ""}
                         onChange={(e) => update("doubleStampDay", e.target.value)}
-                        className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                        className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                       >
                         <option value="">None</option>
                         <option value="Mon">Monday</option>
@@ -1435,7 +1435,7 @@ export function BuilderClient() {
                         type="date"
                         value={design.expiryDate || ""}
                         onChange={(e) => update("expiryDate", e.target.value)}
-                        className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+                        className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                       />
                     </div>
                   </div>
